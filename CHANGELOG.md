@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0583902] - 2026-12-31 14:30:04 IST
+
+- **Progression**: `687d64d` --> `a268a7d` --> `0583902`
+- **Old Commit Hash**: `687d64d`
+- **New Commit Hash**: `0583902`
+- **Timestamp (IST)**: `2026-12-31 14:30:04 IST`
+- **Commit Message**: `fix(build): hide ambiguous RepeatMode import and publish direct-download APK release`
+
+### Progression Summary
+Diagnosed the exact two `flutter analyze` errors reported by GitHub Actions Run #3 (`52935360015`): `ambiguous_import` on `RepeatMode` between `package:material_ui/material_ui.dart` and `melora_controller.dart`.
+Added `hide RepeatMode` to the `material_ui` imports in `lib/widgets/now_playing_sheet.dart` and `lib/providers/melora_controller.dart`.
+Added `permissions: contents: write` and a `gh release` step in `.github/workflows/build_android_apk.yml` to publish `MELORA-release.apk` as a direct-download GitHub Release (`melora-v1.0.0`).
+No other Dart analyzer errors were reported across all 56 files.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`0583902`).
+
+---
+
 ## [687d64d] - 2026-12-31 14:26:08 IST
 
 - **Progression**: `0f614ef` --> `1f8759c` --> `687d64d`
