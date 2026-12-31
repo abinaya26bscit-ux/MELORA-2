@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [34809a6] - 2026-12-31 14:37:37 IST
+
+- **Progression**: `29a4265` --> `a65d2ba` --> `34809a6`
+- **Old Commit Hash**: `29a4265`
+- **New Commit Hash**: `34809a6`
+- **Timestamp (IST)**: `2026-12-31 14:37:37 IST`
+- **Commit Message**: `test(ui): expand test viewport for lazy state lists and allow repeated tagline on Home`
+
+### Progression Summary
+GitHub Actions Run #5 (`52936322955`) confirmed `flutter analyze` passed and the post-dispose audio error is completely fixed; only 3 widget-test assertions failed in `test/widget_test.dart`.
+Updated Home search and bottom-navigation assertions to use `findsWidgets` for `Voices of Living Heritage` (shown in both top bar and hero card).
+Set a taller test viewport (`1080×3200`, reset via `addTearDown`) for `TamilNaduScreen`, `TamilNaduInstrumentsScreen`, `KeralaScreen`, `GujaratScreen`, and `MaharashtraScreen` tests so lazy `SliverList` items below the fold render during test checks.
+No production app source code required changes.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`34809a6`).
+
+---
+
 ## [29a4265] - 2026-12-31 14:33:41 IST
 
 - **Progression**: `0583902` --> `69e5ddc` --> `29a4265`
