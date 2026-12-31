@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
 import 'package:melora/services/folk_catalog.dart';
+import 'package:melora/services/melora_search_service.dart';
 
 void main() {
   group('FolkCatalog integrity', () {
@@ -61,6 +62,34 @@ void main() {
       controller.togglePlayPause();
       expect(controller.isPlaying, isFalse);
     });
+  });
+
+  group('MeloraSearchService', () {
+    test('finds matching songs, states, instruments, dances, and artists', () {
+      expect(MeloraSearchService.search('Kesariya').songs, isNotEmpty);
+      expect(MeloraSearchService.search('Rajasthan').states, isNotEmpty);
+      expect(MeloraSearchService.search('Kamaicha').instruments, isNotEmpty);
+      expect(MeloraSearchService.search('Garba').dances, isNotEmpty);
+      expect(MeloraSearchService.search('Jaisalmer').artists, isNotEmpty);
+      expect(MeloraSearchService.search('zzzz_no_match').isEmpty, isTrue);
+    });
+  });
+
+  testWidgets('Home search bar shows matching results live and clears cleanly', (tester) async {
+    await tester.pumpWidget(const MeloraApp());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'Garba');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Folk Songs'), findsOneWidget);
+    expect(find.text('Folk Dances'), findsOneWidget);
+    expect(find.text('Rangilo Navratri Garbo'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Voices of Living Heritage'), findsOneWidget);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
