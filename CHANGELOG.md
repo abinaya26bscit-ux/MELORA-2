@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bb23a11] - 2026-12-31 11:53:40 IST
+
+- **Progression**: `f5d42a4` --> `fe95503` --> `bb23a11`
+- **Old Commit Hash**: `f5d42a4`
+- **New Commit Hash**: `bb23a11`
+- **Timestamp (IST)**: `2026-12-31 11:53:40 IST`
+- **Commit Message**: `feat(punjab): add Punjab folk section with Bhangra, Giddha, Boliyan, folk songs, and live WAV audio`
+
+### Progression Summary
+Added the dedicated `PunjabScreen` featuring Bhangra, Giddha, Boliyan, and Punjabi Folk Songs (Heer & Lok Geet) with Gurmukhi titles, cultural context, history timeline, and category filters.
+Synthesized 4 live-instrument 22.05 kHz 16-bit PCM WAV tracks (`pb_bhangra.wav`, `pb_giddha.wav`, `pb_boliyan.wav`, `pb_folk_song.wav`) and prepared 4 distinct 800x600 section photos (`pb_*.jpg`).
+Connected the Punjab spotlight banner on `HomeScreen`, Popular States, and search results directly to `PunjabScreen`, and attached `pb_bhangra.wav` to `Vaisakhi Dhol Pulse`.
+Added `PunjabFolkForm` in `folk_models.dart`, expanded `folk_catalog.dart`, added a `PunjabScreen` test in `widget_test.dart`, and updated `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`bb23a11`).
+
+---
+
 ## [f5d42a4] - 2026-12-31 11:47:10 IST
 
 - **Progression**: `28072ba` --> `8d91c88` --> `f5d42a4`
