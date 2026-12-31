@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9209feb] - 2026-12-31 11:20:00 IST
+
+- **Progression**: `58d81cb` --> `9505c48` --> `9209feb`
+- **Old Commit Hash**: `58d81cb`
+- **New Commit Hash**: `9209feb`
+- **Timestamp (IST)**: `2026-12-31 11:20:00 IST`
+- **Commit Message**: `feat(home): add welcome card, folk categories, popular states, artists, and performance photos`
+
+### Progression Summary
+Redesigned the MELORA Home page with a time-aware welcome card, hero desert performance banner, and 2-column Indian folk music category grid.
+Added Popular States, Featured Artists (with interactive bio & play sheet), and Live Performances photo gallery with fullscreen stage-note dialogs.
+Generated and bundled 6 optimized realistic performance photos in `Source-Code/assets/images/` registered in `pubspec.yaml`, with a graceful `FolkPhoto` fallback widget.
+Extended `folk_models.dart`, `folk_catalog.dart`, `widget_test.dart`, and `README.md` to support and verify the new Home sections.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`9209feb`).
+
+---
+
 ## [58d81cb] - 2026-12-31 11:14:50 IST
 
 - **Progression**: `a95a8d8` --> `58d81cb`
