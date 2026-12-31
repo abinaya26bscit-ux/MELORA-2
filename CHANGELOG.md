@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5cc7703] - 2026-12-31 12:16:25 IST
+
+- **Progression**: `b9e0a6b` --> `f8c206e` --> `5cc7703`
+- **Old Commit Hash**: `b9e0a6b`
+- **New Commit Hash**: `5cc7703`
+- **Timestamp (IST)**: `2026-12-31 12:16:25 IST`
+- **Commit Message**: `feat(rajasthan): add Rajasthan folk section with Ghoomar, Kalbelia, Manganiyar, and live WAV audio`
+
+### Progression Summary
+Added the dedicated `RajasthanScreen` featuring Ghoomar, Kalbelia, and Manganiyar Music with Devanagari titles, traditional attire & craft details, heritage timeline, and category filters.
+Synthesized 3 live-instrument 22.05 kHz 16-bit PCM WAV tracks (`rj_ghoomar.wav`, `rj_kalbelia.wav`, `rj_manganiyar.wav`) and bundled 3 desert/heritage photos (`rj_*.jpg`).
+Linked the Rajasthan spotlight banner on `HomeScreen`, Popular States, and search results directly to `RajasthanScreen`, and attached `rj_manganiyar.wav` to `Kesariya Balam Padharo` and `Moon Over Sam Dunes`.
+Added `RajasthanFolkForm` in `folk_models.dart`, expanded `folk_catalog.dart`, added a `RajasthanScreen` test in `widget_test.dart`, and updated `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`5cc7703`).
+
+---
+
 ## [b9e0a6b] - 2026-12-31 12:08:05 IST
 
 - **Progression**: `bb23a11` --> `2faf3e3` --> `b9e0a6b`
