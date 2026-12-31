@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [14bcec6] - 2026-12-31 14:00:49 IST
+
+- **Progression**: `aaeae95` --> `e9abd6e` --> `14bcec6`
+- **Old Commit Hash**: `aaeae95`
+- **New Commit Hash**: `14bcec6`
+- **Timestamp (IST)**: `2026-12-31 14:00:49 IST`
+- **Commit Message**: `build(android): add GitHub Actions APK workflow and lower Gradle JVM heap for CI compatibility`
+
+### Progression Summary
+Inspected the Android Gradle project configuration (`com.melora.folkculture`, Java/Kotlin 17, Android 12+ `exported="true"`, `flutterEmbedding` v2, adaptive icons, and assets).
+Confirmed `flutter`, `dart`, `java`, `javac`, and `gradle` are not installed locally, so no `.apk` binary was fabricated.
+Lowered Gradle JVM heap in `Source-Code/android/gradle.properties` from `-Xmx8G -XX:MaxMetaspaceSize=4G` to `-Xmx4G -XX:MaxMetaspaceSize=1G` for reliable builds on standard laptops and CI runners.
+Added `.github/workflows/build_android_apk.yml` to run `flutter pub get`, `flutter analyze`, `flutter test`, build `MELORA-release.apk`, and upload it as a downloadable artifact in GitHub Actions.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`14bcec6`).
+
+---
+
 ## [aaeae95] - 2026-12-31 13:56:26 IST
 
 - **Progression**: `25fb0ea` --> `caef830` --> `aaeae95`
