@@ -4,6 +4,7 @@ import '../models/folk_models.dart';
 import '../providers/melora_controller.dart';
 import '../theme/app_colors.dart';
 import 'folk_art_disc.dart';
+import 'folk_photo.dart';
 import 'mandala_painter.dart';
 
 /// Reusable track row card with instant playback & favorite toggle.
@@ -392,12 +393,26 @@ class InstrumentListCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
-              FolkArtDisc(
-                icon: instrument.icon,
-                primaryColor: instrument.accentColor,
-                size: 56,
-                petals: 12,
-              ),
+              if (instrument.imagePath != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    width: 60,
+                    height: 60,
+                    child: FolkPhoto(
+                      assetPath: instrument.imagePath!,
+                      fallbackColor: instrument.accentColor,
+                      fallbackIcon: instrument.icon,
+                    ),
+                  ),
+                )
+              else
+                FolkArtDisc(
+                  icon: instrument.icon,
+                  primaryColor: instrument.accentColor,
+                  size: 56,
+                  petals: 12,
+                ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

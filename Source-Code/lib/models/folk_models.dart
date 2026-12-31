@@ -110,6 +110,13 @@ class FolkInstrument {
     required this.portability,
     required this.accentColor,
     required this.icon,
+    this.nativeName,
+    this.imagePath,
+    this.history,
+    this.culturalImportance,
+    this.origin,
+    this.occasion,
+    this.trackId,
   });
 
   final String id;
@@ -127,6 +134,13 @@ class FolkInstrument {
   final double portability;
   final Color accentColor;
   final IconData icon;
+  final String? nativeName;
+  final String? imagePath;
+  final String? history;
+  final String? culturalImportance;
+  final String? origin;
+  final String? occasion;
+  final String? trackId;
 }
 
 class FolkFestival {

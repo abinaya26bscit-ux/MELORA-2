@@ -7,6 +7,7 @@ import '../theme/app_colors.dart';
 import '../widgets/folk_photo.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/waveform_bars.dart';
+import 'instrument_detail_screen.dart';
 import 'regional_folk_screen.dart';
 
 /// Dedicated Instruments page for a regional Indian state, featuring individual
@@ -155,6 +156,7 @@ class RegionalInstrumentsScreen extends StatelessWidget {
                 final inst = state.instruments[index];
                 final track = FolkCatalog.trackById(inst.trackId);
                 return _RegionalInstrumentCard(
+                  state: state,
                   item: inst,
                   track: track,
                   queue: queue,
@@ -171,16 +173,53 @@ class RegionalInstrumentsScreen extends StatelessWidget {
 
 class _RegionalInstrumentCard extends StatelessWidget {
   const _RegionalInstrumentCard({
+    required this.state,
     required this.item,
     required this.track,
     required this.queue,
     required this.controller,
   });
 
+  final RegionalStateConfig state;
   final RegionalHeritageItem item;
   final FolkTrack? track;
   final List<FolkTrack> queue;
   final MeloraController controller;
+
+  void _openDetails(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => InstrumentDetailScreen(
+          queue: queue,
+          instrument: FolkInstrument(
+            id: item.id,
+            name: item.name,
+            nativeName: item.nativeTitle,
+            family: item.category,
+            region: state.region,
+            states: '${state.name} (${item.origin})',
+            origin: item.origin,
+            occasion: item.occasion,
+            materials: item.materialsOrInstruments,
+            description: item.description,
+            history: item.history,
+            playingTechnique: item.details,
+            culturalImportance:
+                '${item.occasion}. Anchored in the living heritage of ${state.name}, the ${item.name} connects communities with generations of ${state.region} Indian folk performance.',
+            imagePath: item.imagePath,
+            trackId: item.trackId,
+            traditionIds: const [],
+            pitchProfile: item.pitchProfile ?? 0.6,
+            resonanceProfile: item.resonanceProfile ?? 0.7,
+            tempoRole: item.tempoRole ?? 0.7,
+            portability: item.portability ?? 0.7,
+            accentColor: item.accentColor,
+            icon: item.icon,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -202,7 +241,9 @@ class _RegionalInstrumentCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
+          GestureDetector(
+            onTap: () => _openDetails(context),
+            child: SizedBox(
             height: 196,
             width: double.infinity,
             child: Stack(
@@ -267,8 +308,36 @@ class _RegionalInstrumentCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: AppColors.purpleDeep.withValues(alpha: 0.76),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.85)),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Details',
+                          style: TextStyle(
+                            color: AppColors.goldBright,
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        SizedBox(width: 3),
+                        Icon(Icons.arrow_forward_rounded, size: 12, color: AppColors.goldBright),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
+          ),
           ),
           Padding(
             padding: const EdgeInsets.all(16),

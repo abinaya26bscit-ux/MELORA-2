@@ -8,6 +8,7 @@ import '../widgets/folk_photo.dart';
 import '../widgets/gold_divider.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/waveform_bars.dart';
+import 'instrument_detail_screen.dart';
 
 /// Dedicated Tamil Nadu Instruments page featuring Parai, Thavil, Nadaswaram,
 /// Urumi & Thappu — each with its own realistic photo and live playable instrument audio.
@@ -198,6 +199,42 @@ class _InstrumentShowcaseCard extends StatelessWidget {
   final FolkTrack? track;
   final List<FolkTrack> queue;
 
+  void _openDetails(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => InstrumentDetailScreen(
+          queue: queue,
+          instrument: FolkInstrument(
+            id: item.id,
+            name: item.name,
+            nativeName: item.tamilName,
+            family: item.family,
+            region: 'South',
+            states: 'Tamil Nadu (${item.regions})',
+            origin: item.regions,
+            occasion: item.occasions,
+            materials: item.materials,
+            description: item.description,
+            history:
+                'Celebrated across ${item.regions} in Tamil Nadu, the ${item.name} anchors centuries-old Sangam-era and temple-courtyard musical lineages passed down by master artisans and performers.',
+            playingTechnique: item.playingTechnique,
+            culturalImportance:
+                'Essential to ${item.occasions}. The ${item.name} unites communities across Tamil Nadu through unmistakable timbre, ritual significance, and living folk pride.',
+            imagePath: item.imagePath,
+            trackId: item.trackId,
+            traditionIds: const ['karagattam'],
+            pitchProfile: item.pitchProfile,
+            resonanceProfile: item.resonanceProfile,
+            tempoRole: item.tempoRole,
+            portability: item.portability,
+            accentColor: item.accentColor,
+            icon: item.icon,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = MeloraScope.of(context);
@@ -220,7 +257,9 @@ class _InstrumentShowcaseCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Realistic close-up instrument photograph
-          SizedBox(
+          GestureDetector(
+            onTap: () => _openDetails(context),
+            child: SizedBox(
             height: 222,
             width: double.infinity,
             child: Stack(
@@ -262,6 +301,29 @@ class _InstrumentShowcaseCard extends StatelessWidget {
                         fontSize: 9.5,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 14,
+                  top: 12,
+                  child: GestureDetector(
+                    onTap: () => _openDetails(context),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.purpleDeep.withValues(alpha: 0.78),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.8)),
+                      ),
+                      child: const Text(
+                        'Details →',
+                        style: TextStyle(
+                          color: AppColors.goldBright,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -332,6 +394,7 @@ class _InstrumentShowcaseCard extends StatelessWidget {
                 ),
               ],
             ),
+          ),
           ),
 
           // Live inline audio waveform panel when active

@@ -8,6 +8,7 @@ import '../widgets/folk_photo.dart';
 import '../widgets/gold_divider.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/waveform_bars.dart';
+import 'instrument_detail_screen.dart';
 
 /// Dedicated Punjab Instruments page featuring Dhol, Tumbi, Algoza, Chimta (Chinta)
 /// & Dhad — each with photo, origin, history, usage details & live playable audio.
@@ -198,6 +199,41 @@ class _PunjabInstrumentCard extends StatelessWidget {
   final FolkTrack? track;
   final List<FolkTrack> queue;
 
+  void _openDetails(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => InstrumentDetailScreen(
+          queue: queue,
+          instrument: FolkInstrument(
+            id: item.id,
+            name: item.name,
+            nativeName: item.punjabiName,
+            family: item.family,
+            region: 'North',
+            states: 'Punjab (${item.origin})',
+            origin: item.origin,
+            occasion: item.usage,
+            materials: item.materials,
+            description: item.history,
+            history: item.history,
+            playingTechnique: item.playingTechnique,
+            culturalImportance:
+                '${item.usage}. A treasured emblem of Punjab’s harvest joy, communal storytelling, and exuberant Bhangra & Giddha heritage.',
+            imagePath: item.imagePath,
+            trackId: item.trackId,
+            traditionIds: const ['bhangra'],
+            pitchProfile: item.pitchProfile,
+            resonanceProfile: item.resonanceProfile,
+            tempoRole: item.tempoRole,
+            portability: item.portability,
+            accentColor: item.accentColor,
+            icon: item.icon,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = MeloraScope.of(context);
@@ -261,6 +297,29 @@ class _PunjabInstrumentCard extends StatelessWidget {
                         fontSize: 9.5,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 14,
+                  top: 12,
+                  child: GestureDetector(
+                    onTap: () => _openDetails(context),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.purpleDeep.withValues(alpha: 0.78),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.8)),
+                      ),
+                      child: const Text(
+                        'Details →',
+                        style: TextStyle(
+                          color: AppColors.goldBright,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),

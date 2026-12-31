@@ -8,6 +8,7 @@ import '../widgets/folk_photo.dart';
 import '../widgets/gold_divider.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/waveform_bars.dart';
+import 'instrument_detail_screen.dart';
 
 /// Dedicated Gujarat Folk Music & Instruments section featuring Garba, Dandiya,
 /// Dhol, Pava & Manjira with realistic human performance photos & live audio.
@@ -345,6 +346,61 @@ class _GujaratShowcaseCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (item.isInstrument)
+                  Positioned(
+                    right: 14,
+                    top: 12,
+                    child: GestureDetector(
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => InstrumentDetailScreen(
+                            queue: queue,
+                            instrument: FolkInstrument(
+                              id: item.id,
+                              name: item.name,
+                              nativeName: item.gujaratiTitle,
+                              family: item.category,
+                              region: 'West',
+                              states: 'Gujarat (${item.origin})',
+                              origin: item.origin,
+                              occasion: item.occasion,
+                              materials: item.materialsOrInstruments,
+                              description: item.description,
+                              history: item.history,
+                              playingTechnique: item.details,
+                              culturalImportance:
+                                  '${item.occasion}. An essential voice of Gujarat’s Garba, Dandiya, and Navratri celebrations.',
+                              imagePath: item.imagePath,
+                              trackId: item.trackId,
+                              traditionIds: const ['garba'],
+                              pitchProfile: item.pitchProfile ?? 0.6,
+                              resonanceProfile: item.resonanceProfile ?? 0.7,
+                              tempoRole: item.tempoRole ?? 0.7,
+                              portability: item.portability ?? 0.7,
+                              accentColor: item.accentColor,
+                              icon: item.icon,
+                            ),
+                          ),
+                        ),
+                      ),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.purpleDeep.withValues(alpha: 0.78),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.8)),
+                        ),
+                        child: const Text(
+                          'Details →',
+                          style: TextStyle(
+                            color: AppColors.goldBright,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 Positioned(
                   left: 16,
                   right: 16,

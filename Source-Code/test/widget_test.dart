@@ -4,6 +4,7 @@ import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
 import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
+import 'package:melora/screens/instrument_detail_screen.dart';
 import 'package:melora/screens/maharashtra_screen.dart';
 import 'package:melora/screens/state_sections.dart';
 import 'package:melora/services/regional_heritage_data.dart';
@@ -354,6 +355,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Kashmir Instruments'), findsOneWidget);
     expect(find.text('Kashmiri Santoor'), findsWidgets);
+  });
+
+  test('All core FolkInstruments have realistic photo, history, materials, playing method, cultural importance, and trackId', () {
+    for (final inst in FolkCatalog.instruments) {
+      expect(inst.imagePath, isNotNull, reason: '${inst.name} imagePath');
+      expect(inst.history, isNotNull, reason: '${inst.name} history');
+      expect(inst.culturalImportance, isNotNull, reason: '${inst.name} culturalImportance');
+      expect(inst.materials.isNotEmpty, isTrue, reason: '${inst.name} materials');
+      expect(inst.playingTechnique.isNotEmpty, isTrue, reason: '${inst.name} playingTechnique');
+      expect(inst.trackId, isNotNull, reason: '${inst.name} trackId');
+      expect(FolkCatalog.trackById(inst.trackId!), isNotNull, reason: '${inst.name} track exists');
+    }
+  });
+
+  testWidgets('InstrumentDetailScreen displays large photo, name, state, history, materials, playing method, and cultural importance', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+    final ektara = FolkCatalog.instruments.first;
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: MaterialApp(
+          home: InstrumentDetailScreen(instrument: ektara),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(ektara.name), findsWidgets);
+    expect(find.text(ektara.states), findsWidgets);
+    expect(find.text('HISTORY & ORIGIN'), findsOneWidget);
+    expect(find.text('MATERIALS & CRAFT'), findsOneWidget);
+    expect(find.text('PLAYING METHOD'), findsOneWidget);
+    expect(find.text('CULTURAL IMPORTANCE'), findsOneWidget);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

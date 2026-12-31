@@ -1451,6 +1451,15 @@ abstract final class FolkCatalog {
       portability: 0.96,
       accentColor: Color(0xFF7B3E1E),
       icon: Icons.linear_scale,
+      nativeName: 'একতারা',
+      imagePath: 'assets/images/wb_inst_ektara.jpg',
+      origin: 'Birbhum, Nadia & rural Bengal',
+      occasion: 'Baul Sadhana, Poush Mela & wandering recitals',
+      history:
+          'Carried for centuries by wandering Baul fakirs and saints across Bengal and Odisha, the Ektara evolved as a simple spiritual companion whose single resonant string echoes meditative chants along rural roads.',
+      culturalImportance:
+          'A timeless symbol of humility and inner freedom — proving that profound philosophy and UNESCO-recognized Baul music require only one heartfelt string.',
+      trackId: 'tr_wb_ektara',
     ),
     FolkInstrument(
       id: 'kamaicha',
@@ -1470,6 +1479,15 @@ abstract final class FolkCatalog {
       portability: 0.64,
       accentColor: Color(0xFF9C3D54),
       icon: Icons.music_note,
+      nativeName: 'कमायचा',
+      imagePath: 'assets/images/rj_inst_kamaicha.jpg',
+      origin: 'Jaisalmer & Barmer, Thar Desert',
+      occasion: 'Royal courts, twilight dunes & family celebrations',
+      history:
+          'Exclusively treasured by Manganiyar hereditary musicians for generations, the Kamaicha is carved from a single hollowed block of mango wood and remains one of India’s oldest surviving bowed lutes.',
+      culturalImportance:
+          'Widely celebrated as the emotional voice of desert memory, it preserves centuries-old Rajasthani genealogies, heroic ballads, and Maand melodies.',
+      trackId: 'tr_rj_inst_kamaicha',
     ),
     FolkInstrument(
       id: 'dholak',
@@ -1489,6 +1507,15 @@ abstract final class FolkCatalog {
       portability: 0.78,
       accentColor: AppColors.marigold,
       icon: Icons.graphic_eq,
+      nativeName: 'ढोलक',
+      imagePath: 'assets/images/mh_dholki.jpg',
+      origin: 'North, West & Central India',
+      occasion: 'Weddings, bhajan evenings, Lavani & harvest fairs',
+      history:
+          'Descended from ancient South Asian barrel drums, the versatile Dholak spread through folk theater, village courtyards, and devotional singing circles across almost every state.',
+      culturalImportance:
+          'Its approachable hand-played rhythm makes it India’s quintessential community drum — inviting neighbors, elders, and dancers alike to sing together.',
+      trackId: 'tr_mh_dholki',
     ),
     FolkInstrument(
       id: 'dotara',
@@ -1508,6 +1535,15 @@ abstract final class FolkCatalog {
       portability: 0.86,
       accentColor: Color(0xFF6A4A2E),
       icon: Icons.queue_music,
+      nativeName: 'দোতারা',
+      imagePath: 'assets/images/wb_inst_dotara.jpg',
+      origin: 'Bengal, Assam & Tripura river plains',
+      occasion: 'Bhatiali boat songs, Bhawaiya & Baul gatherings',
+      history:
+          'Flourishing since the 16th century among eastern river boatmen and cart drivers, the Dotara blends folk lute carpentry with delicate carved bird finials unique to each maker.',
+      culturalImportance:
+          'Its sparkling plucked rhythms anchor the living storytelling poetry of West Bengal and Assam, preserving tales of river journeys, devotion, and rural longing.',
+      trackId: 'tr_wb_dotara',
     ),
     FolkInstrument(
       id: 'algoza',
@@ -1527,6 +1563,15 @@ abstract final class FolkCatalog {
       portability: 0.98,
       accentColor: Color(0xFF34736B),
       icon: Icons.air,
+      nativeName: 'ਅਲਗੋਜ਼ਾ',
+      imagePath: 'assets/images/pb_inst_algoza.jpg',
+      origin: 'Punjab, Rajasthan & western plains',
+      occasion: 'Bhangra harvest festivals, Heer ballads & desert nights',
+      history:
+          'Born among pastoral shepherds across the five rivers of Punjab and the arid Thar borderlands, the paired bamboo Algoza relies on circular breathing techniques passed from master to disciple.',
+      culturalImportance:
+          'Its continuous golden drone and lilting twin melody turn open wheat fields and desert skies into natural concert halls celebrating joy and resilience.',
+      trackId: 'tr_pb_inst_algoza',
     ),
     FolkInstrument(
       id: 'bansuri',
@@ -1546,6 +1591,15 @@ abstract final class FolkCatalog {
       portability: 0.97,
       accentColor: AppColors.peacockTeal,
       icon: Icons.waves,
+      nativeName: 'बांसुरी',
+      imagePath: 'assets/images/hp_folk_nati.jpg',
+      origin: 'Assam bamboo groves & Himalayan valleys',
+      occasion: 'Bihu, Navratri, Pahadi Nati & dawn prayers',
+      history:
+          'One of the earliest wind instruments documented in Indian sculpture and pastoral folklore, the keyless bamboo Bansuri bridges ancient village songs and contemporary concert traditions.',
+      culturalImportance:
+          'Deeply woven into Indian mythology, poetry, and seasonal festivals, it evokes monsoon serenity, devotion, and heartfelt longing across every region.',
+      trackId: 'tr_hp_nati_ensemble',
     ),
     FolkInstrument(
       id: 'chenda',
@@ -1565,6 +1619,15 @@ abstract final class FolkCatalog {
       portability: 0.52,
       accentColor: AppColors.terracotta,
       icon: Icons.surround_sound,
+      nativeName: 'ചെണ്ട',
+      imagePath: 'assets/images/kl_chenda.jpg',
+      origin: 'Kerala & Coastal Karnataka temples',
+      occasion: 'Thrissur Pooram, Kathakali & Yakshagana nights',
+      history:
+          'Mentioned in historic Kerala temple chronicles for over 500 years, the cylindrical jackfruit-wood Chenda developed rich polyrhythmic ensembles known as Chenda Melam and Panchari Melam.',
+      culturalImportance:
+          'Its unmistakable thunderous resonance unites temple devotees, classical dancers, and village communities across southern India’s grandest nocturnal festivals.',
+      trackId: 'tr_kl_chenda',
     ),
     FolkInstrument(
       id: 'idakka',
@@ -1584,6 +1647,15 @@ abstract final class FolkCatalog {
       portability: 0.84,
       accentColor: Color(0xFF5D2D7A),
       icon: Icons.hourglass_bottom,
+      nativeName: 'ഇടയ്ക്ക',
+      imagePath: 'assets/images/kl_idakka.jpg',
+      origin: 'Kerala temple sanctuaries',
+      occasion: 'Sopana Sangeetham, dawn pujas & Panchavadyam',
+      history:
+          'Revered as a "Devavadyam" (divine instrument), the sculpted hourglass Idakka appears in centuries-old Kerala temple murals and accompanies the sacred singing steps of Sopana Sangeetham.',
+      culturalImportance:
+          'Capable of tracing full melodic ragas through hand-squeezed strap tension, the Idakka embodies Kerala’s serene bridge between devotional ritual and refined musical artistry.',
+      trackId: 'tr_kl_idakka',
     ),
     FolkInstrument(
       id: 'pung',
@@ -1603,6 +1675,15 @@ abstract final class FolkCatalog {
       portability: 0.66,
       accentColor: Color(0xFF28666E),
       icon: Icons.album,
+      nativeName: 'ঢোল / পুং',
+      imagePath: 'assets/images/as_folk_bihu.jpg',
+      origin: 'Brahmaputra Valley (Assam) & Manipur',
+      occasion: 'Rongali Bihu, Sankirtana & spring celebrations',
+      history:
+          'Integral to both Assamese Bihu harvest gatherings and Manipur’s graceful Pung Cholom tradition, these wooden barrel drums pair athletic leaping choreography with nuanced palm acoustics.',
+      culturalImportance:
+          'They serve as the vibrant communal pulse of Northeast India, uniting music, dance, seasonal gratitude, and ancestral storytelling into one celebratory art form.',
+      trackId: 'tr_as_bihu_ensemble',
     ),
     FolkInstrument(
       id: 'nagara',
@@ -1622,6 +1703,15 @@ abstract final class FolkCatalog {
       portability: 0.34,
       accentColor: AppColors.indigo,
       icon: Icons.radio_button_checked,
+      nativeName: 'नगाड़ा',
+      imagePath: 'assets/images/ka_inst_dollu.jpg',
+      origin: 'Odisha, Jharkhand, Rajasthan & North India',
+      occasion: 'Royal announcements, Chhau dances & temple fairs',
+      history:
+          'Historically mounted on elevated palace gateways (naubat khanas) and ceremonial processions, the booming kettledrum pair carried time-of-day ragas and urgent community news across miles.',
+      culturalImportance:
+          'Today the Nagara fuels dramatic Chhau martial dances, temple gatherings, and folk processions — symbolizing courage, festivity, and collective heritage.',
+      trackId: 'tr_ka_dollu',
     ),
   ];
 
