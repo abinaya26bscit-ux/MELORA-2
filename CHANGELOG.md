@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [601007a] - 2026-12-31 13:19:46 IST
+
+- **Progression**: `245a73d` --> `3123c97` --> `601007a`
+- **Old Commit Hash**: `245a73d`
+- **New Commit Hash**: `601007a`
+- **Timestamp (IST)**: `2026-12-31 13:19:46 IST`
+- **Commit Message**: `feat(audio): add Play, Pause, Resume, Stop controls, state display, missing-audio fallback, and fix player API mismatches`
+
+### Progression Summary
+Hardened `FolkAudioEngine` with asset-path normalization, stream/playback `onError` callbacks, and crash-proof `try/catch` guards for missing or unsupported audio files.
+Added `PlaybackStatus` (`idle`, `playing`, `paused`, `stopped`, `unavailable`), `playbackStatusLabel`, `audioMessage`, and explicit `pausePlayback()`, `resumePlayback()`, and `stopPlayback()` methods in `MeloraController` with graceful preview fallback.
+Updated `MiniPlayerBar`, `NowPlayingSheet`, `InstrumentDetailScreen`, `RegionalFolkScreen`, and `RegionalInstrumentsScreen` to show song name, state, status, Play/Pause/Resume, Stop, and missing-audio notices, and fixed 4 mismatched `MeloraController`/`WaveformBars`/`FolkTrack` API calls.
+Added unit and widget tests in `widget_test.dart` covering play, pause, resume, stop, missing audio fallback, and `MiniPlayerBar` controls.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`601007a`).
+
+---
+
 ## [245a73d] - 2026-12-31 13:07:48 IST
 
 - **Progression**: `0b56a8e` --> `d030497` --> `245a73d`
