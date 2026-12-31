@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0b56a8e] - 2026-12-31 13:02:58 IST
+
+- **Progression**: `b258dec` --> `daae0b2` --> `0b56a8e`
+- **Old Commit Hash**: `b258dec`
+- **New Commit Hash**: `0b56a8e`
+- **Timestamp (IST)**: `2026-12-31 13:02:58 IST`
+- **Commit Message**: `feat(states): add folk music and instrument sections for Assam, West Bengal, Karnataka, Andhra Pradesh, Odisha, Kashmir, and Himachal Pradesh`
+
+### Progression Summary
+Added separate Folk Music and Instruments screens for 7 states — Assam, West Bengal, Karnataka, Andhra Pradesh, Odisha, Kashmir, and Himachal Pradesh — built with `RegionalFolkScreen`, `RegionalInstrumentsScreen`, and 14 named wrappers in `state_sections.dart`.
+Created `RegionalTimelineMilestone`, `RegionalHeritageItem`, and `RegionalStateConfig` in `folk_models.dart`, plus `regional_heritage_data.dart` covering 21 folk traditions, 21 instruments, native script badges, heritage timelines, and 28 live WAV track records.
+Synthesized 28 offline 22.05 kHz 16-bit mono PCM WAV recordings (15s each) and bundled 28 regional 800×600 JPG photos (`as_*`, `wb_*`, `ka_*`, `ap_*`, `od_*`, `jk_*`, `hp_*`; authentic Bihu/Baul heroes preserved, other crops temporary pending quota).
+Wired all 7 states into `FolkCatalog.tracks`, `popularStates`, `HomeScreen` (`_openPopularState` + carousel with Folk Music & Instruments buttons), `InstrumentsScreen`, `widget_test.dart`, and `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`0b56a8e`).
+
+---
+
 ## [b258dec] - 2026-12-31 12:55:55 IST
 
 - **Progression**: `d496aab` --> `d082380` --> `b258dec`
