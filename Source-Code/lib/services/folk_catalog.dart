@@ -19,7 +19,7 @@ abstract final class FolkCatalog {
       description:
           'Born along the red earth roads of Birbhum and the riverbanks of Bengal, Baul music blends Sufi longing, Vaishnava devotion, and Tantric philosophy into luminous poetry.',
       culturalSignificance:
-          'Recognized by UNESCO as Intangible Cultural Heritage of Humanity, Baul songs bypass formal temples and celebrate the "Moner Manush" â€” the beloved living within every heart.',
+          'Recognized by UNESCO as Intangible Cultural Heritage of Humanity, Baul songs bypass formal temples and celebrate the "Moner Manush" — the beloved living within every heart.',
       signatureRhythm: 'Jhumur & Dadra (6 beats)',
       instrumentIds: ['ektara', 'dotara', 'dholak'],
       accentColor: Color(0xFF7B3E1E),
@@ -61,7 +61,7 @@ abstract final class FolkCatalog {
       description:
           'High-energy shoulders, soaring boliyan couplets, and the earth-shaking pulse of the double-headed dhol transform golden fields into ecstatic circles of celebration.',
       culturalSignificance:
-          'While Bhangra celebrates exuberant strength, Giddha showcases womenâ€™s sharp wit and rhythmic storytelling through synchronized claps and graceful spins.',
+          'While Bhangra celebrates exuberant strength, Giddha showcases women’s sharp wit and rhythmic storytelling through synchronized claps and graceful spins.',
       signatureRhythm: 'Chaal (8-beat swing)',
       instrumentIds: ['dholak', 'algoza'],
       accentColor: AppColors.marigold,
@@ -82,7 +82,7 @@ abstract final class FolkCatalog {
       description:
           'Set to brisk dholki patterns and shimmering ghungroo cascades, Lavani pairs razor-sharp social commentary and romantic abhinaya with breathtaking rhythmic footwork.',
       culturalSignificance:
-          'Historically sung to lift the spirits of soldiers and travelers across the Deccan plateau, Lavani remains one of Indiaâ€™s most expressive women-led narrative arts.',
+          'Historically sung to lift the spirits of soldiers and travelers across the Deccan plateau, Lavani remains one of India’s most expressive women-led narrative arts.',
       signatureRhythm: 'Dholki Theka (8 beats)',
       instrumentIds: ['dholak', 'bansuri'],
       accentColor: AppColors.rosePlum,
@@ -100,9 +100,9 @@ abstract final class FolkCatalog {
       community: 'Communities across Gujarat & Saurashtra',
       occasion: 'Sharad Purnima, Nine Nights of Navratri',
       description:
-          'Thousands move clockwise in concentric orbits around a perforated earthen pot holding a single flame â€” the Garbo â€” symbolizing the cosmic cycle of time and creation.',
+          'Thousands move clockwise in concentric orbits around a perforated earthen pot holding a single flame — the Garbo — symbolizing the cosmic cycle of time and creation.',
       culturalSignificance:
-          'Inscribed on UNESCOâ€™s Intangible Heritage list, Garba unites every generation through escalating three-clap rhythms, mirrored textiles, and devotional goddess songs.',
+          'Inscribed on UNESCO’s Intangible Heritage list, Garba unites every generation through escalating three-clap rhythms, mirrored textiles, and devotional goddess songs.',
       signatureRhythm: 'Hinch & Teen Taali (6 / 8 beats)',
       instrumentIds: ['dholak', 'bansuri'],
       accentColor: Color(0xFF6B2A7B),
@@ -139,7 +139,7 @@ abstract final class FolkCatalog {
       mood: 'Storytelling',
       era: '16th Century CE',
       community: 'Karavali & Malnad Troupes',
-      occasion: 'Post-Harvest Temple Nights (Novâ€“May)',
+      occasion: 'Post-Harvest Temple Nights (Nov–May)',
       description:
           'Performed from dusk till dawn under open skies, Yakshagana fuses improvised witty dialogues, ornate winged headgear, vigorous leaps, and resonant maddale-chande percussion.',
       culturalSignificance:
@@ -157,13 +157,13 @@ abstract final class FolkCatalog {
       region: 'South',
       category: 'Music',
       mood: 'Devotional',
-      era: '9thâ€“12th Century CE',
+      era: '9th–12th Century CE',
       community: 'Marar & Poduval Temple Musicians',
       occasion: 'Daily Sanctuary Rituals, Temple Festivals',
       description:
           'Sung beside the sacred inner steps ("sopana") of Kerala temples, delicate undulating notes are shaped solely by the curved hourglass drum called the idakka.',
       culturalSignificance:
-          'It bridges Keralaâ€™s folk pulse and classical heritage, guiding devotees gracefully from twilight stillness into radiant morning prayer.',
+          'It bridges Kerala’s folk pulse and classical heritage, guiding devotees gracefully from twilight stillness into radiant morning prayer.',
       signatureRhythm: 'Chempada & Adantha',
       instrumentIds: ['idakka', 'chenda'],
       accentColor: Color(0xFF4F2B6E),
@@ -379,7 +379,7 @@ abstract final class FolkCatalog {
       region: 'West',
       mood: 'Storytelling',
       language: 'Marathi',
-      durationSeconds: 236,
+      durationSeconds: 20,
       bpm: 124,
       ragaOrScale: 'Kafi / Pilu Folk',
       lyricsOriginal:
@@ -390,6 +390,7 @@ abstract final class FolkCatalog {
           'Crisp percussive turns highlight classic Maharashtrian poetic wit and expressive theatrical cadence.',
       accentColor: AppColors.rosePlum,
       icon: Icons.auto_awesome,
+      audioAsset: 'audio/mh_lavani.wav',
     ),
     FolkTrack(
       id: 'tr_sopana_dawn',
@@ -523,7 +524,7 @@ abstract final class FolkCatalog {
       lyricsOriginal:
           'Kavalai ellam marandhudu, kootam serndhu paadu...\nChennai theruvil inniku, gaana saththam kelunga!',
       lyricsTranslation:
-          'Leave every worry behind and sing with the crowd...\nTonight on Chennaiâ€™s lanes, hear the joyful Gaana rise!',
+          'Leave every worry behind and sing with the crowd...\nTonight on Chennai’s lanes, hear the joyful Gaana rise!',
       storyNote:
           'Bouncy street dholak groove layered with crisp group claps, off-beat jalra chimes, and a spirited reed hook celebrating everyday resilience and humor.',
       accentColor: Color(0xFF9C3D54),
@@ -633,7 +634,7 @@ abstract final class FolkCatalog {
       durationSeconds: 20,
       bpm: 138,
       ragaOrScale: 'Adi Tala Korvai',
-      lyricsOriginal: 'Tha-di-gi-na-thom â€¢ Deep ghum bass & crisp valanthalai...',
+      lyricsOriginal: 'Tha-di-gi-na-thom • Deep ghum bass & crisp valanthalai...',
       lyricsTranslation: 'Thunderous jackfruit-wood bass bends paired with rapid finger-cap bursts.',
       storyNote: 'Traditional temple Thavil solo capturing curved-stick bass slides and high-speed right-hand flourishes.',
       accentColor: Color(0xFFD97D2E),
@@ -653,7 +654,7 @@ abstract final class FolkCatalog {
       durationSeconds: 21,
       bpm: 78,
       ragaOrScale: 'Mohanam Raga',
-      lyricsOriginal: 'Sa â€¢ Ri2 â€¢ Ga3 â€¢ Pa â€¢ Dha2 â€¢ Sa (Mohanam phrasing)...',
+      lyricsOriginal: 'Sa • Ri2 • Ga3 • Pa • Dha2 • Sa (Mohanam phrasing)...',
       lyricsTranslation: 'Radiant South Indian double-reed melody soaring with smooth gamaka bends over a temple drone.',
       storyNote: 'Auspicious Mangala Isai recital modeling the unmistakable brass-bell resonance of the Nadaswaram.',
       accentColor: Color(0xFF9C6615),
@@ -726,7 +727,7 @@ abstract final class FolkCatalog {
     FolkTrack(
       id: 'tr_pb_giddha',
       title: 'Vaisakhi Giddha Circle',
-      artist: 'Malwa Womenâ€™s Ensemble',
+      artist: 'Malwa Women’s Ensemble',
       traditionId: 'bhangra',
       traditionName: 'Giddha',
       state: 'Punjab',
@@ -805,7 +806,7 @@ abstract final class FolkCatalog {
       durationSeconds: 20,
       bpm: 138,
       ragaOrScale: 'Chaal & Dhamal Solo',
-      lyricsOriginal: 'DHIN-dha dhin-da â€¢ dhin-TAK dha-da...',
+      lyricsOriginal: 'DHIN-dha dhin-da • dhin-TAK dha-da...',
       lyricsTranslation: 'Resonant dagga bass swings answered by rapid tilli stick rolls.',
       storyNote: 'Live-modeled barrel Dhol solo capturing leather pitch bends and bright stick flourishes.',
       accentColor: Color(0xFFD97D2E),
@@ -1321,6 +1322,112 @@ abstract final class FolkCatalog {
       icon: Icons.notifications_active_outlined,
       audioAsset: 'audio/gj_manjira.wav',
     ),
+    FolkTrack(
+      id: 'tr_mh_lavani',
+      title: 'Kolhapur Lavani Spark',
+      artist: 'Sahyadri Lavani Ensemble',
+      traditionId: 'lavani',
+      traditionName: 'Lavani',
+      state: 'Maharashtra',
+      region: 'West',
+      mood: 'Storytelling',
+      language: 'Marathi',
+      durationSeconds: 20,
+      bpm: 142,
+      ragaOrScale: 'Kafi / Lavani Theka',
+      lyricsOriginal:
+          'Zan-zanat ghungroo, dholkicha thaap...\nLavani chya suravar naachate raat!',
+      lyricsTranslation:
+          'Silver ankle bells shimmer over crisp dholki beats...\nTo the fiery pulse of Lavani, the night awakens!',
+      storyNote:
+          'Brisk Maharashtrian dholki, shimmering ghungroo cascades, and expressive Kafi reed turns.',
+      accentColor: Color(0xFF8E3B63),
+      icon: Icons.auto_awesome,
+      audioAsset: 'audio/mh_lavani.wav',
+    ),
+    FolkTrack(
+      id: 'tr_mh_powada',
+      title: 'Sahyadri Powada March',
+      artist: 'Pune Shahir Guild',
+      traditionId: 'lavani',
+      traditionName: 'Powada',
+      state: 'Maharashtra',
+      region: 'West',
+      mood: 'Martial',
+      language: 'Marathi',
+      durationSeconds: 20,
+      bpm: 130,
+      ragaOrScale: 'Heroic Fort Ballad',
+      lyricsOriginal:
+          'Ji re ji, gaaon shahiri gaana...\nSahyadri chya kadyavar, garje Shivrayancha naara!',
+      lyricsTranslation:
+          'Sing loud the heroic ballad of courage...\nAcross the Sahyadri cliffs, echoes of valor rise!',
+      storyNote:
+          'Commanding war-drum cadence accented by Lezim brass chains and sweeping Tutari horn fanfares.',
+      accentColor: Color(0xFFA64B3C),
+      icon: Icons.shield_outlined,
+      audioAsset: 'audio/mh_powada.wav',
+    ),
+    FolkTrack(
+      id: 'tr_mh_dholki',
+      title: 'Dholki Laggi Virtuoso',
+      artist: 'Satara Folk Percussion',
+      traditionId: 'lavani',
+      traditionName: 'Dholki',
+      state: 'Maharashtra',
+      region: 'West',
+      mood: 'Celebration',
+      language: 'Instrumental',
+      durationSeconds: 20,
+      bpm: 146,
+      ragaOrScale: 'Lavani Theka & Laggi',
+      lyricsOriginal: 'Rapid palm bass slides & crisp syahi treble pops...',
+      lyricsTranslation: 'Accelerating solo Dholki rhythmic cycles driving Maharashtrian dance.',
+      storyNote: 'Modeled dual-head hand drum capturing agile fingertip flourishes and warm leather slides.',
+      accentColor: Color(0xFFD97D2E),
+      icon: Icons.album,
+      audioAsset: 'audio/mh_dholki.wav',
+    ),
+    FolkTrack(
+      id: 'tr_mh_lezim',
+      title: 'Ganeshotsav Lezim March',
+      artist: 'Nashik Procession Troupe',
+      traditionId: 'lavani',
+      traditionName: 'Lezim',
+      state: 'Maharashtra',
+      region: 'West',
+      mood: 'Celebration',
+      language: 'Instrumental',
+      durationSeconds: 20,
+      bpm: 136,
+      ragaOrScale: 'Marching Folk Cadence',
+      lyricsOriginal: 'Sparkling brass disc chains & synchronized wooden snaps...',
+      lyricsTranslation: 'Energetic Lezim chain rhythms echoing through Gudi Padwa and Ganeshotsav streets.',
+      storyNote: 'Crisp metallic chain shimmer layered with hardwood handle snaps and dholki pulse.',
+      accentColor: Color(0xFF9C6615),
+      icon: Icons.celebration,
+      audioAsset: 'audio/mh_lezim.wav',
+    ),
+    FolkTrack(
+      id: 'tr_mh_tutari',
+      title: 'Raigad Tutari Fanfare',
+      artist: 'Deccan Brass Herald',
+      traditionId: 'lavani',
+      traditionName: 'Tutari',
+      state: 'Maharashtra',
+      region: 'West',
+      mood: 'Martial',
+      language: 'Instrumental',
+      durationSeconds: 21,
+      bpm: 72,
+      ragaOrScale: 'Ceremonial Brass Call',
+      lyricsOriginal: 'Golden crescent horn ringing across mountain fort ramparts...',
+      lyricsTranslation: 'Resonant royal Tutari calls heralding honor, courage, and auspicious beginnings.',
+      storyNote: 'Commanding brass harmonic swells with deep fort-courtyard echo and ceremonial drum hits.',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.campaign_outlined,
+      audioAsset: 'audio/mh_tutari.wav',
+    ),
   ];
 
   static const List<FolkInstrument> instruments = [
@@ -1370,7 +1477,7 @@ abstract final class FolkCatalog {
       states: 'Punjab, Rajasthan, Maharashtra, UP',
       materials: 'Sheesham or mango wood shell, leather heads, rope tension',
       description:
-          'Indiaâ€™s beloved two-headed hand drum uniting weddings, harvest fairs, devotional bhajans, and high-octane folk dances across the subcontinent.',
+          'India’s beloved two-headed hand drum uniting weddings, harvest fairs, devotional bhajans, and high-octane folk dances across the subcontinent.',
       playingTechnique:
           'The larger bass head creates warm pitch slides while the smaller treble head delivers crisp rhythmic phrasing using fingertips and palm edges.',
       traditionIds: ['bhangra', 'lavani', 'garba', 'baul', 'manganiyar'],
@@ -1408,7 +1515,7 @@ abstract final class FolkCatalog {
       states: 'Punjab, Rajasthan, Sindh border',
       materials: 'Seasoned bamboo twin flutes, beeswax',
       description:
-          'Paired wooden flutes blown together â€” one sustains a hypnotic golden drone while the second dances through agile folk ornamentation.',
+          'Paired wooden flutes blown together — one sustains a hypnotic golden drone while the second dances through agile folk ornamentation.',
       playingTechnique:
           'Master players use circular breathing so the melody never pauses, letting vibrant harvest tunes float endlessly across open fields.',
       traditionIds: ['bhangra', 'manganiyar'],
@@ -1643,16 +1750,16 @@ abstract final class FolkCatalog {
     CulturalStory(
       id: 'story_baul',
       title: 'The Song That Needs No Temple',
-      subtitle: 'How Bengalâ€™s wandering Bauls turned dusty roads into philosophy',
+      subtitle: 'How Bengal’s wandering Bauls turned dusty roads into philosophy',
       readMinutes: 4,
       region: 'East',
-      era: '19th Century â€¢ Lalon Fakir Era',
-      pullQuote: 'â€œIf the whole cosmos dwells inside this fragile clay vessel, why wander to distant stone walls?â€',
+      era: '19th Century • Lalon Fakir Era',
+      pullQuote: '“If the whole cosmos dwells inside this fragile clay vessel, why wander to distant stone walls?”',
       verseOriginal: 'Aami kothay pabo tare, amar moner manush je re...',
-      verseTranslation: 'Where shall I find that one â€” the beloved living quietly inside my own heart?',
+      verseTranslation: 'Where shall I find that one — the beloved living quietly inside my own heart?',
       paragraphs: [
         'For centuries, traveling Baul singers in saffron or patchwork robes walked between village fairs carrying only a gourd ektara and an iron ankle bell. Without books or rigid doctrines, they sang radical ideas of human equality long before modern slogans.',
-        'At the heart of every Baul verse lies the idea of the "Moner Manush" â€” the inner spirit shared by everyone regardless of caste or creed. Their songs gently tease pride and celebrate curiosity, compassion, and humor.',
+        'At the heart of every Baul verse lies the idea of the "Moner Manush" — the inner spirit shared by everyone regardless of caste or creed. Their songs gently tease pride and celebrate curiosity, compassion, and humor.',
         'Today, gatherings such as the Kenduli Mela draw listeners from around the world who sit on straw mats under winter stars, absorbing melodies that feel simultaneously ancient and startlingly fresh.',
       ],
       relatedTraditionId: 'baul',
@@ -1665,8 +1772,8 @@ abstract final class FolkCatalog {
       subtitle: 'Memory, genealogy, and the velvet voice of the kamaicha',
       readMinutes: 5,
       region: 'West',
-      era: '14thâ€“21st Century â€¢ Thar Heritage',
-      pullQuote: 'â€œIn a land where water is scarce, melody becomes the river that carries memory forward.â€',
+      era: '14th–21st Century • Thar Heritage',
+      pullQuote: '“In a land where water is scarce, melody becomes the river that carries memory forward.”',
       verseOriginal: 'Mhari ghoomar che nakhrali e maa...',
       verseTranslation: 'Oh mother, our spinning desert dance carries grace stitched in every fold of silk.',
       paragraphs: [
@@ -1684,12 +1791,12 @@ abstract final class FolkCatalog {
       subtitle: 'A single glowing lamp and nine nights of cosmic geometry',
       readMinutes: 3,
       region: 'West',
-      era: 'Living Tradition â€¢ Gujarat',
-      pullQuote: 'â€œEvery clap marks a heartbeat; every orbit returns us to the light at the center.â€',
+      era: 'Living Tradition • Gujarat',
+      pullQuote: '“Every clap marks a heartbeat; every orbit returns us to the light at the center.”',
       verseOriginal: 'Aavo mari behno, garbo ramva jaaiye...',
       verseTranslation: 'Come, my sisters, let us join the luminous circle tonight.',
       paragraphs: [
-        'The word Garba comes from "garbha deep" â€” a lamp glowing inside a perforated earthen pot. As dancers glide around it in concentric rings, rays of light speckle the courtyard like rotating constellations.',
+        'The word Garba comes from "garbha deep" — a lamp glowing inside a perforated earthen pot. As dancers glide around it in concentric rings, rays of light speckle the courtyard like rotating constellations.',
         'Unlike stage performances meant for passive viewing, Garba dissolves the boundary between artist and audience. Beginners step into the outer ring beside elders, discovering the shared rhythm through laughter and repetition.',
         'From hand-embroidered chaniya cholis to shimmering glass mirrors, visual craft and living rhythm become inseparable during Navratri.',
       ],
@@ -1703,8 +1810,8 @@ abstract final class FolkCatalog {
       subtitle: 'How grassroots storytellers command an entire epic arena',
       readMinutes: 4,
       region: 'Central',
-      era: 'Oral Tradition â€¢ Chhattisgarh',
-      pullQuote: 'â€œWhen the storyteller lifts her tambura, the village square becomes a golden palace.â€',
+      era: 'Oral Tradition • Chhattisgarh',
+      pullQuote: '“When the storyteller lifts her tambura, the village square becomes a golden palace.”',
       verseOriginal: 'Katha sunat jag jaage, ras barse re...',
       verseTranslation: 'When the story wakes the night, delight falls like gentle rain.',
       paragraphs: [
@@ -1727,7 +1834,7 @@ abstract final class FolkCatalog {
       defaultBpm: 108,
       usage: 'Bhangra, Qawwali, Manganiyar, Garba',
       description:
-          'Indiaâ€™s most exuberant 8-beat folk groove â€” instantly danceable, swinging gently between resonant bass ("Dha") and airy open claps ("Na").',
+          'India’s most exuberant 8-beat folk groove — instantly danceable, swinging gently between resonant bass ("Dha") and airy open claps ("Na").',
       beats: [
         TalaBeat(number: 1, bol: 'Dha', isSam: true, isTali: true),
         TalaBeat(number: 2, bol: 'Ge'),
@@ -1809,7 +1916,7 @@ abstract final class FolkCatalog {
   static const List<QuizQuestion> quizQuestions = [
     QuizQuestion(
       id: 'q1',
-      question: 'Which single-string gourd instrument is iconic to Bengalâ€™s wandering Baul minstrels?',
+      question: 'Which single-string gourd instrument is iconic to Bengal’s wandering Baul minstrels?',
       options: ['Sarod', 'Ektara', 'Mridangam', 'Santoor'],
       correctIndex: 1,
       explanation:
@@ -1894,7 +2001,7 @@ abstract final class FolkCatalog {
       options: ['Algoza', 'Dotara', 'Ektara', 'Khartal'],
       correctIndex: 0,
       explanation:
-          'The Algoza pairs two bamboo flutes â€” one holds a continuous drone while the other plays nimble melodies.',
+          'The Algoza pairs two bamboo flutes — one holds a continuous drone while the other plays nimble melodies.',
       regionTag: 'North',
     ),
   ];
@@ -1961,7 +2068,7 @@ abstract final class FolkCatalog {
       name: 'Tamil Nadu',
       region: 'South',
       tagline: 'Parai, Villupattu & Gaana',
-      signatureForms: 'Parai Isai â€¢ Villupattu â€¢ Gaana',
+      signatureForms: 'Parai Isai • Villupattu • Gaana',
       imagePath: 'assets/images/parai_isai.jpg',
       accentColor: Color(0xFF6B2A7B),
     ),
@@ -1969,7 +2076,7 @@ abstract final class FolkCatalog {
       name: 'Rajasthan',
       region: 'West',
       tagline: 'Desert twilight ballads',
-      signatureForms: 'Manganiyar â€¢ Maand â€¢ Kamaicha',
+      signatureForms: 'Manganiyar • Maand • Kamaicha',
       imagePath: 'assets/images/rajasthani_folk.jpg',
       accentColor: Color(0xFF9C3D54),
     ),
@@ -1977,7 +2084,7 @@ abstract final class FolkCatalog {
       name: 'Punjab',
       region: 'North',
       tagline: 'Golden harvest rhythm',
-      signatureForms: 'Bhangra â€¢ Giddha â€¢ Dhol',
+      signatureForms: 'Bhangra • Giddha • Dhol',
       imagePath: 'assets/images/bhangra_punjab.jpg',
       accentColor: Color(0xFFD97D2E),
     ),
@@ -1985,7 +2092,7 @@ abstract final class FolkCatalog {
       name: 'Gujarat',
       region: 'West',
       tagline: 'Nine luminous nights',
-      signatureForms: 'Garba â€¢ Dandiya â€¢ Raas',
+      signatureForms: 'Garba • Dandiya • Raas',
       imagePath: 'assets/images/garba_gujarat.jpg',
       accentColor: Color(0xFF6B2A7B),
     ),
@@ -1993,7 +2100,7 @@ abstract final class FolkCatalog {
       name: 'West Bengal',
       region: 'East',
       tagline: 'Mystic river minstrels',
-      signatureForms: 'Baul â€¢ Bhatiali â€¢ Ektara',
+      signatureForms: 'Baul • Bhatiali • Ektara',
       imagePath: 'assets/images/baul_bengal.jpg',
       accentColor: Color(0xFF7B3E1E),
     ),
@@ -2001,7 +2108,7 @@ abstract final class FolkCatalog {
       name: 'Assam',
       region: 'Northeast',
       tagline: 'Spring songs of the valley',
-      signatureForms: 'Bihu Geet â€¢ Pepa â€¢ Dhol',
+      signatureForms: 'Bihu Geet • Pepa • Dhol',
       imagePath: 'assets/images/bihu_assam.jpg',
       accentColor: Color(0xFF236E73),
     ),
@@ -2009,9 +2116,17 @@ abstract final class FolkCatalog {
       name: 'Kerala',
       region: 'South',
       tagline: 'Dawn temple hymns',
-      signatureForms: 'Sopana â€¢ Idakka â€¢ Chenda',
+      signatureForms: 'Sopana • Idakka • Chenda',
       imagePath: 'assets/images/sopana_kerala.jpg',
       accentColor: Color(0xFF4F2B6E),
+    ),
+    PopularState(
+      name: 'Maharashtra',
+      region: 'West',
+      tagline: 'Lavani fire & heroic ballads',
+      signatureForms: 'Lavani • Powada • Tutari',
+      imagePath: 'assets/images/mh_lavani.jpg',
+      accentColor: Color(0xFF8E3B63),
     ),
   ];
 
@@ -2107,7 +2222,7 @@ abstract final class FolkCatalog {
       id: 'pm_desert',
       title: 'Twilight Recital on the Dunes',
       location: 'Jaisalmer, Rajasthan',
-      tag: 'LIVE â€¢ MANGANIYAR',
+      tag: 'LIVE • MANGANIYAR',
       caption: 'Lantern-lit desert strings echoing across golden sand as evening settles into royal indigo.',
       imagePath: 'assets/images/rajasthani_folk.jpg',
       accentColor: Color(0xFF9C3D54),
@@ -2116,7 +2231,7 @@ abstract final class FolkCatalog {
       id: 'pm_garba',
       title: 'Orbiting the Sacred Lamp',
       location: 'Ahmedabad, Gujarat',
-      tag: 'FESTIVAL â€¢ NAVRATRI',
+      tag: 'FESTIVAL • NAVRATRI',
       caption: 'Hundreds whirl in synchronized three-clap rhythms beneath glowing sandstone arches.',
       imagePath: 'assets/images/garba_gujarat.jpg',
       accentColor: Color(0xFF6B2A7B),
@@ -2125,7 +2240,7 @@ abstract final class FolkCatalog {
       id: 'pm_bhangra',
       title: 'Golden Hour Dhol Circle',
       location: 'Amritsar, Punjab',
-      tag: 'HARVEST â€¢ VAISAKHI',
+      tag: 'HARVEST • VAISAKHI',
       caption: 'Thunderous wooden dhols and jubilant leaps herald the ripening wheat fields.',
       imagePath: 'assets/images/bhangra_punjab.jpg',
       accentColor: Color(0xFFD97D2E),
@@ -2134,7 +2249,7 @@ abstract final class FolkCatalog {
       id: 'pm_sopana',
       title: 'Dawn Hymns on Stone Steps',
       location: 'Thrissur, Kerala',
-      tag: 'SANCTUARY â€¢ SOPANA',
+      tag: 'SANCTUARY • SOPANA',
       caption: 'Brass oil lamps shimmer as gentle idakka tones open the quiet temple morning.',
       imagePath: 'assets/images/sopana_kerala.jpg',
       accentColor: Color(0xFF4F2B6E),
@@ -2143,7 +2258,7 @@ abstract final class FolkCatalog {
       id: 'pm_baul',
       title: 'Song of the Red Earth Road',
       location: 'Birbhum, West Bengal',
-      tag: 'ACOUSTIC â€¢ BAUL',
+      tag: 'ACOUSTIC • BAUL',
       caption: 'A solitary gourd ektara carries timeless verses of inner joy beneath warm banyan shade.',
       imagePath: 'assets/images/baul_bengal.jpg',
       accentColor: Color(0xFF7B3E1E),
@@ -2152,7 +2267,7 @@ abstract final class FolkCatalog {
       id: 'pm_bihu',
       title: 'Spring Rhythm of Brahmaputra',
       location: 'Jorhat, Assam',
-      tag: 'SPRING â€¢ BOHAG BIHU',
+      tag: 'SPRING • BOHAG BIHU',
       caption: 'Ivory Muga silk and joyful bamboo melodies greet the new Assamese year.',
       imagePath: 'assets/images/bihu_assam.jpg',
       accentColor: Color(0xFF236E73),
@@ -2163,14 +2278,14 @@ abstract final class FolkCatalog {
     TamilNaduFolkForm(
       id: 'tn_parai',
       name: 'Parai Isai (Thappu)',
-      tamilTitle: 'à®ªà®±à¯ˆ à®‡à®šà¯ˆ',
+      tamilTitle: 'பறை இசை',
       category: 'Parai Isai',
       era: 'Sangam Era (2,000+ years)',
       originRegions: 'Madurai, Tirunelveli, Thanjavur & across Tamil Nadu',
       description:
-          'One of the oldest percussion traditions in the world, Parai Isai uses a circular wooden frame drum wrapped in stretched skin and played with two slender bamboo sticks â€” one thick for resonant bass thumps and one thin for rapid sparkling beats.',
+          'One of the oldest percussion traditions in the world, Parai Isai uses a circular wooden frame drum wrapped in stretched skin and played with two slender bamboo sticks — one thick for resonant bass thumps and one thin for rapid sparkling beats.',
       history:
-          'Mentioned in ancient Sangam literature such as the Purananuru and Tholkappiyam, the Parai originally served as Tamil Naduâ€™s public voice â€” announcing royal decrees, rainfall warnings, temple festivals, harvests, and celebrations. Today, vibrant Parai ensembles lead global cultural stages and youth empowerment collectives with unmistakable energy.',
+          'Mentioned in ancient Sangam literature such as the Purananuru and Tholkappiyam, the Parai originally served as Tamil Nadu’s public voice — announcing royal decrees, rainfall warnings, temple festivals, harvests, and celebrations. Today, vibrant Parai ensembles lead global cultural stages and youth empowerment collectives with unmistakable energy.',
       instruments: ['Parai (Thappu Frame Drum)', 'Chittu Kuchi (Thin Stick)', 'Adi Kuchi (Bass Stick)', 'Jalra Cymbals'],
       occasion: 'Temple festivals, Pongal, social gatherings, weddings & stage showcases',
       imagePath: 'assets/images/parai_isai.jpg',
@@ -2181,14 +2296,14 @@ abstract final class FolkCatalog {
     TamilNaduFolkForm(
       id: 'tn_villupattu',
       name: 'Villupattu (Bow Song)',
-      tamilTitle: 'à®µà®¿à®²à¯à®²à¯à®ªà¯à®ªà®¾à®Ÿà¯à®Ÿà¯',
+      tamilTitle: 'வில்லுப்பாட்டு',
       category: 'Villupattu',
       era: '15th Century CE onwards',
       originRegions: 'Tirunelveli, Thoothukudi, Kanyakumari & Tenkasi',
       description:
           'Literally translating to "bow song," Villupattu is an animated musical storytelling art where a giant arched bow adorned with shimmering brass bells rests atop an earthen terracotta water pot (kudam). The lead singer weaves witty tales, myths, and social messages with chorus call-and-response.',
       history:
-          'Flourishing across southern Tamil Naduâ€™s temple courtyards under night lanterns, Villupattu evolved as a beloved oral university â€” teaching folklore, village heroes, epic legends, and contemporary public awareness through unforgettable humor, melody, and rhythmic interplay.',
+          'Flourishing across southern Tamil Nadu’s temple courtyards under night lanterns, Villupattu evolved as a beloved oral university — teaching folklore, village heroes, epic legends, and contemporary public awareness through unforgettable humor, melody, and rhythmic interplay.',
       instruments: ['Villu (Bell-Adorned Bow)', 'Kudam (Earthen Pot)', 'Veesukol (Bow Sticks)', 'Katta (Wooden Clappers)', 'Jalra'],
       occasion: 'Sudalai Madan & Amman temple nights, Pongal fairs, community awareness events',
       imagePath: 'assets/images/villupattu.jpg',
@@ -2199,9 +2314,9 @@ abstract final class FolkCatalog {
     TamilNaduFolkForm(
       id: 'tn_gaana',
       name: 'Chennai Gaana',
-      tamilTitle: 'à®•à®¾à®©à®¾ à®ªà®¾à®Ÿà®²à¯',
+      tamilTitle: 'கானா பாடல்',
       category: 'Gaana',
-      era: '19th Century â€“ Present',
+      era: '19th Century – Present',
       originRegions: 'North & Central Chennai (Royapuram, Vyasarpadi, Mylapore)',
       description:
           'Born in the lively lanes and coastal neighborhoods of Madras, Gaana is spontaneous, humorous, deeply soulful urban folk music. Blending sharp poetic wordplay with bouncing dholak, parai, and clapping rhythms, it turns everyday joys, friendships, and struggles into unforgettable sing-alongs.',
@@ -2217,12 +2332,12 @@ abstract final class FolkCatalog {
     TamilNaduFolkForm(
       id: 'tn_traditional',
       name: 'Traditional Village Songs',
-      tamilTitle: 'à®•à®¿à®°à®¾à®®à®¿à®¯à®ªà¯ à®ªà®¾à®Ÿà®²à¯à®•à®³à¯',
+      tamilTitle: 'கிராமியப் பாடல்கள்',
       category: 'Traditional Songs',
       era: 'Ancient Agrarian Heritage',
       originRegions: 'Kongu, Cauvery Delta, Madurai & Ramanathapuram',
       description:
-          'From the graceful silk-scarf lines of Oyilattam and jasmine-crowned brass pots of Karagattam to soothing Themmangu field songs and circular Kummi harvest dances, Tamil Naduâ€™s rural repertoire honors rain, earth, devotion, and community togetherness.',
+          'From the graceful silk-scarf lines of Oyilattam and jasmine-crowned brass pots of Karagattam to soothing Themmangu field songs and circular Kummi harvest dances, Tamil Nadu’s rural repertoire honors rain, earth, devotion, and community togetherness.',
       history:
           'Sung across generations during sowing, harvest, weddings, and temple processions, these melodies preserve regional dialects, agricultural wisdom, and timeless Carnatic folk modes like Mohanam and Shankarabharanam purely through joyful communal memory.',
       instruments: ['Thavil', 'Nadaswaram', 'Bamboo Kuzhal', 'Udukkai', 'Kolattam Sticks', 'Ankle Bells'],
@@ -2248,6 +2363,124 @@ abstract final class FolkCatalog {
 
   static List<FolkTrack> get gujaratLiveTracks =>
       tracks.where((t) => t.state == 'Gujarat' && t.hasLiveAudio).toList();
+
+  static List<FolkTrack> get maharashtraLiveTracks =>
+      tracks.where((t) => t.state == 'Maharashtra' && t.hasLiveAudio).toList();
+
+  static const List<MaharashtraShowcaseItem> maharashtraItems = [
+    MaharashtraShowcaseItem(
+      id: 'mh_lavani',
+      name: 'Lavani',
+      marathiTitle: 'लावणी',
+      category: 'Lavani',
+      isInstrument: false,
+      era: '18th Century Peshwa & Deccan Era',
+      origin: 'Kolhapur, Satara, Pune & Solapur',
+      description:
+          'Blending radiant silk Nauvari sarees, dramatic eye expressions (abhinaya), and razor-sharp rhythmic footwork, Lavani pairs witty romance and social poetry with electrifying dholki cycles.',
+      history:
+          'Derived from "lavanya" (beauty), Lavani flourished across the Maratha heartland to uplift soldiers and travelers through bold women-led storytelling. Modern icons like Sulochana Chavan brought it to national acclaim.',
+      details: 'Two classic streams: Baithakichi (seated intimate singing) and Phadachi (energetic stage dance).',
+      materialsOrInstruments: 'Dholki, Ghungroo ankle bells, Harmonium, Tabla & Manjira',
+      occasion: 'Gudi Padwa, village jatra fairs, theatre festivals & cultural concerts',
+      imagePath: 'assets/images/mh_lavani.jpg',
+      trackId: 'tr_mh_lavani',
+      accentColor: Color(0xFF8E3B63),
+      icon: Icons.auto_awesome,
+    ),
+    MaharashtraShowcaseItem(
+      id: 'mh_powada',
+      name: 'Powada',
+      marathiTitle: 'पोवाडा',
+      category: 'Powada',
+      isInstrument: false,
+      era: '17th Century Maratha Heritage',
+      origin: 'Raigad, Pune, Satara & Sahyadri hill forts',
+      description:
+          'A stirring heroic ballad form performed by Shahir poet-singers to recount legendary battles, valor, and social justice with thunderous vocal projection and dramatic pauses.',
+      history:
+          'Early Powadas date to Agindas celebrating Chhatrapati Shivaji Maharaj’s courage in 1659. Passed orally across villages, Powada inspired community pride through centuries of Maharashtrian history.',
+      details: 'Built around rhythmic refrains ("Ji re ji!") echoed powerfully by backing singers.',
+      materialsOrInstruments: 'Duff / Daf frame drum, Dholki, Tutari horn, Tuntune & Manjira',
+      occasion: 'Shiv Jayanti, Independence celebrations, fort festivals & stage epics',
+      imagePath: 'assets/images/mh_powada.jpg',
+      trackId: 'tr_mh_powada',
+      accentColor: Color(0xFFA64B3C),
+      icon: Icons.shield_outlined,
+    ),
+    MaharashtraShowcaseItem(
+      id: 'mh_dholki',
+      name: 'Dholki',
+      marathiTitle: 'ढोलकी',
+      category: 'Dholki',
+      isInstrument: true,
+      era: 'Classic Deccan Folk Percussion',
+      origin: 'Across rural & urban Maharashtra',
+      description:
+          'Compact, agile, and blisteringly expressive, the Maharashtrian Dholki powers Lavani, Tamasha, and joyful street bhajans with crisp treble snaps and sliding bass swells.',
+      history:
+          'Developed as a nimble cousin of the North Indian dholak tailored to fast Marathi theatre rhythms, master Dholki players converse directly with dancers’ ankle bells beat for beat.',
+      details: 'Strapped across the waist; played standing or seated with lightning-fast fingertip laggi rolls.',
+      materialsOrInstruments: 'Turned mango/shisham wood shell, tuned leather heads, black tuning paste (syahi)',
+      occasion: 'Lavani concerts, Tamasha theatre, weddings & village fairs',
+      imagePath: 'assets/images/mh_dholki.jpg',
+      trackId: 'tr_mh_dholki',
+      accentColor: Color(0xFFD97D2E),
+      icon: Icons.album,
+      pitchProfile: 0.56,
+      resonanceProfile: 0.88,
+      tempoRole: 0.99,
+      portability: 0.86,
+    ),
+    MaharashtraShowcaseItem(
+      id: 'mh_lezim',
+      name: 'Lezim',
+      marathiTitle: 'लेझीम',
+      category: 'Lezim',
+      isInstrument: true,
+      era: 'Traditional Martial & Festival Dance',
+      origin: 'Pune, Kolhapur, Nashik & Sangli',
+      description:
+          'A wooden frame strung with shimmering iron-brass disc chains swung in joyful geometric synchronization, turning street processions into sparkling waves of sound and athletics.',
+      history:
+          'Once practiced as rhythmic strength conditioning inside Maratha akhadas (gymnasiums), Lezim evolved into one of Maharashtra’s most beloved school, festival, and community procession arts.',
+      details: 'Played in crisp four-count leaps and twists so hundreds of brass discs chime as one voice.',
+      materialsOrInstruments: 'Seasoned wooden handle bar, iron chain links, thin circular brass jingle plates',
+      occasion: 'Ganeshotsav, Gudi Padwa, Republic Day & cultural parades',
+      imagePath: 'assets/images/mh_lezim.jpg',
+      trackId: 'tr_mh_lezim',
+      accentColor: Color(0xFF9C6615),
+      icon: Icons.celebration,
+      pitchProfile: 0.92,
+      resonanceProfile: 0.82,
+      tempoRole: 0.95,
+      portability: 0.94,
+    ),
+    MaharashtraShowcaseItem(
+      id: 'mh_tutari',
+      name: 'Tutari',
+      marathiTitle: 'तुतारी',
+      category: 'Tutari',
+      isInstrument: true,
+      era: '17th Century Royal Herald Horn',
+      origin: 'Sahyadri forts & Maratha courts',
+      description:
+          'A sweeping C-shaped gleaming brass horn whose unforgettable heroic roar opens auspicious ceremonies, fort festivals, and Marathi cultural celebrations across the land.',
+      history:
+          'Historically sounded from mountain watchtowers to herald royal arrivals, victories, and warnings across misty valleys, the Tutari remains a proud symbol of Maharashtrian honor and heritage.',
+      details: 'Blown with steady lip tension through a cupped mouthpiece to sustain soaring harmonic calls.',
+      materialsOrInstruments: 'Hand-beaten crescent brass or copper tubing, wide flared bell, cloth tassels',
+      occasion: 'Shiv Jayanti, auspicious welcomes, weddings & grand stage openings',
+      imagePath: 'assets/images/mh_tutari.jpg',
+      trackId: 'tr_mh_tutari',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.campaign_outlined,
+      pitchProfile: 0.72,
+      resonanceProfile: 0.98,
+      tempoRole: 0.42,
+      portability: 0.70,
+    ),
+  ];
 
   static const List<GujaratShowcaseItem> gujaratItems = [
     GujaratShowcaseItem(
@@ -2637,11 +2870,11 @@ abstract final class FolkCatalog {
     PunjabInstrumentShowcase(
       id: 'pb_i_dhol',
       name: 'Dhol',
-      punjabiName: 'à¨¢à©‹à¨²',
+      punjabiName: 'ਢੋਲ',
       family: 'Double-Headed Barrel Drum',
       origin: 'Ancient Punjab plains (Majha, Doaba & Malwa)',
       history:
-          'Long serving as Punjabâ€™s community herald, the Dhol announced village gatherings, harvest victories, and joyous festivals. Masters like Ustad Lal Singh Bhatti popularized its unmistakable "chaal" groove on global stages.',
+          'Long serving as Punjab’s community herald, the Dhol announced village gatherings, harvest victories, and joyous festivals. Masters like Ustad Lal Singh Bhatti popularized its unmistakable "chaal" groove on global stages.',
       usage:
           'Central heartbeat of Bhangra, wedding processions (baraat), Vaisakhi harvest fairs, Lohri bonfires, and sports celebrations across India and the diaspora.',
       materials: 'Carved mango or sheesham wood barrel, goat/buffalo skin heads, cotton rope tuning',
@@ -2659,7 +2892,7 @@ abstract final class FolkCatalog {
     PunjabInstrumentShowcase(
       id: 'pb_i_tumbi',
       name: 'Tumbi',
-      punjabiName: 'à¨¤à©‚à©°à¨¬à©€',
+      punjabiName: 'ਤੂੰਬੀ',
       family: 'Single-String Plucked Lute',
       origin: 'Doaba & Malwa regions of Punjab',
       history:
@@ -2681,7 +2914,7 @@ abstract final class FolkCatalog {
     PunjabInstrumentShowcase(
       id: 'pb_i_algoza',
       name: 'Algoza',
-      punjabiName: 'à¨…à¨²à¨—à©‹à¨œà¨¼à¨¾',
+      punjabiName: 'ਅਲਗੋਜ਼ਾ',
       family: 'Paired Bamboo Wind Flutes',
       origin: 'Punjab, Sindh & Northwestern India',
       history:
@@ -2703,7 +2936,7 @@ abstract final class FolkCatalog {
     PunjabInstrumentShowcase(
       id: 'pb_i_chimta',
       name: 'Chimta (Chinta)',
-      punjabiName: 'à¨šà¨¿à¨®à¨Ÿà¨¾',
+      punjabiName: 'ਚਿਮਟਾ',
       family: 'Metallic Folk Percussion Tongs',
       origin: 'Agrarian hearths & Sufi shrines of Punjab',
       history:
@@ -2725,7 +2958,7 @@ abstract final class FolkCatalog {
     PunjabInstrumentShowcase(
       id: 'pb_i_dhad',
       name: 'Dhad',
-      punjabiName: 'à¨¢à©±à¨¡',
+      punjabiName: 'ਢੱਡ',
       family: 'Waisted Hourglass Drum',
       origin: '16th-century Dhadi ballad tradition of Punjab',
       history:
@@ -2750,9 +2983,9 @@ abstract final class FolkCatalog {
     PunjabFolkForm(
       id: 'pb_bhangra',
       name: 'Bhangra',
-      punjabiTitle: 'à¨­à©°à¨—à©œà¨¾',
+      punjabiTitle: 'ਭੰਗੜਾ',
       category: 'Bhangra',
-      era: '17th Century CE â€“ Present',
+      era: '17th Century CE – Present',
       originRegions: 'Sialkot, Majha & Doaba plains of Punjab',
       description:
           'An electrifying celebration of harvest abundance driven by the thunderous double-headed dhol. Shoulders lift, arms soar skyward, and crisp tumbi hooks propel dancers into ecstatic leaps of joy.',
@@ -2768,14 +3001,14 @@ abstract final class FolkCatalog {
     PunjabFolkForm(
       id: 'pb_giddha',
       name: 'Giddha',
-      punjabiTitle: 'à¨—à¨¿à©±à¨§à¨¾',
+      punjabiTitle: 'ਗਿੱਧਾ',
       category: 'Giddha',
       era: 'Ancient Folk Ring Dance',
       originRegions: 'Malwa, Doaba & Majha villages',
       description:
-          'Punjabâ€™s iconic women-led circle dance balancing grace, humor, and thunderous synchronized clapping (tali). Performers step forward in pairs to enact witty everyday vignettes while the ring echoes the beat.',
+          'Punjab’s iconic women-led circle dance balancing grace, humor, and thunderous synchronized clapping (tali). Performers step forward in pairs to enact witty everyday vignettes while the ring echoes the beat.',
       history:
-          'Descended from ancient ring dances celebrating earthâ€™s fertility and the monsoon season of Teej, Giddha gave women an exuberant public stage for poetry, laughter, sharp social observation, and unbreakable sisterhood across generations.',
+          'Descended from ancient ring dances celebrating earth’s fertility and the monsoon season of Teej, Giddha gave women an exuberant public stage for poetry, laughter, sharp social observation, and unbreakable sisterhood across generations.',
       instruments: ['Synchronized Hand Claps (Tali)', 'Dholki', 'Chimta', 'Ghungroo'],
       occasion: 'Teej (Teeyan), weddings, Lohri & harvest celebrations',
       imagePath: 'assets/images/pb_giddha.jpg',
@@ -2786,14 +3019,14 @@ abstract final class FolkCatalog {
     PunjabFolkForm(
       id: 'pb_boliyan',
       name: 'Boliyan',
-      punjabiTitle: 'à¨¬à©‹à¨²à©€à¨†à¨‚',
+      punjabiTitle: 'ਬੋਲੀਆਂ',
       category: 'Boliyan',
       era: 'Living Oral Tradition',
       originRegions: 'Across Majha, Doaba, Malwa & Puadh',
       description:
           'Sparkling call-and-response folk couplets sung over bouncy dholki and single-string tumbi riffs. Quick-witted lines tease family, praise courage, celebrate love, and invite the entire gathering to shout the chorus.',
       history:
-          'Improvised on the spot in village courtyards and wedding processions, Boliyan served as Punjabâ€™s living chronicle of humor, romance, and community spirit. Many beloved modern Punjabi songs trace their rhythmic cadences directly back to classic folk boliyan.',
+          'Improvised on the spot in village courtyards and wedding processions, Boliyan served as Punjab’s living chronicle of humor, romance, and community spirit. Many beloved modern Punjabi songs trace their rhythmic cadences directly back to classic folk boliyan.',
       instruments: ['Tumbi', 'Dholak', 'Algoza', 'Chimta', 'Claps'],
       occasion: 'Weddings (Sangeet & Jaago), Bhangra/Giddha circles & fairs',
       imagePath: 'assets/images/pb_boliyan.jpg',
@@ -2804,10 +3037,10 @@ abstract final class FolkCatalog {
     PunjabFolkForm(
       id: 'pb_folk_songs',
       name: 'Punjabi Folk Songs (Heer & Lok Geet)',
-      punjabiTitle: 'à¨ªà©°à¨œà¨¾à¨¬à©€ à¨²à©‹à¨• à¨—à©€à¨¤',
+      punjabiTitle: 'ਪੰਜਾਬੀ ਲੋਕ ਗੀਤ',
       category: 'Punjabi Folk Songs',
       era: '16th Century Sufi & Ballad Era',
-      originRegions: 'Five Rivers â€” Chenab, Ravi, Beas, Sutlej & Jhelum heritage',
+      originRegions: 'Five Rivers — Chenab, Ravi, Beas, Sutlej & Jhelum heritage',
       description:
           'From soulful Heer-Ranjha ballads and heartfelt Suhag wedding prayers to playful Tappe and pastoral melodies, Punjabi Lok Geet capture devotion, hospitality, bravery, and deep longing for home.',
       history:
@@ -2825,14 +3058,14 @@ abstract final class FolkCatalog {
     TamilNaduInstrumentShowcase(
       id: 'tn_i_parai',
       name: 'Parai',
-      tamilName: 'à®ªà®±à¯ˆ',
+      tamilName: 'பறை',
       family: 'Circular Frame Drum',
       regions: 'Madurai, Thanjavur & across Tamil Nadu',
       materials: 'Carved neem-wood circular frame, stretched leather head, woven strap',
       description:
-          'One of Tamil Naduâ€™s most ancient percussion icons, hailed in Sangam poetry as the heartbeat of public announcements, rain prayers, and joyful village dances.',
+          'One of Tamil Nadu’s most ancient percussion icons, hailed in Sangam poetry as the heartbeat of public announcements, rain prayers, and joyful village dances.',
       playingTechnique:
-          'Played while slung across the shoulder using two contrasting bamboo sticks â€” a thicker stick delivers deep thumps while a thin flexible stick adds rapid sparkling patterns.',
+          'Played while slung across the shoulder using two contrasting bamboo sticks — a thicker stick delivers deep thumps while a thin flexible stick adds rapid sparkling patterns.',
       occasions: 'Temple festivals, Pongal, social gatherings, weddings & stage performances',
       imagePath: 'assets/images/tn_inst_parai.jpg',
       trackId: 'tr_tn_inst_parai',
@@ -2846,7 +3079,7 @@ abstract final class FolkCatalog {
     TamilNaduInstrumentShowcase(
       id: 'tn_i_thavil',
       name: 'Thavil',
-      tamilName: 'à®¤à®µà®¿à®²à¯',
+      tamilName: 'தவில்',
       family: 'Barrel Temple Drum',
       regions: 'Kumbakonam, Thanjavur, Nagapattinam & Madurai',
       materials: 'Hollowed jackfruit-wood shell, dual leather heads, braided lacing rings',
@@ -2867,12 +3100,12 @@ abstract final class FolkCatalog {
     TamilNaduInstrumentShowcase(
       id: 'tn_i_nadaswaram',
       name: 'Nadaswaram',
-      tamilName: 'à®¨à®¾à®¤à®¸à¯à®µà®°à®®à¯',
+      tamilName: 'நாதஸ்வரம்',
       family: 'Double-Reed Wind Pipe',
       regions: 'Cauvery Delta, Chidambaram, Srirangam & Tirunelveli',
       materials: 'Aged aacha (dark hardwood) body, flared brass bell, cane double reed',
       description:
-          'Widely celebrated as the worldâ€™s loudest non-brass acoustic wind instrument, its radiant voice carries auspicious morning ragas across entire temple towns.',
+          'Widely celebrated as the world’s loudest non-brass acoustic wind instrument, its radiant voice carries auspicious morning ragas across entire temple towns.',
       playingTechnique:
           'Players sustain seamless melodic phrases using precise lip control, finger slides (gamakas), and breath strength, often adorned with a fresh jasmine garland.',
       occasions: 'Dawn temple rituals, weddings, Pongal & classical Carnatic recitals',
@@ -2888,14 +3121,14 @@ abstract final class FolkCatalog {
     TamilNaduInstrumentShowcase(
       id: 'tn_i_urumi',
       name: 'Urumi',
-      tamilName: 'à®‰à®±à¯à®®à®¿',
+      tamilName: 'உறுமி',
       family: 'Hourglass Friction Drum',
       regions: 'Salem, Dharmapuri, Coimbatore & Northern Tamil Nadu',
       materials: 'Waisted jackfruit or teak wood body, tuned skin heads, braided cord',
       description:
           'Instantly recognizable by its thrilling roaring glide, the Urumi commands rural festival processions and heroic folk dances like Devarattam and Urumi Melam.',
       playingTechnique:
-          'Strapped diagonally across the waist, a curved slender stick is rubbed continuously across the skin head â€” shifting pressure produces dramatic sliding pitch sweeps.',
+          'Strapped diagonally across the waist, a curved slender stick is rubbed continuously across the skin head — shifting pressure produces dramatic sliding pitch sweeps.',
       occasions: 'Mariamman & guardian-deity festivals, Devarattam & harvest rallies',
       imagePath: 'assets/images/tn_inst_urumi.jpg',
       trackId: 'tr_tn_inst_urumi',
@@ -2909,7 +3142,7 @@ abstract final class FolkCatalog {
     TamilNaduInstrumentShowcase(
       id: 'tn_i_thappu',
       name: 'Thappu',
-      tamilName: 'à®¤à®ªà¯à®ªà¯',
+      tamilName: 'தப்பு',
       family: 'Folk Frame Drum',
       regions: 'Kongu region, Trichy, Vellore & rural Tamil Nadu',
       materials: 'Shallow circular wooden rim, tightly heated skin membrane, cotton strap',

@@ -4,6 +4,7 @@ import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
 import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
+import 'package:melora/screens/maharashtra_screen.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
 import 'package:melora/screens/rajasthan_instruments_screen.dart';
@@ -37,6 +38,8 @@ void main() {
       expect(FolkCatalog.keralaLiveTracks.length, greaterThanOrEqualTo(6));
       expect(FolkCatalog.gujaratItems.length, 5);
       expect(FolkCatalog.gujaratLiveTracks.length, greaterThanOrEqualTo(6));
+      expect(FolkCatalog.maharashtraItems.length, 5);
+      expect(FolkCatalog.maharashtraLiveTracks.length, greaterThanOrEqualTo(6));
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -284,6 +287,28 @@ void main() {
     expect(find.text('Dhol'), findsWidgets);
     expect(find.text('Pava'), findsWidgets);
     expect(find.text('Manjira'), findsWidgets);
+  });
+
+  testWidgets('Maharashtra section shows Lavani, Powada, Dholki, Lezim, and Tutari', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: MaharashtraScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Maharashtra Heritage'), findsOneWidget);
+    expect(find.text('Lavani'), findsWidgets);
+    expect(find.text('Powada'), findsWidgets);
+    expect(find.text('Dholki'), findsWidgets);
+    expect(find.text('Lezim'), findsWidgets);
+    expect(find.text('Tutari'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

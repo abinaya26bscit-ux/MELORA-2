@@ -719,3 +719,49 @@ class GujaratShowcaseItem {
   final double? tempoRole;
   final double? portability;
 }
+
+class MaharashtraShowcaseItem {
+  const MaharashtraShowcaseItem({
+    required this.id,
+    required this.name,
+    required this.marathiTitle,
+    required this.category, // Lavani | Powada | Dholki | Lezim | Tutari
+    required this.isInstrument,
+    required this.era,
+    required this.origin,
+    required this.description,
+    required this.history,
+    required this.details,
+    required this.materialsOrInstruments,
+    required this.occasion,
+    required this.imagePath,
+    required this.trackId,
+    required this.accentColor,
+    required this.icon,
+    this.pitchProfile,
+    this.resonanceProfile,
+    this.tempoRole,
+    this.portability,
+  });
+
+  final String id;
+  final String name;
+  final String marathiTitle;
+  final String category;
+  final bool isInstrument;
+  final String era;
+  final String origin;
+  final String description;
+  final String history;
+  final String details;
+  final String materialsOrInstruments;
+  final String occasion;
+  final String imagePath;
+  final String trackId;
+  final Color accentColor;
+  final IconData icon;
+  final double? pitchProfile;
+  final double? resonanceProfile;
+  final double? tempoRole;
+  final double? portability;
+}
