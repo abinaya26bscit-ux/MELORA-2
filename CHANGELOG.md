@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [28072ba] - 2026-12-31 11:36:55 IST
+
+- **Progression**: `49501b9` --> `cdec7ad` --> `28072ba`
+- **Old Commit Hash**: `49501b9`
+- **New Commit Hash**: `28072ba`
+- **Timestamp (IST)**: `2026-12-31 11:36:55 IST`
+- **Commit Message**: `feat(tamil-nadu): add Tamil Nadu folk section with Parai, Villupattu, Gaana, photos, and live WAV audio`
+
+### Progression Summary
+Added the dedicated Tamil Nadu Folk Music section (`TamilNaduScreen`) featuring Parai Isai, Villupattu, Chennai Gaana, and Traditional Village Songs with descriptions, Sangam-to-modern history timeline, and category filters.
+Generated and bundled 4 realistic Tamil Nadu performance photos (`parai_isai.jpg`, `villupattu.jpg`, `gaana_chennai.jpg`, `tn_folk_festival.jpg`) and 6 physically modeled 22.05 kHz 16-bit PCM WAV instrument audio files in `Source-Code/assets/audio/`.
+Integrated `audioplayers: ^6.1.0` via `FolkAudioEngine` inside `MeloraController` for real offline audio playback, pause, resume, seek, loop, and duration tracking, with `LIVE` badges on cards and player.
+Linked the Tamil Nadu spotlight banner on Home, Popular States, and search results directly to `TamilNaduScreen`, updated `widget_test.dart`, and refreshed `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`28072ba`).
+
+---
+
 ## [49501b9] - 2026-12-31 11:24:35 IST
 
 - **Progression**: `9209feb` --> `ea3b390` --> `49501b9`
