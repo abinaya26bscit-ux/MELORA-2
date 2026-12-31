@@ -10,6 +10,8 @@ import '../services/storage_service.dart';
 
 enum RepeatMode { off, all, one }
 
+enum PlaybackStatus { idle, playing, paused, stopped, unavailable }
+
 /// Unified application controller for theme, library persistence & audio preview player.
 class MeloraController extends ChangeNotifier {
   MeloraController({StorageService? storage}) : _storage = storage {
@@ -237,10 +239,18 @@ class MeloraController extends ChangeNotifier {
         nextTrack();
       }
     },
+    onError: (message) {
+      if (_currentTrack == null) return;
+      _audioMessage = message;
+      _playbackStatus = PlaybackStatus.unavailable;
+      notifyListeners();
+    },
   );
 
   FolkTrack? _currentTrack;
   List<FolkTrack> _queue = List<FolkTrack>.from(FolkCatalog.tracks);
+  PlaybackStatus _playbackStatus = PlaybackStatus.idle;
+  String? _audioMessage;
   bool _isPlaying = false;
   bool _isUsingLiveAudio = false;
   int _elapsedSeconds = 0;
@@ -250,12 +260,30 @@ class MeloraController extends ChangeNotifier {
   Timer? _ticker;
 
   FolkTrack? get currentTrack => _currentTrack;
+  PlaybackStatus get playbackStatus => _playbackStatus;
+  String? get audioMessage => _audioMessage;
   bool get isPlaying => _isPlaying;
+  bool get isPaused => _playbackStatus == PlaybackStatus.paused;
+  bool get isStopped => _playbackStatus == PlaybackStatus.stopped;
   bool get isUsingLiveAudio => _isUsingLiveAudio;
   int get elapsedSeconds => _elapsedSeconds;
   int get activeDurationSeconds => _currentTrack == null ? 0 : _activeDurationSeconds;
   bool get shuffle => _shuffle;
   RepeatMode get repeatMode => _repeatMode;
+
+  String get playbackStatusLabel => switch (_playbackStatus) {
+        PlaybackStatus.playing => _isUsingLiveAudio ? 'Playing • Live Audio' : 'Playing • Preview',
+        PlaybackStatus.paused => 'Paused',
+        PlaybackStatus.stopped => 'Stopped',
+        PlaybackStatus.unavailable => 'Audio unavailable • Safe preview',
+        PlaybackStatus.idle => 'Ready to play',
+      };
+
+  void clearAudioMessage() {
+    if (_audioMessage == null) return;
+    _audioMessage = null;
+    notifyListeners();
+  }
 
   double get playbackProgress {
     if (_currentTrack == null || _activeDurationSeconds <= 0) return 0;
@@ -283,7 +311,9 @@ class MeloraController extends ChangeNotifier {
     _currentTrack = track;
     _elapsedSeconds = 0;
     _activeDurationSeconds = track.durationSeconds > 0 ? track.durationSeconds : 20;
+    _audioMessage = null;
     _isPlaying = true;
+    _playbackStatus = PlaybackStatus.playing;
     _isUsingLiveAudio = false;
     _totalPlays += 1;
     _storage?.saveTotalPlays(_totalPlays);
@@ -298,6 +328,8 @@ class MeloraController extends ChangeNotifier {
     if (track.hasLiveAudio) {
       unawaited(_startLiveAudio(track));
     } else {
+      _audioMessage = 'No bundled audio file for ${track.title} — using safe preview timer.';
+      _playbackStatus = PlaybackStatus.unavailable;
       unawaited(_audioEngine.stop());
       _startTicker();
     }
@@ -313,13 +345,63 @@ class MeloraController extends ChangeNotifier {
     if (_currentTrack?.id != track.id) return;
     if (started) {
       _isUsingLiveAudio = true;
+      _audioMessage = null;
+      _playbackStatus = _isPlaying ? PlaybackStatus.playing : PlaybackStatus.paused;
       notifyListeners();
     } else {
       _isUsingLiveAudio = false;
+      _playbackStatus = PlaybackStatus.unavailable;
+      _audioMessage ??= 'Audio sample missing or unavailable for ${track.title} (${track.state}).';
       if (_isPlaying) {
         _startTicker();
       }
+      notifyListeners();
     }
+  }
+
+  void pausePlayback() {
+    if (_currentTrack == null || !_isPlaying) return;
+    _isPlaying = false;
+    _playbackStatus = PlaybackStatus.paused;
+    if (_isUsingLiveAudio) {
+      unawaited(_audioEngine.pause());
+    } else {
+      _ticker?.cancel();
+    }
+    notifyListeners();
+  }
+
+  void resumePlayback() {
+    final track = _currentTrack;
+    if (track == null) {
+      playTrack(FolkCatalog.tracks.first);
+      return;
+    }
+    if (_playbackStatus == PlaybackStatus.stopped) {
+      playTrack(track);
+      return;
+    }
+    if (_isPlaying) return;
+    _isPlaying = true;
+    _playbackStatus = PlaybackStatus.playing;
+    if (_isUsingLiveAudio) {
+      unawaited(_audioEngine.resume());
+    } else {
+      _startTicker();
+    }
+    notifyListeners();
+  }
+
+  /// Stops audio cleanly and resets position to 0:00 while keeping the current
+  /// song name & state visible so users can press Play/Resume again anytime.
+  void stopPlayback() {
+    _ticker?.cancel();
+    unawaited(_audioEngine.stop());
+    _isUsingLiveAudio = false;
+    _isPlaying = false;
+    _elapsedSeconds = 0;
+    _playbackStatus = _currentTrack == null ? PlaybackStatus.idle : PlaybackStatus.stopped;
+    notifyListeners();
   }
 
   void togglePlayPause() {
@@ -327,21 +409,11 @@ class MeloraController extends ChangeNotifier {
       playTrack(FolkCatalog.tracks.first);
       return;
     }
-    _isPlaying = !_isPlaying;
-    if (_isUsingLiveAudio) {
-      if (_isPlaying) {
-        unawaited(_audioEngine.resume());
-      } else {
-        unawaited(_audioEngine.pause());
-      }
+    if (_isPlaying) {
+      pausePlayback();
     } else {
-      if (_isPlaying) {
-        _startTicker();
-      } else {
-        _ticker?.cancel();
-      }
+      resumePlayback();
     }
-    notifyListeners();
   }
 
   void seekToFraction(double fraction) {
@@ -389,11 +461,7 @@ class MeloraController extends ChangeNotifier {
     } else if (_repeatMode == RepeatMode.all) {
       playTrack(_queue.first);
     } else {
-      _isPlaying = false;
-      _elapsedSeconds = 0;
-      _ticker?.cancel();
-      unawaited(_audioEngine.stop());
-      notifyListeners();
+      stopPlayback();
     }
   }
 
@@ -417,6 +485,8 @@ class MeloraController extends ChangeNotifier {
     unawaited(_audioEngine.stop());
     _isUsingLiveAudio = false;
     _isPlaying = false;
+    _playbackStatus = PlaybackStatus.idle;
+    _audioMessage = null;
     _currentTrack = null;
     _elapsedSeconds = 0;
     notifyListeners();

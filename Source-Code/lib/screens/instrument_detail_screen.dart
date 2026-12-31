@@ -116,9 +116,8 @@ class InstrumentDetailScreen extends StatelessWidget {
         : (track != null ? <FolkTrack>[track] : const <FolkTrack>[]);
     final isCurrent = track != null && controller.currentTrack?.id == track.id;
     final isPlaying = isCurrent && controller.isPlaying;
-    final progress = isCurrent && controller.duration.inMilliseconds > 0
-        ? (controller.position.inMilliseconds / controller.duration.inMilliseconds).clamp(0.0, 1.0)
-        : 0.0;
+    final isPaused = isCurrent && controller.isPaused;
+    final progress = isCurrent ? controller.playbackProgress : 0.0;
 
     final historyText = instrument.history ??
         'Rooted in the regional traditions of ${instrument.states}, the ${instrument.name} has been handcrafted and passed across generations of folk musicians as a cornerstone of seasonal gatherings and storytelling.';
@@ -325,6 +324,11 @@ class InstrumentDetailScreen extends StatelessWidget {
                                   controller.playTrack(track, queue: playQueue);
                                 }
                               },
+                              tooltip: isPlaying
+                                  ? 'Pause'
+                                  : isPaused
+                                      ? 'Resume'
+                                      : 'Play',
                               style: IconButton.styleFrom(
                                 backgroundColor: AppColors.purpleRoyal,
                                 foregroundColor: AppColors.goldBright,
@@ -333,7 +337,19 @@ class InstrumentDetailScreen extends StatelessWidget {
                                 isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            if (isCurrent)
+                              IconButton(
+                                onPressed: controller.isStopped ? null : controller.stopPlayback,
+                                tooltip: 'Stop',
+                                icon: Icon(
+                                  Icons.stop_circle_outlined,
+                                  color: controller.isStopped
+                                      ? AppColors.purpleRoyal.withValues(alpha: 0.35)
+                                      : AppColors.purpleRoyal,
+                                ),
+                                visualDensity: VisualDensity.compact,
+                              ),
+                            const SizedBox(width: 8),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -347,19 +363,26 @@ class InstrumentDetailScreen extends StatelessWidget {
                                         ),
                                   ),
                                   Text(
-                                    '${track.durationLabel} • Live offline WAV audio',
+                                    '${track.state} • ${isCurrent ? controller.playbackStatusLabel : '${track.formattedDuration} • Live WAV'}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: Theme.of(context).textTheme.bodySmall,
                                   ),
                                 ],
                               ),
                             ),
-                            WaveformBars(
-                              active: isPlaying,
-                              color: instrument.accentColor,
-                              barCount: 5,
-                              height: 22,
+                            const SizedBox(width: 6),
+                            SizedBox(
+                              width: 28,
+                              child: WaveformBars(
+                                isPlaying: isPlaying,
+                                progress: progress,
+                                activeColor: instrument.accentColor,
+                                inactiveColor: instrument.accentColor.withValues(alpha: 0.28),
+                                barCount: 5,
+                                height: 22,
+                              ),
                             ),
-                            const SizedBox(width: 4),
                             IconButton(
                               onPressed: () {
                                 if (!isCurrent) {
@@ -372,16 +395,26 @@ class InstrumentDetailScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        if (isCurrent)
+                        if (isCurrent) ...[
                           Slider(
                             value: progress,
-                            onChanged: (value) {
-                              final ms = (controller.duration.inMilliseconds * value).round();
-                              controller.seek(Duration(milliseconds: ms));
-                            },
+                            onChanged: controller.seekToFraction,
                             activeColor: AppColors.purpleRoyal,
                             inactiveColor: AppColors.gold.withValues(alpha: 0.35),
                           ),
+                          if (controller.audioMessage != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Text(
+                                controller.audioMessage!,
+                                style: const TextStyle(
+                                  color: AppColors.terracotta,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                        ],
                       ],
                     ),
                   ),

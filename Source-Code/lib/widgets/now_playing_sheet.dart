@@ -101,9 +101,7 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                     child: Column(
                       children: [
                         Text(
-                          controller.isUsingLiveAudio || track.hasLiveAudio
-                              ? 'LIVE INSTRUMENT AUDIO'
-                              : 'NOW PLAYING • PREVIEW',
+                          controller.playbackStatusLabel.toUpperCase(),
                           style: const TextStyle(
                             color: AppColors.goldBright,
                             fontSize: 10.5,
@@ -241,7 +239,37 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                 ),
               ),
               const SizedBox(height: 18),
-              // Playback controls
+              // Playback controls (Play / Pause / Resume + Stop + Prev / Next)
+              if (controller.audioMessage != null) ...[
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.terracotta.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppColors.terracotta.withValues(alpha: 0.65)),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.info_outline_rounded, color: Color(0xFFFFC5A8), size: 16),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          controller.audioMessage!,
+                          style: const TextStyle(color: Color(0xFFFFE4D6), fontSize: 11.5),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: controller.clearAudioMessage,
+                        icon: const Icon(Icons.close_rounded, color: AppColors.cream, size: 16),
+                        visualDensity: VisualDensity.compact,
+                        tooltip: 'Dismiss message',
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -255,35 +283,54 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                   ),
                   IconButton(
                     onPressed: controller.previousTrack,
-                    icon: const Icon(Icons.skip_previous_rounded, color: AppColors.cream, size: 36),
+                    icon: const Icon(Icons.skip_previous_rounded, color: AppColors.cream, size: 32),
                     tooltip: 'Previous track',
                   ),
                   GestureDetector(
                     onTap: controller.togglePlayPause,
-                    child: Container(
-                      width: 68,
-                      height: 68,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: AppColors.goldAccentGradient,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.gold.withValues(alpha: 0.45),
-                            blurRadius: 18,
-                            offset: const Offset(0, 6),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        controller.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                        color: AppColors.purpleDeep,
-                        size: 38,
+                    child: Semantics(
+                      button: true,
+                      label: controller.isPlaying
+                          ? 'Pause'
+                          : controller.isPaused
+                              ? 'Resume'
+                              : 'Play',
+                      child: Container(
+                        width: 64,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: AppColors.goldAccentGradient,
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.gold.withValues(alpha: 0.45),
+                              blurRadius: 18,
+                              offset: const Offset(0, 6),
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          controller.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                          color: AppColors.purpleDeep,
+                          size: 36,
+                        ),
                       ),
                     ),
                   ),
                   IconButton(
+                    onPressed: controller.isStopped ? null : controller.stopPlayback,
+                    icon: Icon(
+                      Icons.stop_circle_outlined,
+                      color: controller.isStopped
+                          ? AppColors.cream.withValues(alpha: 0.35)
+                          : AppColors.cream,
+                      size: 32,
+                    ),
+                    tooltip: 'Stop',
+                  ),
+                  IconButton(
                     onPressed: controller.nextTrack,
-                    icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 36),
+                    icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 32),
                     tooltip: 'Next track',
                   ),
                   IconButton(
@@ -298,16 +345,12 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               Text(
-                controller.isUsingLiveAudio
-                    ? 'Playing real synthesized live-instrument offline audio'
-                    : track.hasLiveAudio
-                        ? 'Bundled live-instrument audio • Tap play to listen'
-                        : 'Offline interactive preview timer • Ready for bundled folk audio',
+                '${track.state} • ${controller.playbackStatusLabel}',
                 style: TextStyle(
-                  color: AppColors.cream.withValues(alpha: 0.62),
-                  fontSize: 11,
+                  color: AppColors.cream.withValues(alpha: 0.72),
+                  fontSize: 11.5,
                 ),
                 textAlign: TextAlign.center,
               ),

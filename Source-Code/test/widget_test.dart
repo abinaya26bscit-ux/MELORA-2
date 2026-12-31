@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:melora/models/folk_models.dart';
 import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
 import 'package:melora/screens/gujarat_screen.dart';
@@ -8,6 +9,7 @@ import 'package:melora/screens/instrument_detail_screen.dart';
 import 'package:melora/screens/maharashtra_screen.dart';
 import 'package:melora/screens/state_sections.dart';
 import 'package:melora/services/regional_heritage_data.dart';
+import 'package:melora/widgets/mini_player_bar.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
 import 'package:melora/screens/rajasthan_instruments_screen.dart';
@@ -390,6 +392,85 @@ void main() {
     expect(find.text('MATERIALS & CRAFT'), findsOneWidget);
     expect(find.text('PLAYING METHOD'), findsOneWidget);
     expect(find.text('CULTURAL IMPORTANCE'), findsOneWidget);
+  });
+
+  test('Audio controller supports play, pause, resume, stop, and handles missing audio without crashing', () {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    final track = FolkCatalog.tracks.firstWhere((t) => t.hasLiveAudio);
+    controller.playTrack(track);
+    expect(controller.currentTrack?.id, track.id);
+    expect(controller.isPlaying, isTrue);
+
+    controller.pausePlayback();
+    expect(controller.isPlaying, isFalse);
+    expect(controller.isPaused, isTrue);
+
+    controller.resumePlayback();
+    expect(controller.isPlaying, isTrue);
+
+    controller.stopPlayback();
+    expect(controller.isPlaying, isFalse);
+    expect(controller.isStopped, isTrue);
+    expect(controller.elapsedSeconds, 0);
+    expect(controller.currentTrack?.id, track.id);
+
+    // Missing audio asset should fall back gracefully without throwing
+    const missingTrack = FolkTrack(
+      id: 'tr_missing_test',
+      title: 'Missing Sample Test',
+      artist: 'Test Artist',
+      traditionId: 'baul',
+      traditionName: 'Baul',
+      state: 'West Bengal',
+      region: 'East',
+      mood: 'Devotional',
+      language: 'Instrumental',
+      durationSeconds: 10,
+      bpm: 90,
+      ragaOrScale: 'Test',
+      lyricsOriginal: '',
+      lyricsTranslation: '',
+      storyNote: '',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.music_note,
+      audioAsset: 'audio/does_not_exist.wav',
+    );
+    controller.playTrack(missingTrack);
+    expect(controller.currentTrack?.id, 'tr_missing_test');
+    expect(controller.currentTrack?.state, 'West Bengal');
+  });
+
+  testWidgets('MiniPlayerBar shows song name, state, Play/Pause/Resume, and Stop buttons', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+    final track = FolkCatalog.trackById('tr_mh_lavani') ?? FolkCatalog.tracks.first;
+    controller.playTrack(track);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: Scaffold(body: MiniPlayerBar()),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text(track.title), findsOneWidget);
+    expect(find.textContaining(track.state), findsOneWidget);
+    expect(find.byTooltip('Pause'), findsOneWidget);
+    expect(find.byTooltip('Stop'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pump();
+    expect(find.byTooltip('Resume'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Stop'));
+    await tester.pump();
+    expect(controller.isStopped, isTrue);
+    expect(find.byTooltip('Play'), findsOneWidget);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

@@ -6,6 +6,8 @@ import 'folk_art_disc.dart';
 import 'now_playing_sheet.dart';
 
 /// Persistent floating mini-player anchored above the bottom navigation bar.
+/// Displays song name, state, live status, and working Play/Pause/Resume, Stop,
+/// and Next buttons with graceful missing-audio feedback.
 class MiniPlayerBar extends StatelessWidget {
   const MiniPlayerBar({super.key});
 
@@ -14,6 +16,13 @@ class MiniPlayerBar extends StatelessWidget {
     final controller = MeloraScope.of(context);
     final track = controller.currentTrack;
     if (track == null) return const SizedBox.shrink();
+
+    final isUnavailable = controller.playbackStatus == PlaybackStatus.unavailable;
+    final playTooltip = controller.isPlaying
+        ? 'Pause'
+        : controller.isPaused
+            ? 'Resume'
+            : 'Play';
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -25,7 +34,12 @@ class MiniPlayerBar extends StatelessWidget {
               colors: [Color(0xFF33144E), Color(0xFF4F2073)],
             ),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.55), width: 1.1),
+            border: Border.all(
+              color: isUnavailable
+                  ? AppColors.terracotta.withValues(alpha: 0.85)
+                  : AppColors.goldBright.withValues(alpha: 0.55),
+              width: 1.1,
+            ),
             boxShadow: [
               BoxShadow(
                 color: AppColors.purpleMidnight.withValues(alpha: 0.35),
@@ -39,16 +53,16 @@ class MiniPlayerBar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
+                padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
                 child: Row(
                   children: [
                     FolkArtDisc(
                       icon: track.icon,
                       primaryColor: track.accentColor,
-                      size: 44,
+                      size: 42,
                       petals: 8,
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,10 +79,13 @@ class MiniPlayerBar extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${track.artist} • ${track.state}',
+                            '${track.state} • ${controller.playbackStatusLabel}',
                             style: TextStyle(
-                              color: AppColors.goldSoft.withValues(alpha: 0.85),
-                              fontSize: 11.5,
+                              color: isUnavailable
+                                  ? const Color(0xFFFFC5A8)
+                                  : AppColors.goldSoft.withValues(alpha: 0.88),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -79,16 +96,32 @@ class MiniPlayerBar extends StatelessWidget {
                     IconButton(
                       onPressed: controller.togglePlayPause,
                       icon: Icon(
-                        controller.isPlaying ? Icons.pause_circle_filled : Icons.play_circle_filled,
+                        controller.isPlaying
+                            ? Icons.pause_circle_filled
+                            : Icons.play_circle_filled,
                         color: AppColors.goldBright,
-                        size: 36,
+                        size: 34,
                       ),
-                      tooltip: controller.isPlaying ? 'Pause' : 'Play',
+                      tooltip: playTooltip,
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    IconButton(
+                      onPressed: controller.isStopped ? null : controller.stopPlayback,
+                      icon: Icon(
+                        Icons.stop_circle_outlined,
+                        color: controller.isStopped
+                            ? AppColors.cream.withValues(alpha: 0.35)
+                            : AppColors.cream,
+                        size: 26,
+                      ),
+                      tooltip: 'Stop',
+                      visualDensity: VisualDensity.compact,
                     ),
                     IconButton(
                       onPressed: controller.nextTrack,
-                      icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 26),
+                      icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 24),
                       tooltip: 'Next track',
+                      visualDensity: VisualDensity.compact,
                     ),
                   ],
                 ),
@@ -97,7 +130,9 @@ class MiniPlayerBar extends StatelessWidget {
                 value: controller.playbackProgress,
                 minHeight: 2.5,
                 backgroundColor: Colors.white.withValues(alpha: 0.12),
-                valueColor: const AlwaysStoppedAnimation<Color>(AppColors.goldBright),
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  isUnavailable ? AppColors.terracotta : AppColors.goldBright,
+                ),
               ),
             ],
           ),
