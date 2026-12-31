@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a2f03e9] - 2026-12-31 13:30:41 IST
+
+- **Progression**: `c5d3102` --> `e70ffc6` --> `a2f03e9`
+- **Old Commit Hash**: `c5d3102`
+- **New Commit Hash**: `a2f03e9`
+- **Timestamp (IST)**: `2026-12-31 13:30:41 IST`
+- **Commit Message**: `feat(quiz): add Easy/Medium/Hard levels, per-question timer, question navigation, and exact score calculation`
+
+### Progression Summary
+Added `difficulty` (`Easy`, `Medium`, `Hard`) to `QuizQuestion` and tagged all 39 state-wise questions evenly (`Easy=13`, `Medium=13`, `Hard=13`) with timer and point helpers (`30s/10pt`, `20s/20pt`, `12s/30pt`) in `state_quiz_data.dart`.
+Upgraded `QuizScreen` with level selector chips, a working per-question `Timer.periodic` countdown (color-coded bar, saved remaining time, auto-timeout banner, safe `dispose()`), interactive question number pills, and `Previous` / `Next` / `Finish Quiz` navigation.
+Implemented exact derived score calculation (`_computeMetrics`) from a per-question answer map to prevent double-counting across navigation, reporting correct, wrong, timed-out, skipped, points/maxPoints, accuracy%, and per-topic breakdown.
+Added unit and widget tests in `widget_test.dart` covering difficulty specs, question counts, `Previous`/`Next` navigation, and exact score preservation.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`a2f03e9`).
+
+---
+
 ## [c5d3102] - 2026-12-31 13:27:16 IST
 
 - **Progression**: `780c342` --> `ec90f8d` --> `c5d3102`
