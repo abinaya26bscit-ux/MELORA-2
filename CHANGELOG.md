@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c0996db] - 2026-12-31 12:26:25 IST
+
+- **Progression**: `5cc7703` --> `ee0d877` --> `c0996db`
+- **Old Commit Hash**: `5cc7703`
+- **New Commit Hash**: `c0996db`
+- **Timestamp (IST)**: `2026-12-31 12:26:25 IST`
+- **Commit Message**: `feat(rj-instruments): add dedicated page for Khartal, Kamaicha, Ravanhatta, and Morchang with live WAV audio`
+
+### Progression Summary
+Added the dedicated `RajasthanInstrumentsScreen` showcasing Khartal, Kamaicha, Ravanhatta, and Morchang with Devanagari titles, inline waveform players, seek scrubbers, origin, history, usage, craft details, and acoustic profile bars.
+Synthesized 4 solo 22.05 kHz 16-bit PCM WAV instrument recordings (`rj_inst_*.wav`) and bundled 4 individual 800x600 close-up photos (`rj_inst_*.jpg`).
+Linked `RajasthanInstrumentsScreen` from both `RajasthanScreen` and `InstrumentsScreen`, keeping playback routed through the race-safe `FolkAudioEngine`.
+Added `RajasthanInstrumentShowcase` in `folk_models.dart`, expanded `folk_catalog.dart`, added widget test coverage in `widget_test.dart`, and updated `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`c0996db`).
+
+---
+
 ## [5cc7703] - 2026-12-31 12:16:25 IST
 
 - **Progression**: `b9e0a6b` --> `f8c206e` --> `5cc7703`
