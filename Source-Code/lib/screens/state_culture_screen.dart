@@ -824,6 +824,21 @@ class StateCultureScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
+                              IconButton(
+                                onPressed: () => controller.toggleFavorite('inst_${inst.id}'),
+                                icon: Icon(
+                                  controller.isFavorite('inst_${inst.id}')
+                                      ? Icons.favorite_rounded
+                                      : Icons.favorite_border_rounded,
+                                  color: controller.isFavorite('inst_${inst.id}')
+                                      ? const Color(0xFFD93855)
+                                      : AppColors.gold,
+                                ),
+                                tooltip: controller.isFavorite('inst_${inst.id}')
+                                    ? 'Remove instrument from favorites'
+                                    : 'Save instrument to favorites',
+                                visualDensity: VisualDensity.compact,
+                              ),
                               const Icon(Icons.chevron_right_rounded, color: AppColors.gold),
                             ],
                           ),
@@ -1110,6 +1125,22 @@ class _StateTrackCard extends StatelessWidget {
                     barCount: 5,
                     height: 20,
                   ),
+                ),
+                IconButton(
+                  onPressed: () => controller.toggleFavorite(track.id),
+                  icon: Icon(
+                    controller.isFavorite(track.id)
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    color: controller.isFavorite(track.id)
+                        ? const Color(0xFFD93855)
+                        : AppColors.purpleRoyal.withValues(alpha: 0.72),
+                    size: 20,
+                  ),
+                  tooltip: controller.isFavorite(track.id)
+                      ? 'Remove song from favorites'
+                      : 'Save song to favorites',
+                  visualDensity: VisualDensity.compact,
                 ),
                 IconButton(
                   onPressed: () {

@@ -142,10 +142,10 @@ class InstrumentDetailScreen extends StatelessWidget {
               IconButton(
                 onPressed: () => controller.toggleFavorite('inst_${instrument.id}'),
                 icon: Icon(
-                  isFav ? Icons.bookmark : Icons.bookmark_border,
-                  color: isFav ? AppColors.goldBright : AppColors.cream,
+                  isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  color: isFav ? const Color(0xFFFF6B86) : AppColors.cream,
                 ),
-                tooltip: 'Bookmark instrument',
+                tooltip: isFav ? 'Remove from favorites' : 'Save to favorites',
               ),
             ],
             flexibleSpace: FlexibleSpaceBar(

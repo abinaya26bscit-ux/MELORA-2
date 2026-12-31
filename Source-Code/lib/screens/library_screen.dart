@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../providers/melora_controller.dart';
+import '../screens/favorites_collection_screen.dart';
 import '../screens/festival_detail_screen.dart';
 import '../screens/instrument_detail_screen.dart';
 import '../screens/playlist_detail_screen.dart';
@@ -118,7 +119,13 @@ class LibraryScreen extends StatelessWidget {
           // Saved Favorites
           SectionHeader(
             title: 'Saved Favorites',
-            subtitle: '$totalSaved items bookmarked offline',
+            subtitle: '$totalSaved items saved offline',
+            actionLabel: 'Open Collection',
+            onAction: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const FavoritesCollectionScreen(),
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           if (totalSaved == 0)

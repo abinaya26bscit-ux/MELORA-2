@@ -304,24 +304,50 @@ class _RajasthanInstrumentCard extends StatelessWidget {
                 Positioned(
                   right: 14,
                   top: 12,
-                  child: GestureDetector(
-                    onTap: () => _openDetails(context),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Material(
                         color: AppColors.purpleDeep.withValues(alpha: 0.78),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.8)),
-                      ),
-                      child: const Text(
-                        'Details →',
-                        style: TextStyle(
-                          color: AppColors.goldBright,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
+                        shape: const CircleBorder(),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => controller.toggleFavorite('inst_${item.id}'),
+                          child: Padding(
+                            padding: const EdgeInsets.all(6),
+                            child: Icon(
+                              controller.isFavorite('inst_${item.id}')
+                                  ? Icons.favorite_rounded
+                                  : Icons.favorite_border_rounded,
+                              size: 16,
+                              color: controller.isFavorite('inst_${item.id}')
+                                  ? const Color(0xFFFF6B86)
+                                  : AppColors.cream,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                      const SizedBox(width: 6),
+                      GestureDetector(
+                        onTap: () => _openDetails(context),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.purpleDeep.withValues(alpha: 0.78),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.8)),
+                          ),
+                          child: const Text(
+                            'Details →',
+                            style: TextStyle(
+                              color: AppColors.goldBright,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 Positioned(

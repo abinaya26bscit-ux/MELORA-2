@@ -576,6 +576,22 @@ class _RegionalFolkCard extends StatelessWidget {
                                 height: 20,
                               ),
                             ),
+                            IconButton(
+                              onPressed: () => controller.toggleFavorite(track!.id),
+                              icon: Icon(
+                                controller.isFavorite(track!.id)
+                                    ? Icons.favorite_rounded
+                                    : Icons.favorite_border_rounded,
+                                color: controller.isFavorite(track!.id)
+                                    ? const Color(0xFFD93855)
+                                    : AppColors.purpleRoyal.withValues(alpha: 0.72),
+                                size: 21,
+                              ),
+                              tooltip: controller.isFavorite(track!.id)
+                                  ? 'Remove song from favorites'
+                                  : 'Save song to favorites',
+                              visualDensity: VisualDensity.compact,
+                            ),
                           ],
                         ),
                         if (isCurrent) ...[

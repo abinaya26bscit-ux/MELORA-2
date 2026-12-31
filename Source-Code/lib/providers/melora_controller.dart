@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../models/folk_models.dart';
+import '../services/favorites_lookup.dart';
 import '../services/folk_audio_engine.dart';
 import '../services/folk_catalog.dart';
 import '../services/storage_service.dart';
@@ -106,7 +107,7 @@ class MeloraController extends ChangeNotifier {
       .where((t) => _favorites.contains('trad_${t.id}'))
       .toList();
 
-  List<FolkInstrument> get favoriteInstruments => FolkCatalog.instruments
+  List<FolkInstrument> get favoriteInstruments => FavoritesLookup.allInstruments
       .where((i) => _favorites.contains('inst_${i.id}'))
       .toList();
 

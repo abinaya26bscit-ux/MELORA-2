@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../models/folk_models.dart';
 import '../providers/melora_controller.dart';
+import '../screens/favorites_collection_screen.dart';
 import '../screens/festival_detail_screen.dart';
 import '../screens/global_search_screen.dart';
 import '../screens/gujarat_screen.dart';
@@ -180,13 +181,23 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const LibraryScreen()),
+                      MaterialPageRoute<void>(builder: (_) => const FavoritesCollectionScreen()),
                     ),
                     icon: Icon(
                       Icons.favorite_outline_rounded,
                       color: isDark ? AppColors.cream : AppColors.purpleDeep,
                     ),
-                    tooltip: 'My library & saved items',
+                    tooltip: 'My Favorites collection',
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const LibraryScreen()),
+                    ),
+                    icon: Icon(
+                      Icons.library_music_outlined,
+                      color: isDark ? AppColors.cream : AppColors.purpleDeep,
+                    ),
+                    tooltip: 'My library & playlists',
                   ),
                   IconButton(
                     onPressed: controller.toggleLightDark,

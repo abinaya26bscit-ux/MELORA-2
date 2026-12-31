@@ -94,6 +94,22 @@ class MiniPlayerBar extends StatelessWidget {
                       ),
                     ),
                     IconButton(
+                      onPressed: () => controller.toggleFavorite(track.id),
+                      icon: Icon(
+                        controller.isFavorite(track.id)
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        color: controller.isFavorite(track.id)
+                            ? const Color(0xFFFF6B86)
+                            : AppColors.cream.withValues(alpha: 0.82),
+                        size: 22,
+                      ),
+                      tooltip: controller.isFavorite(track.id)
+                          ? 'Remove from favorites'
+                          : 'Save to favorites',
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    IconButton(
                       onPressed: controller.togglePlayPause,
                       icon: Icon(
                         controller.isPlaying

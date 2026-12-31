@@ -310,28 +310,54 @@ class _RegionalInstrumentCard extends StatelessWidget {
                 Positioned(
                   top: 12,
                   right: 12,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: AppColors.purpleDeep.withValues(alpha: 0.76),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.85)),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'Details',
-                          style: TextStyle(
-                            color: AppColors.goldBright,
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Material(
+                        color: AppColors.purpleDeep.withValues(alpha: 0.78),
+                        shape: const CircleBorder(),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => controller.toggleFavorite('inst_${item.id}'),
+                          child: Padding(
+                            padding: const EdgeInsets.all(6),
+                            child: Icon(
+                              controller.isFavorite('inst_${item.id}')
+                                  ? Icons.favorite_rounded
+                                  : Icons.favorite_border_rounded,
+                              size: 16,
+                              color: controller.isFavorite('inst_${item.id}')
+                                  ? const Color(0xFFFF6B86)
+                                  : AppColors.cream,
+                            ),
                           ),
                         ),
-                        SizedBox(width: 3),
-                        Icon(Icons.arrow_forward_rounded, size: 12, color: AppColors.goldBright),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: AppColors.purpleDeep.withValues(alpha: 0.76),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.85)),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Details',
+                              style: TextStyle(
+                                color: AppColors.goldBright,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            SizedBox(width: 3),
+                            Icon(Icons.arrow_forward_rounded, size: 12, color: AppColors.goldBright),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

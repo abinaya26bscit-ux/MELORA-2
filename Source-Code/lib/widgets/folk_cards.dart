@@ -442,10 +442,10 @@ class InstrumentListCard extends StatelessWidget {
               IconButton(
                 onPressed: () => controller.toggleFavorite('inst_${instrument.id}'),
                 icon: Icon(
-                  isFav ? Icons.bookmark : Icons.bookmark_border,
-                  color: isFav ? AppColors.gold : colors.onSurfaceVariant,
+                  isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  color: isFav ? const Color(0xFFD93855) : colors.onSurfaceVariant,
                 ),
-                tooltip: 'Bookmark instrument',
+                tooltip: isFav ? 'Remove from favorites' : 'Save to favorites',
               ),
             ],
           ),

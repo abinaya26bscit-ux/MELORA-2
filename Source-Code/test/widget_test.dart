@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melora/models/folk_models.dart';
 import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
+import 'package:melora/screens/favorites_collection_screen.dart';
 import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
 import 'package:melora/screens/instrument_detail_screen.dart';
@@ -13,6 +14,8 @@ import 'package:melora/screens/state_culture_screen.dart';
 import 'package:melora/screens/state_sections.dart';
 import 'package:melora/services/regional_heritage_data.dart';
 import 'package:melora/services/state_quiz_data.dart';
+import 'package:melora/services/storage_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:melora/widgets/mini_player_bar.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
@@ -643,6 +646,52 @@ void main() {
 
     await tester.tap(find.text('Play Again').first);
     expect(replayed, isTrue);
+  });
+
+  test('Favorited songs and state instruments persist across app restarts via SharedPreferences', () async {
+    SharedPreferences.setMockInitialValues({});
+    final storage1 = await StorageService.init();
+    final c1 = MeloraController(storage: storage1);
+
+    // Heart a song and a state-specific instrument (Assam Pepa)
+    c1.toggleFavorite('tr_mh_lavani');
+    c1.toggleFavorite('inst_as_pepa_inst');
+    expect(c1.isFavorite('tr_mh_lavani'), isTrue);
+    expect(c1.isFavorite('inst_as_pepa_inst'), isTrue);
+    c1.dispose();
+
+    // Simulate closing and reopening the app
+    final storage2 = await StorageService.init();
+    final c2 = MeloraController(storage: storage2);
+    addTearDown(c2.dispose);
+
+    expect(c2.favoriteTracks.any((t) => t.id == 'tr_mh_lavani'), isTrue);
+    expect(c2.favoriteInstruments.any((i) => i.id == 'as_pepa_inst'), isTrue);
+  });
+
+  testWidgets('FavoritesCollectionScreen displays saved songs and instruments across tabs', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await StorageService.init();
+    final controller = MeloraController(storage: storage);
+    addTearDown(controller.dispose);
+    controller.toggleFavorite('tr_mh_lavani');
+    controller.toggleFavorite('inst_as_pepa_inst');
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: FavoritesCollectionScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('My Favorites'), findsOneWidget);
+    expect(find.text('All (2)'), findsOneWidget);
+    expect(find.text('Songs (1)'), findsOneWidget);
+    expect(find.text('Instruments (1)'), findsOneWidget);
+    expect(find.text('Pepa'), findsOneWidget);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
