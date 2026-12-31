@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [25fb0ea] - 2026-12-31 13:51:41 IST
+
+- **Progression**: `f613b9c` --> `45eb260` --> `25fb0ea`
+- **Old Commit Hash**: `f613b9c`
+- **New Commit Hash**: `25fb0ea`
+- **Timestamp (IST)**: `2026-12-31 13:51:41 IST`
+- **Commit Message**: `feat(i18n): add Tamil and English language options with persistent language, favorites, and recently viewed storage`
+
+### Progression Summary
+Added `MeloraStrings` (offline English `en` and Tamil `ta` localization) and `RecentlyViewedEntry` in `melora_strings.dart`, plus `prefLanguage` and `prefRecentlyViewed` keys in `app_constants.dart` and `StorageService` load/save helpers.
+Wired `languageCode`, `isTamil`, `strings`, `setLanguage()`, `toggleLanguage()`, `recentlyViewedItems`, `recordViewed()`, and `clearRecentlyViewed()` in `MeloraController` with automatic `SharedPreferences` persistence across restarts.
+Updated `MeloraApp` bottom navigation, `HomeScreen` (top-bar `EN`/`தமிழ்` toggle, localized greetings/headings, `Recently Viewed` strip), `LibraryScreen` (Language selector card + Recently Viewed list), `ExploreScreen`, `InstrumentsScreen`, `FavoritesCollectionScreen`, and `QuizScreen`.
+Added unit and widget tests in `widget_test.dart` verifying restart persistence for language, favorites, and recently viewed items, plus live Tamil bottom navigation updates.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`25fb0ea`).
+
+---
+
 ## [f613b9c] - 2026-12-31 13:36:50 IST
 
 - **Progression**: `8dbe3e1` --> `f4f7e24` --> `f613b9c`
