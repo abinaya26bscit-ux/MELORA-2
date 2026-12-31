@@ -274,37 +274,43 @@ class MeloraController extends ChangeNotifier {
   }
 
   // Real Offline Audio + Fallback Preview Timer
+  bool _isDisposed = false;
   late final FolkAudioEngine _audioEngine = FolkAudioEngine(
     onPositionChanged: (position) {
-      if (!_isUsingLiveAudio) return;
+      if (_isDisposed || !_isUsingLiveAudio) return;
       final secs = position.inSeconds.clamp(0, _activeDurationSeconds);
       if (secs != _elapsedSeconds) {
         _elapsedSeconds = secs;
-        notifyListeners();
+        _safeNotify();
       }
     },
     onDurationChanged: (duration) {
+      if (_isDisposed) return;
       if (duration.inSeconds > 0 && duration.inSeconds != _activeDurationSeconds) {
         _activeDurationSeconds = duration.inSeconds;
-        notifyListeners();
+        _safeNotify();
       }
     },
     onCompleted: () {
-      if (!_isUsingLiveAudio) return;
+      if (_isDisposed || !_isUsingLiveAudio) return;
       if (_repeatMode == RepeatMode.one) {
-        _audioEngine.seek(Duration.zero);
-        _audioEngine.resume();
+        unawaited(_audioEngine.seek(Duration.zero));
+        unawaited(_audioEngine.resume());
       } else {
         nextTrack();
       }
     },
     onError: (message) {
-      if (_currentTrack == null) return;
+      if (_isDisposed || _currentTrack == null) return;
       _audioMessage = message;
       _playbackStatus = PlaybackStatus.unavailable;
-      notifyListeners();
+      _safeNotify();
     },
   );
+
+  void _safeNotify() {
+    if (!_isDisposed) notifyListeners();
+  }
 
   FolkTrack? _currentTrack;
   List<FolkTrack> _queue = List<FolkTrack>.from(FolkCatalog.tracks);
@@ -400,13 +406,13 @@ class MeloraController extends ChangeNotifier {
       track.audioAsset!,
       loop: _repeatMode == RepeatMode.one,
     );
-    // Ignore stale callbacks if user already switched tracks
-    if (_currentTrack?.id != track.id) return;
+    // Ignore stale callbacks if user already switched tracks or disposed controller
+    if (_isDisposed || _currentTrack?.id != track.id) return;
     if (started) {
       _isUsingLiveAudio = true;
       _audioMessage = null;
       _playbackStatus = _isPlaying ? PlaybackStatus.playing : PlaybackStatus.paused;
-      notifyListeners();
+      _safeNotify();
     } else {
       _isUsingLiveAudio = false;
       _playbackStatus = PlaybackStatus.unavailable;
@@ -414,7 +420,7 @@ class MeloraController extends ChangeNotifier {
       if (_isPlaying) {
         _startTicker();
       }
-      notifyListeners();
+      _safeNotify();
     }
   }
 
@@ -570,6 +576,7 @@ class MeloraController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _isDisposed = true;
     _ticker?.cancel();
     _audioEngine.dispose();
     super.dispose();

@@ -23,31 +23,34 @@ class FolkAudioEngine {
   StreamSubscription<Duration>? _durSub;
   StreamSubscription<void>? _doneSub;
   bool _hasActiveSource = false;
+  bool _disposed = false;
   int _requestId = 0;
 
   bool get hasActiveSource => _hasActiveSource;
 
   void _ensurePlayer() {
-    if (_player != null) return;
+    if (_disposed || _player != null) return;
     final player = AudioPlayer();
     _player = player;
     _posSub = player.onPositionChanged.listen(
       (pos) {
-        if (_hasActiveSource) onPositionChanged(pos);
+        if (!_disposed && _hasActiveSource) onPositionChanged(pos);
       },
       onError: (_) {
-        onError?.call('Audio playback interrupted.');
+        if (!_disposed) onError?.call('Audio playback interrupted.');
       },
     );
     _durSub = player.onDurationChanged.listen(
       (dur) {
-        if (_hasActiveSource && dur.inMilliseconds > 0) onDurationChanged(dur);
+        if (!_disposed && _hasActiveSource && dur.inMilliseconds > 0) {
+          onDurationChanged(dur);
+        }
       },
       onError: (_) {},
     );
     _doneSub = player.onPlayerComplete.listen(
       (_) {
-        if (_hasActiveSource) onCompleted();
+        if (!_disposed && _hasActiveSource) onCompleted();
       },
       onError: (_) {},
     );
@@ -64,23 +67,24 @@ class FolkAudioEngine {
       return false;
     }
 
+    if (_disposed) return false;
     final currentRequest = ++_requestId;
     try {
       _ensurePlayer();
       final player = _player!;
       await player.stop();
-      if (currentRequest != _requestId) return false;
+      if (_disposed || currentRequest != _requestId) return false;
       await player.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
       await player.setVolume(1.0);
       await player.play(AssetSource(normalized));
-      if (currentRequest != _requestId) {
+      if (_disposed || currentRequest != _requestId) {
         await player.stop();
         return false;
       }
       _hasActiveSource = true;
       return true;
     } catch (e) {
-      if (currentRequest == _requestId) {
+      if (!_disposed && currentRequest == _requestId) {
         _hasActiveSource = false;
         onError?.call('Sample file could not be loaded ($normalized).');
       }
@@ -130,14 +134,34 @@ class FolkAudioEngine {
   }
 
   void dispose() {
+    _disposed = true;
     _requestId++;
     _hasActiveSource = false;
-    _posSub?.cancel();
-    _durSub?.cancel();
-    _doneSub?.cancel();
-    try {
-      _player?.dispose();
-    } catch (_) {}
+    final posSub = _posSub;
+    final durSub = _durSub;
+    final doneSub = _doneSub;
+    final player = _player;
+    _posSub = null;
+    _durSub = null;
+    _doneSub = null;
     _player = null;
+    unawaited(_safeCancel(posSub));
+    unawaited(_safeCancel(durSub));
+    unawaited(_safeCancel(doneSub));
+    if (player != null) {
+      unawaited(_safeDisposePlayer(player));
+    }
+  }
+
+  Future<void> _safeCancel(StreamSubscription<dynamic>? sub) async {
+    try {
+      await sub?.cancel();
+    } catch (_) {}
+  }
+
+  Future<void> _safeDisposePlayer(AudioPlayer player) async {
+    try {
+      await player.dispose();
+    } catch (_) {}
   }
 }
