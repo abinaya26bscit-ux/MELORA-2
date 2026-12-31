@@ -7,9 +7,11 @@ import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
 import 'package:melora/screens/instrument_detail_screen.dart';
 import 'package:melora/screens/maharashtra_screen.dart';
+import 'package:melora/screens/quiz_screen.dart';
 import 'package:melora/screens/state_culture_screen.dart';
 import 'package:melora/screens/state_sections.dart';
 import 'package:melora/services/regional_heritage_data.dart';
+import 'package:melora/services/state_quiz_data.dart';
 import 'package:melora/widgets/mini_player_bar.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
@@ -495,6 +497,44 @@ void main() {
     expect(find.text('Instruments'), findsOneWidget);
     expect(find.text('Photos'), findsOneWidget);
     expect(find.text('Culture'), findsOneWidget);
+  });
+
+  test('StateQuizData covers all 13 states across Songs, Dances, and Instruments with valid answers', () {
+    expect(StateQuizData.stateQuestions.length, 39);
+    for (final state in StateQuizData.states.where((s) => s != 'All States')) {
+      final qs = StateQuizData.stateQuestions.where((q) => q.state == state).toList();
+      expect(qs.length, 3, reason: '$state question count');
+      expect(qs.map((q) => q.topic).toSet(), {'Songs', 'Dances', 'Instruments'}, reason: '$state topics');
+      for (final q in qs) {
+        expect(q.options.length, 4);
+        expect(q.correctIndex, inInclusiveRange(0, 3));
+      }
+    }
+  });
+
+  testWidgets('QuizScreen filters by state and shows instant feedback banner on answer selection', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: QuizScreen(isTab: true),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('QUESTION 1 OF 10'), findsOneWidget);
+    await tester.tap(find.text('Tamil Nadu'));
+    await tester.pumpAndSettle();
+    expect(find.text('QUESTION 1 OF 3'), findsOneWidget);
+    expect(find.text('TAMIL NADU'), findsOneWidget);
+
+    await tester.tap(find.text('Villupattu'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Correct!'), findsOneWidget);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

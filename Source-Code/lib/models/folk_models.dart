@@ -251,6 +251,8 @@ class QuizQuestion {
     required this.correctIndex,
     required this.explanation,
     required this.regionTag,
+    this.state = 'All India',
+    this.topic = 'Songs',
   });
 
   final String id;
@@ -259,6 +261,8 @@ class QuizQuestion {
   final int correctIndex;
   final String explanation;
   final String regionTag;
+  final String state;
+  final String topic; // Songs | Dances | Instruments
 }
 
 class UserPlaylist {
