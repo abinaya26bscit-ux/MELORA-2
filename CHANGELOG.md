@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [687d64d] - 2026-12-31 14:26:08 IST
+
+- **Progression**: `0f614ef` --> `1f8759c` --> `687d64d`
+- **Old Commit Hash**: `0f614ef`
+- **New Commit Hash**: `687d64d`
+- **Timestamp (IST)**: `2026-12-31 14:26:08 IST`
+- **Commit Message**: `ci(android): emit exact Flutter analyze, test, and Gradle error annotations`
+
+### Progression Summary
+Checked GitHub Actions Run #2 (`52932813311`) and confirmed `flutter pub get` succeeded while `flutter analyze` exited with status 1.
+Updated `.github/workflows/build_android_apk.yml` to capture full logs from `flutter analyze`, `flutter test`, and `flutter build apk --release`.
+Emits exact error and warning lines as GitHub Check annotations (`::error title=...::`) so build blockers can be diagnosed immediately from the check summary.
+No app source code was changed in this commit.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`687d64d`).
+
+---
+
 ## [0f614ef] - 2026-12-31 14:07:19 IST
 
 - **Progression**: `14bcec6` --> `68f30b4` --> `0f614ef`
