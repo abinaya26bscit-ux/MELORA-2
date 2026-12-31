@@ -477,3 +477,37 @@ class TamilNaduInstrumentShowcase {
   final Color accentColor;
   final IconData icon;
 }
+
+class PunjabFolkForm {
+  const PunjabFolkForm({
+    required this.id,
+    required this.name,
+    required this.punjabiTitle,
+    required this.category, // Bhangra | Giddha | Boliyan | Punjabi Folk Songs
+    required this.era,
+    required this.originRegions,
+    required this.description,
+    required this.history,
+    required this.instruments,
+    required this.occasion,
+    required this.imagePath,
+    required this.trackIds,
+    required this.accentColor,
+    required this.icon,
+  });
+
+  final String id;
+  final String name;
+  final String punjabiTitle;
+  final String category;
+  final String era;
+  final String originRegions;
+  final String description;
+  final String history;
+  final List<String> instruments;
+  final String occasion;
+  final String imagePath;
+  final List<String> trackIds;
+  final Color accentColor;
+  final IconData icon;
+}

@@ -451,6 +451,98 @@ abstract final class FolkCatalog {
       icon: Icons.surround_sound,
       audioAsset: 'audio/tn_inst_thappu.wav',
     ),
+    FolkTrack(
+      id: 'tr_pb_bhangra',
+      title: 'Majha Bhangra Chaal',
+      artist: 'Amritsar Dhol Guild',
+      traditionId: 'bhangra',
+      traditionName: 'Bhangra',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Harvest',
+      language: 'Punjabi',
+      durationSeconds: 20,
+      bpm: 133,
+      ragaOrScale: 'Bilawal / Punjabi Major',
+      lyricsOriginal:
+          'Pakekan kanakan, dhol vajje zor naal...\nBalle balle, nachda Punjab Vaisakhi te!',
+      lyricsTranslation:
+          'The golden wheat gleams as the great dhol roars...\nHands rise high as all of Punjab dances for Vaisakhi!',
+      storyNote:
+          'Real synthesized Punjabi Dhol chaal swing layered with bright tumbi twangs, algoza flutes, chimta shimmer, and jubilant claps.',
+      accentColor: Color(0xFFD97D2E),
+      icon: Icons.celebration,
+      audioAsset: 'audio/pb_bhangra.wav',
+    ),
+    FolkTrack(
+      id: 'tr_pb_giddha',
+      title: 'Vaisakhi Giddha Circle',
+      artist: 'Malwa Women’s Ensemble',
+      traditionId: 'bhangra',
+      traditionName: 'Giddha',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Celebration',
+      language: 'Punjabi',
+      durationSeconds: 20,
+      bpm: 130,
+      ragaOrScale: 'Major Pentatonic Folk',
+      lyricsOriginal:
+          'Aao saheliyo, giddha paaiye...\nTaliyan di goonj naal vehda sajaiye!',
+      lyricsTranslation:
+          'Come friends, let us spin the Giddha circle...\nFill the courtyard with echoing claps and joyful song!',
+      storyNote:
+          'Crisp synchronized hand claps (tali), rolling dholki rhythm, chimta jingles, and lively algoza phrasing.',
+      accentColor: Color(0xFF8E3B63),
+      icon: Icons.auto_awesome,
+      audioAsset: 'audio/pb_giddha.wav',
+    ),
+    FolkTrack(
+      id: 'tr_pb_boliyan',
+      title: 'Doaba Boliyan Couplets',
+      artist: 'Jalandhar Tumbi Circle',
+      traditionId: 'bhangra',
+      traditionName: 'Boliyan',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Storytelling',
+      language: 'Punjabi',
+      durationSeconds: 20,
+      bpm: 125,
+      ragaOrScale: 'Folk Drone & Bilawal',
+      lyricsOriginal:
+          'Sun veer mereya, boli main paawan...\nTumbi di taan naal dil de raaz sunawan.',
+      lyricsTranslation:
+          'Listen close, brother, as I raise this couplet...\nWith every pluck of the tumbi, the heart shares its wit.',
+      storyNote:
+          'Built around the unmistakable single-string tumbi hook answering crisp dholak beats and bright algoza melodies.',
+      accentColor: Color(0xFF9C6615),
+      icon: Icons.record_voice_over,
+      audioAsset: 'audio/pb_boliyan.wav',
+    ),
+    FolkTrack(
+      id: 'tr_pb_folk_song',
+      title: 'Heer of the Chenab',
+      artist: 'Chenab Valley Singers',
+      traditionId: 'bhangra',
+      traditionName: 'Punjabi Folk Songs',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Love & Ballads',
+      language: 'Punjabi',
+      durationSeconds: 21,
+      bpm: 82,
+      ragaOrScale: 'Pahadi / Yaman Folk',
+      lyricsOriginal:
+          'Wanjhli vajaai Ranjhe, Chenab de kinare...\nDil nu moh le gaye, sur ne pyaare.',
+      lyricsTranslation:
+          'Along the banks of the Chenab, the bamboo flute sings...\nIts tender notes carry timeless longing across the dusk.',
+      storyNote:
+          'Gentle pastoral algoza/flute melody floating over a warm tanpura drone, soft dholak bass, and delicate tumbi accents.',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.music_note_rounded,
+      audioAsset: 'audio/pb_folk_song.wav',
+    ),
     FolkTradition(
       id: 'chhau',
       name: 'Chhau',
@@ -562,6 +654,7 @@ abstract final class FolkCatalog {
       accentColor: AppColors.marigold,
       icon: Icons.celebration,
       isTrending: true,
+      audioAsset: 'audio/pb_bhangra.wav',
     ),
     FolkTrack(
       id: 'tr_rangilo',
@@ -937,6 +1030,98 @@ abstract final class FolkCatalog {
       accentColor: Color(0xFF313572),
       icon: Icons.surround_sound,
       audioAsset: 'audio/tn_inst_thappu.wav',
+    ),
+    FolkTrack(
+      id: 'tr_pb_bhangra',
+      title: 'Majha Bhangra Chaal',
+      artist: 'Amritsar Dhol Guild',
+      traditionId: 'bhangra',
+      traditionName: 'Bhangra',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Harvest',
+      language: 'Punjabi',
+      durationSeconds: 20,
+      bpm: 133,
+      ragaOrScale: 'Bilawal / Punjabi Major',
+      lyricsOriginal:
+          'Pakekan kanakan, dhol vajje zor naal...\nBalle balle, nachda Punjab Vaisakhi te!',
+      lyricsTranslation:
+          'The golden wheat gleams as the great dhol roars...\nHands rise high as all of Punjab dances for Vaisakhi!',
+      storyNote:
+          'Real synthesized Punjabi Dhol chaal swing layered with bright tumbi twangs, algoza flutes, chimta shimmer, and jubilant claps.',
+      accentColor: Color(0xFFD97D2E),
+      icon: Icons.celebration,
+      audioAsset: 'audio/pb_bhangra.wav',
+    ),
+    FolkTrack(
+      id: 'tr_pb_giddha',
+      title: 'Vaisakhi Giddha Circle',
+      artist: 'Malwa Women’s Ensemble',
+      traditionId: 'bhangra',
+      traditionName: 'Giddha',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Celebration',
+      language: 'Punjabi',
+      durationSeconds: 20,
+      bpm: 130,
+      ragaOrScale: 'Major Pentatonic Folk',
+      lyricsOriginal:
+          'Aao saheliyo, giddha paaiye...\nTaliyan di goonj naal vehda sajaiye!',
+      lyricsTranslation:
+          'Come friends, let us spin the Giddha circle...\nFill the courtyard with echoing claps and joyful song!',
+      storyNote:
+          'Crisp synchronized hand claps (tali), rolling dholki rhythm, chimta jingles, and lively algoza phrasing.',
+      accentColor: Color(0xFF8E3B63),
+      icon: Icons.auto_awesome,
+      audioAsset: 'audio/pb_giddha.wav',
+    ),
+    FolkTrack(
+      id: 'tr_pb_boliyan',
+      title: 'Doaba Boliyan Couplets',
+      artist: 'Jalandhar Tumbi Circle',
+      traditionId: 'bhangra',
+      traditionName: 'Boliyan',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Storytelling',
+      language: 'Punjabi',
+      durationSeconds: 20,
+      bpm: 125,
+      ragaOrScale: 'Folk Drone & Bilawal',
+      lyricsOriginal:
+          'Sun veer mereya, boli main paawan...\nTumbi di taan naal dil de raaz sunawan.',
+      lyricsTranslation:
+          'Listen close, brother, as I raise this couplet...\nWith every pluck of the tumbi, the heart shares its wit.',
+      storyNote:
+          'Built around the unmistakable single-string tumbi hook answering crisp dholak beats and bright algoza melodies.',
+      accentColor: Color(0xFF9C6615),
+      icon: Icons.record_voice_over,
+      audioAsset: 'audio/pb_boliyan.wav',
+    ),
+    FolkTrack(
+      id: 'tr_pb_folk_song',
+      title: 'Heer of the Chenab',
+      artist: 'Chenab Valley Singers',
+      traditionId: 'bhangra',
+      traditionName: 'Punjabi Folk Songs',
+      state: 'Punjab',
+      region: 'North',
+      mood: 'Love & Ballads',
+      language: 'Punjabi',
+      durationSeconds: 21,
+      bpm: 82,
+      ragaOrScale: 'Pahadi / Yaman Folk',
+      lyricsOriginal:
+          'Wanjhli vajaai Ranjhe, Chenab de kinare...\nDil nu moh le gaye, sur ne pyaare.',
+      lyricsTranslation:
+          'Along the banks of the Chenab, the bamboo flute sings...\nIts tender notes carry timeless longing across the dusk.',
+      storyNote:
+          'Gentle pastoral algoza/flute melody floating over a warm tanpura drone, soft dholak bass, and delicate tumbi accents.',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.music_note_rounded,
+      audioAsset: 'audio/pb_folk_song.wav',
     ),
     FolkTrack(
       id: 'tr_chhau_thunder',
@@ -1919,6 +2104,84 @@ abstract final class FolkCatalog {
 
   static List<FolkTrack> get tamilNaduLiveTracks =>
       tracks.where((t) => t.state == 'Tamil Nadu' && t.hasLiveAudio).toList();
+
+  static List<FolkTrack> get punjabLiveTracks =>
+      tracks.where((t) => t.state == 'Punjab' && t.hasLiveAudio).toList();
+
+  static const List<PunjabFolkForm> punjabForms = [
+    PunjabFolkForm(
+      id: 'pb_bhangra',
+      name: 'Bhangra',
+      punjabiTitle: 'ਭੰਗੜਾ',
+      category: 'Bhangra',
+      era: '17th Century CE – Present',
+      originRegions: 'Sialkot, Majha & Doaba plains of Punjab',
+      description:
+          'An electrifying celebration of harvest abundance driven by the thunderous double-headed dhol. Shoulders lift, arms soar skyward, and crisp tumbi hooks propel dancers into ecstatic leaps of joy.',
+      history:
+          'Originally performed by Punjabi farmers every April to celebrate the ripening wheat harvest on Vaisakhi, Bhangra fused martial agility with joyful rural humor. Over the 20th century, it evolved into a beloved global dance and musical phenomenon while keeping its unmistakable dhol chaal heartbeat.',
+      instruments: ['Dhol (Dagga & Tilli)', 'Tumbi', 'Algoza', 'Chimta', 'Dhad'],
+      occasion: 'Vaisakhi, Lohri, weddings & cultural festivals worldwide',
+      imagePath: 'assets/images/pb_bhangra.jpg',
+      trackIds: ['tr_pb_bhangra', 'tr_vaisakhi'],
+      accentColor: Color(0xFFD97D2E),
+      icon: Icons.celebration,
+    ),
+    PunjabFolkForm(
+      id: 'pb_giddha',
+      name: 'Giddha',
+      punjabiTitle: 'ਗਿੱਧਾ',
+      category: 'Giddha',
+      era: 'Ancient Folk Ring Dance',
+      originRegions: 'Malwa, Doaba & Majha villages',
+      description:
+          'Punjab’s iconic women-led circle dance balancing grace, humor, and thunderous synchronized clapping (tali). Performers step forward in pairs to enact witty everyday vignettes while the ring echoes the beat.',
+      history:
+          'Descended from ancient ring dances celebrating earth’s fertility and the monsoon season of Teej, Giddha gave women an exuberant public stage for poetry, laughter, sharp social observation, and unbreakable sisterhood across generations.',
+      instruments: ['Synchronized Hand Claps (Tali)', 'Dholki', 'Chimta', 'Ghungroo'],
+      occasion: 'Teej (Teeyan), weddings, Lohri & harvest celebrations',
+      imagePath: 'assets/images/pb_giddha.jpg',
+      trackIds: ['tr_pb_giddha'],
+      accentColor: Color(0xFF8E3B63),
+      icon: Icons.auto_awesome,
+    ),
+    PunjabFolkForm(
+      id: 'pb_boliyan',
+      name: 'Boliyan',
+      punjabiTitle: 'ਬੋਲੀਆਂ',
+      category: 'Boliyan',
+      era: 'Living Oral Tradition',
+      originRegions: 'Across Majha, Doaba, Malwa & Puadh',
+      description:
+          'Sparkling call-and-response folk couplets sung over bouncy dholki and single-string tumbi riffs. Quick-witted lines tease family, praise courage, celebrate love, and invite the entire gathering to shout the chorus.',
+      history:
+          'Improvised on the spot in village courtyards and wedding processions, Boliyan served as Punjab’s living chronicle of humor, romance, and community spirit. Many beloved modern Punjabi songs trace their rhythmic cadences directly back to classic folk boliyan.',
+      instruments: ['Tumbi', 'Dholak', 'Algoza', 'Chimta', 'Claps'],
+      occasion: 'Weddings (Sangeet & Jaago), Bhangra/Giddha circles & fairs',
+      imagePath: 'assets/images/pb_boliyan.jpg',
+      trackIds: ['tr_pb_boliyan'],
+      accentColor: Color(0xFF9C6615),
+      icon: Icons.record_voice_over,
+    ),
+    PunjabFolkForm(
+      id: 'pb_folk_songs',
+      name: 'Punjabi Folk Songs (Heer & Lok Geet)',
+      punjabiTitle: 'ਪੰਜਾਬੀ ਲੋਕ ਗੀਤ',
+      category: 'Punjabi Folk Songs',
+      era: '16th Century Sufi & Ballad Era',
+      originRegions: 'Five Rivers — Chenab, Ravi, Beas, Sutlej & Jhelum heritage',
+      description:
+          'From soulful Heer-Ranjha ballads and heartfelt Suhag wedding prayers to playful Tappe and pastoral melodies, Punjabi Lok Geet capture devotion, hospitality, bravery, and deep longing for home.',
+      history:
+          'Immortalized by Sufi poets such as Waris Shah and Bulleh Shah, these melodies weave tender poetry with expressive glides on the algoza flute and sarangi. Passed carefully from elders to youth, they remain the emotional heartbeat of Punjab.',
+      instruments: ['Algoza', 'Bansuri / Wanjhli', 'Sarangi', 'Tumbi', 'Dholak'],
+      occasion: 'Evening mehfils, weddings, Sufi shrines, Lohri & harvest nights',
+      imagePath: 'assets/images/pb_folk_song.jpg',
+      trackIds: ['tr_pb_folk_song'],
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.music_note_rounded,
+    ),
+  ];
 
   static const List<TamilNaduInstrumentShowcase> tamilNaduInstruments = [
     TamilNaduInstrumentShowcase(
