@@ -12,11 +12,14 @@ import '../screens/library_screen.dart';
 import '../screens/maharashtra_screen.dart';
 import '../screens/punjab_screen.dart';
 import '../screens/rajasthan_screen.dart';
+import '../screens/regional_folk_screen.dart';
+import '../screens/regional_instruments_screen.dart';
 import '../screens/rhythm_lab_screen.dart';
 import '../screens/tamil_nadu_screen.dart';
 import '../screens/tradition_detail_screen.dart';
 import '../services/folk_catalog.dart';
 import '../services/melora_search_service.dart';
+import '../services/regional_heritage_data.dart';
 import '../theme/app_colors.dart';
 import '../widgets/artist_sheet.dart';
 import '../widgets/folk_cards.dart';
@@ -58,42 +61,51 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _searchQuery = '');
   }
 
+  void _openPopularState(PopularState state) {
+    if (state.name == 'Tamil Nadu') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
+      );
+    } else if (state.name == 'Punjab') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const PunjabScreen()),
+      );
+    } else if (state.name == 'Rajasthan') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const RajasthanScreen()),
+      );
+    } else if (state.name == 'Kerala') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
+      );
+    } else if (state.name == 'Gujarat') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const GujaratScreen()),
+      );
+    } else if (state.name == 'Maharashtra') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const MaharashtraScreen()),
+      );
+    } else {
+      final regional = RegionalHeritageData.byName(state.name);
+      if (regional != null) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => RegionalFolkScreen(state: regional)),
+        );
+      } else {
+        widget.onNavigateToExplore(
+          region: state.region,
+          segmentIndex: 0,
+        );
+      }
+    }
+  }
+
   void _openFullSearch() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GlobalSearchScreen(
-          onSelectState: (state) {
-            if (state.name == 'Tamil Nadu') {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
-              );
-            } else if (state.name == 'Punjab') {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const PunjabScreen()),
-              );
-            } else if (state.name == 'Rajasthan') {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const RajasthanScreen()),
-              );
-            } else if (state.name == 'Kerala') {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
-              );
-            } else if (state.name == 'Gujarat') {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const GujaratScreen()),
-              );
-            } else if (state.name == 'Maharashtra') {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const MaharashtraScreen()),
-              );
-            } else {
-              widget.onNavigateToExplore(
-                region: state.region,
-                segmentIndex: 0,
-              );
-            }
-          },
+          onSelectState: _openPopularState,
         ),
       ),
     );
@@ -288,38 +300,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: SearchResultsPanel(
                   results: searchResults,
                   shrinkWrap: true,
-                  onSelectState: (state) {
-                    if (state.name == 'Tamil Nadu') {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
-                      );
-                    } else if (state.name == 'Punjab') {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const PunjabScreen()),
-                      );
-                    } else if (state.name == 'Rajasthan') {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const RajasthanScreen()),
-                      );
-                    } else if (state.name == 'Kerala') {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
-                      );
-                    } else if (state.name == 'Gujarat') {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const GujaratScreen()),
-                      );
-                    } else if (state.name == 'Maharashtra') {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const MaharashtraScreen()),
-                      );
-                    } else {
-                      widget.onNavigateToExplore(
-                        region: state.region,
-                        segmentIndex: 0,
-                      );
-                    }
-                  },
+                  onSelectState: _openPopularState,
                   onClearSearch: _clearSearch,
                 ),
               ),
@@ -1027,6 +1008,157 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
+          // Seven States — Dedicated Folk Music & Instruments Showcase
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 10),
+            sliver: SliverToBoxAdapter(
+              child: SectionHeader(
+                title: 'Folk & Instruments by State',
+                subtitle: 'Assam, Bengal, Karnataka, Andhra, Odisha, Kashmir & Himachal',
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 224,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: RegionalHeritageData.allStates.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 14),
+                itemBuilder: (context, index) {
+                  final reg = RegionalHeritageData.allStates[index];
+                  return Container(
+                    width: 228,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: reg.accentColor.withValues(alpha: 0.45)),
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height: 112,
+                          width: double.infinity,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              FolkPhoto(
+                                assetPath: reg.folkHeroImage,
+                                fallbackColor: reg.accentColor,
+                              ),
+                              Container(
+                                decoration: const BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [Color(0x18000000), Color(0xCC1E0A2E)],
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                top: 8,
+                                left: 10,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.goldBright,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    reg.nativeBadge,
+                                    style: const TextStyle(
+                                      color: AppColors.purpleDeep,
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                bottom: 8,
+                                left: 10,
+                                right: 10,
+                                child: Text(
+                                  reg.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: AppColors.cream,
+                                    fontFamily: 'serif',
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                reg.signatureForms,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      color: reg.accentColor,
+                                    ),
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: FilledButton(
+                                      onPressed: () => Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) => RegionalFolkScreen(state: reg),
+                                        ),
+                                      ),
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: AppColors.purpleRoyal,
+                                        foregroundColor: AppColors.cream,
+                                        padding: const EdgeInsets.symmetric(vertical: 8),
+                                        textStyle: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                                      ),
+                                      child: const Text('Folk Music'),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      onPressed: () => Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) => RegionalInstrumentsScreen(state: reg),
+                                        ),
+                                      ),
+                                      style: OutlinedButton.styleFrom(
+                                        foregroundColor: reg.accentColor,
+                                        side: BorderSide(color: reg.accentColor),
+                                        padding: const EdgeInsets.symmetric(vertical: 8),
+                                        textStyle: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                                      ),
+                                      child: const Text('Instruments'),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+
           // Indian Folk Music Categories (2-column visual grid)
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
@@ -1091,38 +1223,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   final item = FolkCatalog.popularStates[index];
                   return _PopularStateCard(
                     state: item,
-                    onTap: () {
-                      if (item.name == 'Tamil Nadu') {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
-                        );
-                      } else if (item.name == 'Punjab') {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const PunjabScreen()),
-                        );
-                      } else if (item.name == 'Rajasthan') {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const RajasthanScreen()),
-                        );
-                      } else if (item.name == 'Kerala') {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
-                        );
-                      } else if (item.name == 'Gujarat') {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const GujaratScreen()),
-                        );
-                      } else if (item.name == 'Maharashtra') {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const MaharashtraScreen()),
-                        );
-                      } else {
-                        widget.onNavigateToExplore(
-                          region: item.region,
-                          segmentIndex: 0,
-                        );
-                      }
-                    },
+                    onTap: () => _openPopularState(item),
                   );
                 },
               ),

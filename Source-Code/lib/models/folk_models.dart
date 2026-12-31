@@ -765,3 +765,102 @@ class MaharashtraShowcaseItem {
   final double? tempoRole;
   final double? portability;
 }
+
+/// Timeline entry displayed inside a regional state's heritage section.
+class RegionalTimelineMilestone {
+  const RegionalTimelineMilestone({
+    required this.era,
+    required this.title,
+    required this.detail,
+  });
+
+  final String era;
+  final String title;
+  final String detail;
+}
+
+/// Unified showcase card model for a regional folk music form or instrument.
+class RegionalHeritageItem {
+  const RegionalHeritageItem({
+    required this.id,
+    required this.name,
+    required this.nativeTitle,
+    required this.category,
+    required this.isInstrument,
+    required this.era,
+    required this.origin,
+    required this.description,
+    required this.history,
+    required this.details,
+    required this.materialsOrInstruments,
+    required this.occasion,
+    required this.imagePath,
+    required this.trackId,
+    required this.accentColor,
+    required this.icon,
+    this.pitchProfile,
+    this.resonanceProfile,
+    this.tempoRole,
+    this.portability,
+  });
+
+  final String id;
+  final String name;
+  final String nativeTitle;
+  final String category;
+  final bool isInstrument;
+  final String era;
+  final String origin;
+  final String description;
+  final String history;
+  final String details;
+  final String materialsOrInstruments;
+  final String occasion;
+  final String imagePath;
+  final String trackId;
+  final Color accentColor;
+  final IconData icon;
+  final double? pitchProfile;
+  final double? resonanceProfile;
+  final double? tempoRole;
+  final double? portability;
+}
+
+/// Full configuration powering a state's separate Folk Music and Instruments screens.
+class RegionalStateConfig {
+  const RegionalStateConfig({
+    required this.id,
+    required this.name,
+    required this.nativeBadge,
+    required this.region,
+    required this.tagline,
+    required this.signatureForms,
+    required this.accentColor,
+    required this.folkHeroImage,
+    required this.instrumentsHeroImage,
+    required this.folkSubtitle,
+    required this.instrumentsSubtitle,
+    required this.culturalSummary,
+    required this.primaryEnsembleTrackId,
+    required this.timeline,
+    required this.folkForms,
+    required this.instruments,
+  });
+
+  final String id;
+  final String name;
+  final String nativeBadge;
+  final String region;
+  final String tagline;
+  final String signatureForms;
+  final Color accentColor;
+  final String folkHeroImage;
+  final String instrumentsHeroImage;
+  final String folkSubtitle;
+  final String instrumentsSubtitle;
+  final String culturalSummary;
+  final String primaryEnsembleTrackId;
+  final List<RegionalTimelineMilestone> timeline;
+  final List<RegionalHeritageItem> folkForms;
+  final List<RegionalHeritageItem> instruments;
+}

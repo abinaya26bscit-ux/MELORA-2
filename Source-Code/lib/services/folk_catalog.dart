@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/folk_models.dart';
 import '../theme/app_colors.dart';
+import 'regional_heritage_data.dart';
 
 abstract final class FolkCatalog {
   static const List<FolkTradition> traditions = [
@@ -1428,6 +1429,7 @@ abstract final class FolkCatalog {
       icon: Icons.campaign_outlined,
       audioAsset: 'audio/mh_tutari.wav',
     ),
+    ...RegionalHeritageData.tracks,
   ];
 
   static const List<FolkInstrument> instruments = [
@@ -2127,6 +2129,46 @@ abstract final class FolkCatalog {
       signatureForms: 'Lavani • Powada • Tutari',
       imagePath: 'assets/images/mh_lavani.jpg',
       accentColor: Color(0xFF8E3B63),
+    ),
+    PopularState(
+      name: 'Karnataka',
+      region: 'South',
+      tagline: 'Thunder drums & Yakshagana',
+      signatureForms: 'Dollu Kunitha • Kamsale • Kombu',
+      imagePath: 'assets/images/ka_folk_dollu.jpg',
+      accentColor: Color(0xFF7D2E42),
+    ),
+    PopularState(
+      name: 'Andhra Pradesh',
+      region: 'South',
+      tagline: 'Storytelling Telugu drums',
+      signatureForms: 'Burrakatha • Tappeta Gullu • Burra',
+      imagePath: 'assets/images/ap_folk_burra.jpg',
+      accentColor: Color(0xFF6B2A7B),
+    ),
+    PopularState(
+      name: 'Odisha',
+      region: 'East',
+      tagline: 'Sambalpuri & temple grace',
+      signatureForms: 'Sambalpuri • Gotipua • Mardala',
+      imagePath: 'assets/images/od_folk_sambalpuri.jpg',
+      accentColor: Color(0xFF9C4B1F),
+    ),
+    PopularState(
+      name: 'Kashmir',
+      region: 'North',
+      tagline: 'Snow-valley Santoor echoes',
+      signatureForms: 'Rouf • Chakri • Santoor',
+      imagePath: 'assets/images/jk_folk_rouf.jpg',
+      accentColor: Color(0xFF4F2B6E),
+    ),
+    PopularState(
+      name: 'Himachal Pradesh',
+      region: 'North',
+      tagline: 'Alpine horns & Nati circles',
+      signatureForms: 'Nati • Karnal • Ranasingha',
+      imagePath: 'assets/images/hp_folk_nati.jpg',
+      accentColor: Color(0xFF236E73),
     ),
   ];
 

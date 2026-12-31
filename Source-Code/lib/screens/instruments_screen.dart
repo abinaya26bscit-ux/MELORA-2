@@ -8,8 +8,10 @@ import '../screens/kerala_screen.dart';
 import '../screens/maharashtra_screen.dart';
 import '../screens/punjab_instruments_screen.dart';
 import '../screens/rajasthan_instruments_screen.dart';
+import '../screens/regional_instruments_screen.dart';
 import '../screens/tamil_nadu_instruments_screen.dart';
 import '../services/folk_catalog.dart';
+import '../services/regional_heritage_data.dart';
 import '../theme/app_colors.dart';
 import '../widgets/folk_art_disc.dart';
 import '../widgets/folk_cards.dart';
@@ -732,6 +734,101 @@ class _InstrumentsScreenState extends State<InstrumentsScreen> {
                     ],
                   ),
                 ),
+              ),
+            ),
+          ),
+
+          // 7 Additional State Instrument Galleries
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+            sliver: SliverToBoxAdapter(
+              child: Text(
+                'More State Instrument Galleries',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 132,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: RegionalHeritageData.allStates.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                itemBuilder: (context, index) {
+                  final reg = RegionalHeritageData.allStates[index];
+                  return GestureDetector(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => RegionalInstrumentsScreen(state: reg),
+                      ),
+                    ),
+                    child: Container(
+                      width: 178,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.85)),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          FolkPhoto(
+                            assetPath: reg.instrumentsHeroImage,
+                            fallbackColor: reg.accentColor,
+                          ),
+                          Container(
+                            decoration: const BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [Color(0x28000000), Color(0xD81B082B)],
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(
+                                  reg.nativeBadge,
+                                  style: const TextStyle(
+                                    color: AppColors.goldBright,
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                Text(
+                                  reg.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: AppColors.cream,
+                                    fontFamily: 'serif',
+                                    fontSize: 15.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  reg.instruments.map((i) => i.name).join(' • '),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: AppColors.cream.withValues(alpha: 0.84),
+                                    fontSize: 10.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ),

@@ -5,6 +5,8 @@ import 'package:melora/providers/melora_controller.dart';
 import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
 import 'package:melora/screens/maharashtra_screen.dart';
+import 'package:melora/screens/state_sections.dart';
+import 'package:melora/services/regional_heritage_data.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
 import 'package:melora/screens/rajasthan_instruments_screen.dart';
@@ -309,6 +311,49 @@ void main() {
     expect(find.text('Dholki'), findsWidgets);
     expect(find.text('Lezim'), findsWidgets);
     expect(find.text('Tutari'), findsWidgets);
+  });
+
+  test('All 7 additional regional states expose folk forms, instruments, and live WAV tracks', () {
+    expect(RegionalHeritageData.allStates.length, 7);
+    expect(RegionalHeritageData.tracks.length, 28);
+    for (final state in RegionalHeritageData.allStates) {
+      expect(state.folkForms.length, 3, reason: '${state.name} folk forms count');
+      expect(state.instruments.length, 3, reason: '${state.name} instruments count');
+      for (final item in [...state.folkForms, ...state.instruments]) {
+        final track = FolkCatalog.trackById(item.trackId);
+        expect(track, isNotNull, reason: 'Missing track ${item.trackId} for ${item.name}');
+        expect(track!.hasLiveAudio, isTrue, reason: 'No audio on ${item.trackId}');
+      }
+    }
+  });
+
+  testWidgets('Assam Folk Music & Kashmir Instruments sections render cleanly', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: AssamFolkScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Assam Folk Music'), findsOneWidget);
+    expect(find.text('Bihu Geet'), findsWidgets);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: KashmirInstrumentsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Kashmir Instruments'), findsOneWidget);
+    expect(find.text('Kashmiri Santoor'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
