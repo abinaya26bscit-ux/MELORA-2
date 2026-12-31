@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b258dec] - 2026-12-31 12:55:55 IST
+
+- **Progression**: `d496aab` --> `d082380` --> `b258dec`
+- **Old Commit Hash**: `d496aab`
+- **New Commit Hash**: `b258dec`
+- **Timestamp (IST)**: `2026-12-31 12:55:55 IST`
+- **Commit Message**: `feat(maharashtra): add Maharashtra section with Lavani, Powada, Dholki, Lezim, Tutari, and live WAV audio`
+
+### Progression Summary
+Added the dedicated `MaharashtraScreen` featuring Lavani, Powada, Dholki, Lezim, and Tutari with Marathi script titles, inline waveform players, seek scrubbers, heritage timeline, and acoustic profile bars.
+Synthesized 5 live-instrument 22.05 kHz 16-bit PCM WAV recordings (`mh_lavani.wav`, `mh_powada.wav`, `mh_dholki.wav`, `mh_lezim.wav`, `mh_tutari.wav`) and bundled 5 temporary cropped stand-in photos (`mh_*.jpg`, pending fresh image-gen quota).
+Connected `MaharashtraScreen` from `HomeScreen`, Popular States, search results, and `InstrumentsScreen`, attached `mh_lavani.wav` to `tr_lavani_spark`, and added `MaharashtraShowcaseItem`, catalog entries, `widget_test.dart` coverage, and a `README.md` bullet.
+Also repaired 76 double-encoded UTF-8 (Windows-1252 mojibake) lines inside `folk_catalog.dart`, restoring 18 Tamil/Punjabi script titles and 78 punctuation sequences cleanly.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`b258dec`).
+
+---
+
 ## [d496aab] - 2026-12-31 12:43:20 IST
 
 - **Progression**: `ee6e5f6` --> `f2b70f2` --> `d496aab`
