@@ -1,99 +1,68 @@
-# <App Name>
+# MELORA
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Platform:** Android (Flutter / Material 3)  
+> **Package ID:** `com.melora.folkculture`  
+> **Version:** `v1.0.0`  
+> **Palette:** Royal Purple, Warm Cream & Antique Gold  
+> **Status:** Complete Source Implementation (Offline-First)
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
+**MELORA** is a modern Android application celebrating Indian folk music, dance, instruments, festivals, and living oral heritage. Designed with an editorial **royal purple, warm cream, and antique gold** aesthetic, it brings India's regional musical traditions together in a mobile-friendly offline-first experience.
 
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
-
----
-
-## Outcome
-
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
-
----
-
-## Technology Used
-
-| Category | Technology / Tool |
-|---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+Users can explore 12 regional folk traditions, listen to curated interactive track previews with original verses and English translations, inspect 10 traditional instruments with acoustic profiles, browse a seasonal festival calendar, practice authentic rhythmic cycles (*Keherwa, Dadra, Rupak, Teentaal*) in the interactive **Rhythm & Tala Lab**, read long-form cultural chronicles, test their knowledge in a 10-question **Heritage Quiz**, and curate personal favorites, playlists, and journal notes persisted locally via `SharedPreferences`.
 
 ---
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **Bottom Navigation (4 Tabs):** **Home** (editorial discovery & moods), **Explore** (searchable Cultural Atlas), **Instruments** (dedicated browser with family/region filters & spotlight medallions), and **Quiz** (embedded 10-question Folk Heritage Quiz with best score tracking).
+- **Editorial Home Discovery:** Royal purple & gold hero spotlight with bespoke vector mandala artwork, mood-based track filtering, quick actions for **Rhythm Lab** & **Quiz**, top-bar shortcut to **My Library**, regional horizon shortcuts, and festival calendar strip.
+- **Cultural Atlas (Explore):** Unified search and regional filters (`North`, `West`, `East`, `South`, `Northeast`, `Central`) across **12 Traditions**, **10 Folk Instruments**, and **8 Festivals**.
+- **Interactive Preview Player:** Floating golden-accented mini-player above bottom navigation plus a full **Now Playing** sheet with rotating mandala medallion, animated waveform bars, seek scrubber, shuffle/repeat, **Lyrics & Translation** tab, **Cultural Story** tab, and playlist picker.
+- **Rhythm & Tala Lab:** Visual beat-cycle explorer for *Keherwa (8)*, *Dadra (6)*, *Rupak (7)*, and *Teentaal (16)* featuring *bol* syllables, *Sam/Tali/Khali* markers, and adjustable BPM playback loop (60–160 BPM).
+- **Cultural Chronicles & Heritage Quiz:** Long-form editorial essays with pull quotes and folk verses, plus a 10-question quiz with instant explanations and persisted best scores.
+- **Personal Library & Dual Theme:** Offline favorites across tracks, traditions, instruments, and festivals; custom playlist creation/management; cultural reflection journal; and **Cream (Light)** / **Royal Night (Dark)** / **System** theme switching.
+- **Custom Android Branding:** Deep royal purple launch splash screen (`values/colors.xml`, `values/styles.xml`), package `com.melora.folkculture`, and custom generated app icon at [`assets/icon.png`](assets/icon.png).
 
 ---
 
-## Screenshots
+## Color System
 
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+| Role | Light (Cream Mode) | Dark (Royal Night Mode) |
+|---|---|---|
+| **Background / Canvas** | `#FBF6EE` (Warm Ivory Cream) | `#160B21` (Deep Aubergine Night) |
+| **Card Surface** | `#FFFFFDF9` (Crisp Cream) | `#221233` (Velvet Plum) |
+| **Primary** | `#4A1E6B` (Royal Imperial Purple) | `#D5B5F5` (Soft Amethyst) |
+| **Accent / Gold** | `#C99A2E` (Antique Temple Gold) | `#E6BE5C` (Burnished Gold) |
+| **Outline / Hairline** | `#E2D4BC` (Warm Gold-Cream) | `#4B3266` (Muted Plum Gold) |
 
 ---
 
-## Latest Release & APK
+## Technology Used
 
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+| Category | Technology |
+|---|---|
+| **Framework & Language** | Flutter, Dart (`^3.14.3`) |
+| **UI System** | Material 3 (`material_ui: ^1.14.0`), custom vector `CustomPainter` mandalas & waveforms |
+| **State Management** | `ChangeNotifier` + `InheritedNotifier` (`MeloraController` & `MeloraScope`) |
+| **Local Persistence** | `shared_preferences: ^2.5.3` (offline favorites, playlists, notes, quiz best score, theme mode) |
+| **Android Config** | Kotlin (`com.melora.folkculture`), AGP `9.3.1`, SDK 35 target |
+| **Testing** | `flutter_test` (unit + widget tests in `Source-Code/test/widget_test.dart`) |
+
+---
+
+## App Icon
+
+A bespoke 1024×1024 royal purple, gold, and cream lotus/ektara emblem is saved at [`assets/icon.png`](assets/icon.png) and wired into `Source-Code/pubspec.yaml` (`flutter_launcher_icons`). To regenerate Android launcher mipmaps after installing Flutter:
+
+```powershell
+cd Source-Code
+flutter pub get
+dart run flutter_launcher_icons
+```
 
 ---
 
@@ -101,67 +70,74 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
 ├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+│   ├── icon.png                          # 1024×1024 custom MELORA app icon
+│   └── screenshots/                      # Screenshot output directory
+├── Source-Code/
+│   ├── android/                          # Android app (com.melora.folkculture, royal splash theme)
+│   ├── lib/
+│   │   ├── core/app_constants.dart       # App identity, SharedPreferences keys, filter lists
+│   │   ├── models/folk_models.dart       # Tradition, Track, Instrument, Festival, Story, Tala, Quiz, Playlist, Note
+│   │   ├── providers/melora_controller.dart
+│   │   ├── screens/
+│   │   │   ├── home_screen.dart          # Hero discovery, moods, regions, trending tracks
+│   │   │   ├── explore_screen.dart       # Searchable Cultural Atlas
+│   │   │   ├── instruments_screen.dart   # Dedicated Instruments tab with family/region filters
+│   │   │   ├── heritage_screen.dart      # Rhythm Lab entry, Quiz card & Chronicles
+│   │   │   ├── library_screen.dart       # Playlists, favorites, history, journal & theme settings
+│   │   │   ├── tradition_detail_screen.dart
+│   │   │   ├── instrument_detail_screen.dart
+│   │   │   ├── festival_detail_screen.dart
+│   │   │   ├── story_reader_screen.dart
+│   │   │   ├── playlist_detail_screen.dart
+│   │   │   ├── rhythm_lab_screen.dart    # Interactive Tala cycle visual studio
+│   │   │   └── quiz_screen.dart          # 10-question folk heritage quiz
+│   │   ├── services/
+│   │   │   ├── folk_catalog.dart         # Curated offline Indian folk music & culture archive
+│   │   │   └── storage_service.dart      # SharedPreferences persistence
+│   │   ├── theme/
+│   │   │   ├── app_colors.dart           # Purple, cream & gold design tokens
+│   │   │   └── app_theme.dart            # Material 3 light & dark ThemeData
+│   │   ├── widgets/
+│   │   │   ├── folk_art_disc.dart        # Bespoke mandala medallion artwork
+│   │   │   ├── folk_cards.dart           # Track, tradition, instrument & festival cards
+│   │   │   ├── gold_divider.dart         # Ornamental diamond-gold hairline divider
+│   │   │   ├── mandala_painter.dart      # CustomPainter lotus mandala rosette
+│   │   │   ├── mini_player_bar.dart      # Persistent floating mini-player
+│   │   │   ├── now_playing_sheet.dart    # Full player modal (disc / lyrics / story)
+│   │   │   ├── playlist_picker_sheet.dart
+│   │   │   ├── section_header.dart
+│   │   │   └── waveform_bars.dart        # Animated golden equalizer bars
+│   │   ├── app.dart                      # App shell, IndexedStack & bottom navigation
+│   │   └── main.dart                     # Entrypoint initializing StorageService
+│   ├── test/widget_test.dart             # Catalog, controller & widget tests
+│   ├── web/                              # Web preview branding (MELORA)
+│   └── pubspec.yaml
+└── apk/                                  # Release APK output folder
 ```
 
 ---
 
-## Getting Started (How to Run)
+## How to Run & Build APK
 
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
-
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
+```powershell
 cd Source-Code
 flutter pub get
-
-# 3. Run the app
-flutter run
+flutter analyze
+flutter test
+flutter run                     # Run on Android emulator / device
+flutter build apk --release     # Build release APK
 ```
 
-### Build Release APK
-```bash
-cd Source-Code
-flutter build apk --release
-```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
+Note on audio previews: the interactive player currently runs an offline preview timer with live waveform animation, scrubbing, shuffle/repeat, lyrics, and story tabs so the app compiles and runs cleanly without large bundled audio files. Real `.mp3` assets or streaming URLs can be connected directly inside `MeloraController`.
 
 ---
 
-## Testing & Verification
+## Environment Verification Status
 
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+| Tool | Status |
+|---|---|
+| Git | Installed (`git 2.56.1.windows.2`) |
+| Android SDK | Found at `%LOCALAPPDATA%\Android\Sdk` (`android-35`, build-tools `34.0.0` / `35.0.0`, `adb`) |
+| Flutter / Dart SDK | **Not installed** on this machine (`flutter analyze`, `flutter test`, and `flutter build apk --release` could not be executed here) |
+| JDK / Gradle CLI | **Not on PATH** on this machine |

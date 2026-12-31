@@ -1,0 +1,378 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../core/app_constants.dart';
+import '../models/folk_models.dart';
+import '../services/folk_catalog.dart';
+import '../services/storage_service.dart';
+
+enum RepeatMode { off, all, one }
+
+/// Unified application controller for theme, library persistence & audio preview player.
+class MeloraController extends ChangeNotifier {
+  MeloraController({StorageService? storage}) : _storage = storage {
+    if (_storage != null) {
+      _themeMode = _storage.loadThemeMode();
+      _favorites = _storage.loadFavorites();
+      _recentlyPlayed = List<String>.from(_storage.loadRecentlyPlayed());
+      _playlists = List<UserPlaylist>.from(_storage.loadPlaylists());
+      _notes = List<HeritageNote>.from(_storage.loadNotes());
+      _bestQuizScore = _storage.loadBestQuizScore();
+      _quizzesCompleted = _storage.loadQuizzesCompleted();
+      _totalPlays = _storage.loadTotalPlays();
+    } else {
+      _favorites = {'tr_kesariya', 'trad_baul', 'inst_kamaicha'};
+      _recentlyPlayed = ['tr_kesariya', 'tr_moner'];
+      _playlists = [
+        const UserPlaylist(
+          id: 'pl_desert_evening',
+          name: 'Royal Desert Evenings',
+          description: 'Warm ballads and temple twilight moods.',
+          trackIds: ['tr_kesariya', 'tr_thar_moon', 'tr_sopana_dawn'],
+        ),
+        const UserPlaylist(
+          id: 'pl_harvest_joy',
+          name: 'Harvest & Celebration',
+          description: 'High-energy dhol, garba & spring beats.',
+          trackIds: ['tr_vaisakhi', 'tr_rangilo', 'tr_bihu_breeze'],
+        ),
+      ];
+      _notes = [
+        const HeritageNote(
+          id: 'note_welcome',
+          title: 'First listening reflection',
+          body: 'Explore Baul Sangeet and Rajasthan’s Manganiyar ballads — notice how drone strings anchor every melody.',
+          createdAtIso: 'Welcome note',
+        ),
+      ];
+    }
+  }
+
+  final StorageService? _storage;
+
+  // Theme
+  ThemeMode _themeMode = ThemeMode.light;
+  ThemeMode get themeMode => _themeMode;
+
+  void setThemeMode(ThemeMode mode) {
+    if (_themeMode == mode) return;
+    _themeMode = mode;
+    _storage?.saveThemeMode(mode);
+    notifyListeners();
+  }
+
+  void toggleLightDark() {
+    setThemeMode(_themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+  }
+
+  // Library & Persistence
+  Set<String> _favorites = {};
+  List<String> _recentlyPlayed = [];
+  List<UserPlaylist> _playlists = [];
+  List<HeritageNote> _notes = [];
+  int _bestQuizScore = 0;
+  int _quizzesCompleted = 0;
+  int _totalPlays = 0;
+
+  Set<String> get favorites => Set.unmodifiable(_favorites);
+  List<String> get recentlyPlayedIds => List.unmodifiable(_recentlyPlayed);
+  List<UserPlaylist> get playlists => List.unmodifiable(_playlists);
+  List<HeritageNote> get notes => List.unmodifiable(_notes);
+  int get bestQuizScore => _bestQuizScore;
+  int get quizzesCompleted => _quizzesCompleted;
+  int get totalPlays => _totalPlays;
+
+  bool isFavorite(String key) => _favorites.contains(key);
+
+  void toggleFavorite(String key) {
+    if (_favorites.contains(key)) {
+      _favorites.remove(key);
+    } else {
+      _favorites.add(key);
+    }
+    _storage?.saveFavorites(_favorites);
+    notifyListeners();
+  }
+
+  List<FolkTrack> get favoriteTracks => FolkCatalog.tracks
+      .where((t) => _favorites.contains(t.id))
+      .toList();
+
+  List<FolkTradition> get favoriteTraditions => FolkCatalog.traditions
+      .where((t) => _favorites.contains('trad_${t.id}'))
+      .toList();
+
+  List<FolkInstrument> get favoriteInstruments => FolkCatalog.instruments
+      .where((i) => _favorites.contains('inst_${i.id}'))
+      .toList();
+
+  List<FolkFestival> get favoriteFestivals => FolkCatalog.festivals
+      .where((f) => _favorites.contains('fest_${f.id}'))
+      .toList();
+
+  List<FolkTrack> get recentlyPlayedTracks => _recentlyPlayed
+      .map(FolkCatalog.trackById)
+      .whereType<FolkTrack>()
+      .toList();
+
+  void clearRecentlyPlayed() {
+    _recentlyPlayed.clear();
+    _storage?.saveRecentlyPlayed(_recentlyPlayed);
+    notifyListeners();
+  }
+
+  // Playlists
+  void createPlaylist(String name, {String description = ''}) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    final playlist = UserPlaylist(
+      id: 'pl_${DateTime.now().microsecondsSinceEpoch}',
+      name: trimmed,
+      description: description.trim(),
+      trackIds: const [],
+    );
+    _playlists.insert(0, playlist);
+    _storage?.savePlaylists(_playlists);
+    notifyListeners();
+  }
+
+  void deletePlaylist(String playlistId) {
+    _playlists.removeWhere((p) => p.id == playlistId);
+    _storage?.savePlaylists(_playlists);
+    notifyListeners();
+  }
+
+  void renamePlaylist(String playlistId, String newName, String newDescription) {
+    final idx = _playlists.indexWhere((p) => p.id == playlistId);
+    if (idx == -1 || newName.trim().isEmpty) return;
+    _playlists[idx] = _playlists[idx].copyWith(
+      name: newName.trim(),
+      description: newDescription.trim(),
+    );
+    _storage?.savePlaylists(_playlists);
+    notifyListeners();
+  }
+
+  void addTrackToPlaylist(String playlistId, String trackId) {
+    final idx = _playlists.indexWhere((p) => p.id == playlistId);
+    if (idx == -1) return;
+    final current = List<String>.from(_playlists[idx].trackIds);
+    if (!current.contains(trackId)) {
+      current.add(trackId);
+      _playlists[idx] = _playlists[idx].copyWith(trackIds: current);
+      _storage?.savePlaylists(_playlists);
+      notifyListeners();
+    }
+  }
+
+  void removeTrackFromPlaylist(String playlistId, String trackId) {
+    final idx = _playlists.indexWhere((p) => p.id == playlistId);
+    if (idx == -1) return;
+    final current = List<String>.from(_playlists[idx].trackIds)..remove(trackId);
+    _playlists[idx] = _playlists[idx].copyWith(trackIds: current);
+    _storage?.savePlaylists(_playlists);
+    notifyListeners();
+  }
+
+  // Heritage Notes
+  void addNote(String title, String body) {
+    if (title.trim().isEmpty && body.trim().isEmpty) return;
+    final now = DateTime.now();
+    final formattedDate =
+        '${now.day.toString().padLeft(2, '0')}/${now.month.toString().padLeft(2, '0')}/${now.year}';
+    _notes.insert(
+      0,
+      HeritageNote(
+        id: 'note_${now.microsecondsSinceEpoch}',
+        title: title.trim().isEmpty ? 'Untitled reflection' : title.trim(),
+        body: body.trim(),
+        createdAtIso: formattedDate,
+      ),
+    );
+    _storage?.saveNotes(_notes);
+    notifyListeners();
+  }
+
+  void deleteNote(String noteId) {
+    _notes.removeWhere((n) => n.id == noteId);
+    _storage?.saveNotes(_notes);
+    notifyListeners();
+  }
+
+  // Quiz stats
+  void recordQuizResult(int score) {
+    _quizzesCompleted += 1;
+    if (score > _bestQuizScore) {
+      _bestQuizScore = score;
+      _storage?.saveBestQuizScore(_bestQuizScore);
+    }
+    _storage?.saveQuizzesCompleted(_quizzesCompleted);
+    notifyListeners();
+  }
+
+  // Interactive Offline Preview Player
+  FolkTrack? _currentTrack;
+  List<FolkTrack> _queue = List<FolkTrack>.from(FolkCatalog.tracks);
+  bool _isPlaying = false;
+  int _elapsedSeconds = 0;
+  bool _shuffle = false;
+  RepeatMode _repeatMode = RepeatMode.all;
+  Timer? _ticker;
+
+  FolkTrack? get currentTrack => _currentTrack;
+  bool get isPlaying => _isPlaying;
+  int get elapsedSeconds => _elapsedSeconds;
+  bool get shuffle => _shuffle;
+  RepeatMode get repeatMode => _repeatMode;
+
+  double get playbackProgress {
+    final track = _currentTrack;
+    if (track == null || track.durationSeconds <= 0) return 0;
+    return (_elapsedSeconds / track.durationSeconds).clamp(0.0, 1.0);
+  }
+
+  String get formattedElapsed {
+    final mins = _elapsedSeconds ~/ 60;
+    final secs = _elapsedSeconds % 60;
+    return '$mins:${secs.toString().padLeft(2, '0')}';
+  }
+
+  void playTrack(FolkTrack track, {List<FolkTrack>? queue}) {
+    if (queue != null && queue.isNotEmpty) {
+      _queue = List<FolkTrack>.from(queue);
+    }
+    _currentTrack = track;
+    _elapsedSeconds = 0;
+    _isPlaying = true;
+    _totalPlays += 1;
+    _storage?.saveTotalPlays(_totalPlays);
+
+    _recentlyPlayed.remove(track.id);
+    _recentlyPlayed.insert(0, track.id);
+    if (_recentlyPlayed.length > AppConstants.maxRecentItems) {
+      _recentlyPlayed = _recentlyPlayed.sublist(0, AppConstants.maxRecentItems);
+    }
+    _storage?.saveRecentlyPlayed(_recentlyPlayed);
+
+    _startTicker();
+    notifyListeners();
+  }
+
+  void togglePlayPause() {
+    if (_currentTrack == null) {
+      playTrack(FolkCatalog.tracks.first);
+      return;
+    }
+    _isPlaying = !_isPlaying;
+    if (_isPlaying) {
+      _startTicker();
+    } else {
+      _ticker?.cancel();
+    }
+    notifyListeners();
+  }
+
+  void seekToFraction(double fraction) {
+    final track = _currentTrack;
+    if (track == null) return;
+    _elapsedSeconds = (fraction.clamp(0.0, 1.0) * track.durationSeconds).round();
+    notifyListeners();
+  }
+
+  void toggleShuffle() {
+    _shuffle = !_shuffle;
+    notifyListeners();
+  }
+
+  void cycleRepeatMode() {
+    _repeatMode = switch (_repeatMode) {
+      RepeatMode.off => RepeatMode.all,
+      RepeatMode.all => RepeatMode.one,
+      RepeatMode.one => RepeatMode.off,
+    };
+    notifyListeners();
+  }
+
+  void nextTrack() {
+    if (_queue.isEmpty) return;
+    if (_currentTrack == null) {
+      playTrack(_queue.first);
+      return;
+    }
+    final currentIndex = _queue.indexWhere((t) => t.id == _currentTrack!.id);
+    if (_shuffle && _queue.length > 1) {
+      final nextIndex = (currentIndex + 3) % _queue.length;
+      playTrack(_queue[nextIndex]);
+      return;
+    }
+    if (currentIndex + 1 < _queue.length) {
+      playTrack(_queue[currentIndex + 1]);
+    } else if (_repeatMode == RepeatMode.all) {
+      playTrack(_queue.first);
+    } else {
+      _isPlaying = false;
+      _elapsedSeconds = 0;
+      _ticker?.cancel();
+      notifyListeners();
+    }
+  }
+
+  void previousTrack() {
+    if (_queue.isEmpty) return;
+    if (_elapsedSeconds > 5) {
+      _elapsedSeconds = 0;
+      notifyListeners();
+      return;
+    }
+    final currentIndex = _queue.indexWhere((t) => t.id == _currentTrack?.id);
+    final prevIndex = currentIndex <= 0 ? _queue.length - 1 : currentIndex - 1;
+    playTrack(_queue[prevIndex]);
+  }
+
+  void dismissPlayer() {
+    _ticker?.cancel();
+    _isPlaying = false;
+    _currentTrack = null;
+    _elapsedSeconds = 0;
+    notifyListeners();
+  }
+
+  void _startTicker() {
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      final track = _currentTrack;
+      if (!_isPlaying || track == null) return;
+      if (_elapsedSeconds + 1 < track.durationSeconds) {
+        _elapsedSeconds += 1;
+        notifyListeners();
+      } else if (_repeatMode == RepeatMode.one) {
+        _elapsedSeconds = 0;
+        notifyListeners();
+      } else {
+        nextTrack();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+}
+
+/// InheritedNotifier wrapper so any screen/widget can read [MeloraController].
+class MeloraScope extends InheritedNotifier<MeloraController> {
+  const MeloraScope({
+    super.key,
+    required MeloraController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static MeloraController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<MeloraScope>();
+    assert(scope != null, 'MeloraScope not found in widget tree');
+    return scope!.notifier!;
+  }
+}

@@ -1,0 +1,108 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../providers/melora_controller.dart';
+import '../theme/app_colors.dart';
+import 'folk_art_disc.dart';
+import 'now_playing_sheet.dart';
+
+/// Persistent floating mini-player anchored above the bottom navigation bar.
+class MiniPlayerBar extends StatelessWidget {
+  const MiniPlayerBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = MeloraScope.of(context);
+    final track = controller.currentTrack;
+    if (track == null) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      child: GestureDetector(
+        onTap: () => showNowPlayingSheet(context),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF33144E), Color(0xFF4F2073)],
+            ),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.55), width: 1.1),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.purpleMidnight.withValues(alpha: 0.35),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
+                child: Row(
+                  children: [
+                    FolkArtDisc(
+                      icon: track.icon,
+                      primaryColor: track.accentColor,
+                      size: 44,
+                      petals: 8,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            track.title,
+                            style: const TextStyle(
+                              color: AppColors.cream,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13.5,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${track.artist} • ${track.state}',
+                            style: TextStyle(
+                              color: AppColors.goldSoft.withValues(alpha: 0.85),
+                              fontSize: 11.5,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: controller.togglePlayPause,
+                      icon: Icon(
+                        controller.isPlaying ? Icons.pause_circle_filled : Icons.play_circle_filled,
+                        color: AppColors.goldBright,
+                        size: 36,
+                      ),
+                      tooltip: controller.isPlaying ? 'Pause' : 'Play',
+                    ),
+                    IconButton(
+                      onPressed: controller.nextTrack,
+                      icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 26),
+                      tooltip: 'Next track',
+                    ),
+                  ],
+                ),
+              ),
+              LinearProgressIndicator(
+                value: controller.playbackProgress,
+                minHeight: 2.5,
+                backgroundColor: Colors.white.withValues(alpha: 0.12),
+                valueColor: const AlwaysStoppedAnimation<Color>(AppColors.goldBright),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

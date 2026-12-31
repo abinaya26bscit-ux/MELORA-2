@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "MELORA — Indian Folk Music & Culture",
+    "short_name": "MELORA",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#2B1042",
+    "theme_color": "#4A1E6B",
+    "description": "Discover Indian folk music traditions, instruments, festivals, stories, and rhythms.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
