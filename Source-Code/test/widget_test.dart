@@ -23,7 +23,9 @@ import 'package:melora/screens/rajasthan_instruments_screen.dart';
 import 'package:melora/screens/rajasthan_screen.dart';
 import 'package:melora/screens/tamil_nadu_instruments_screen.dart';
 import 'package:melora/screens/tamil_nadu_screen.dart';
+import 'package:melora/services/favorites_lookup.dart';
 import 'package:melora/services/folk_catalog.dart';
+import 'package:melora/services/melora_search_service.dart';
 import 'package:melora/services/melora_search_service.dart';
 
 void main() {
@@ -739,6 +741,21 @@ void main() {
     expect(find.text('ஆராய்'), findsOneWidget);
     expect(find.text('கருவிகள்'), findsOneWidget);
     expect(find.text('வினாடி'), findsOneWidget);
+  });
+
+  test('Master QA: all-state instrument search, unique instrument IDs, and linked images resolve cleanly', () {
+    final allInst = FavoritesLookup.allInstruments;
+    expect(allInst.length, greaterThanOrEqualTo(50));
+    expect(allInst.map((i) => i.id).toSet().length, allInst.length);
+    for (final inst in allInst) {
+      expect(inst.imagePath, isNotNull, reason: '${inst.name} imagePath');
+    }
+
+    expect(MeloraSearchService.search('Tutari').instruments.any((i) => i.name.contains('Tutari')), isTrue);
+    expect(MeloraSearchService.search('Santoor').instruments.any((i) => i.name.contains('Santoor')), isTrue);
+    expect(MeloraSearchService.search('Khartal').instruments.any((i) => i.name.contains('Khartal')), isTrue);
+    expect(MeloraSearchService.search('Pepa').instruments.any((i) => i.name.contains('Pepa')), isTrue);
+    expect(MeloraSearchService.search('Tamil Nadu').states.length, 1);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

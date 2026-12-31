@@ -46,7 +46,7 @@ class MeloraStrings {
   // Core screens
   String get exploreTitle => isTamil ? 'கலாச்சார அட்லஸ்' : 'Cultural Atlas';
   String get instrumentsTitle => isTamil ? 'நாட்டுப்புற கருவிகள்' : 'Folk Instruments';
-  String get quizTitle => isTamil ? 'நாட்டுப்புற பாரம்பரிய வினாடி வினா' : 'Folk Heritage Quiz';
+  String get quizTitle => isTamil ? 'வினாடி வினா' : 'Folk Heritage Quiz';
 }
 
 /// Persisted recently viewed item stored in SharedPreferences.

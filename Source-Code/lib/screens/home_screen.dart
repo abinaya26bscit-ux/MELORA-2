@@ -8,6 +8,7 @@ import '../screens/festival_detail_screen.dart';
 import '../screens/global_search_screen.dart';
 import '../screens/gujarat_screen.dart';
 import '../screens/heritage_screen.dart';
+import '../screens/instrument_detail_screen.dart';
 import '../screens/kerala_screen.dart';
 import '../screens/library_screen.dart';
 import '../screens/maharashtra_screen.dart';
@@ -18,8 +19,10 @@ import '../screens/regional_instruments_screen.dart';
 import '../screens/rhythm_lab_screen.dart';
 import '../screens/tamil_nadu_screen.dart';
 import '../screens/tradition_detail_screen.dart';
+import '../services/favorites_lookup.dart';
 import '../services/folk_catalog.dart';
 import '../services/melora_search_service.dart';
+import '../services/melora_strings.dart';
 import '../services/regional_heritage_data.dart';
 import '../theme/app_colors.dart';
 import '../widgets/artist_sheet.dart';
@@ -60,6 +63,27 @@ class _HomeScreenState extends State<HomeScreen> {
   void _clearSearch() {
     _searchController.clear();
     setState(() => _searchQuery = '');
+  }
+
+  void _openRecentlyViewed(RecentlyViewedEntry item) {
+    if (item.kind == 'state') {
+      final st = FolkCatalog.popularStates.where((s) => s.name == item.id).firstOrNull;
+      if (st != null) _openPopularState(st);
+    } else if (item.kind == 'instrument') {
+      final inst = FavoritesLookup.allInstruments.where((i) => i.id == item.id).firstOrNull;
+      if (inst != null) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => InstrumentDetailScreen(instrument: inst)),
+        );
+      }
+    } else if (item.kind == 'tradition') {
+      final tr = FolkCatalog.traditions.where((t) => t.id == item.id).firstOrNull;
+      if (tr != null) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => TraditionDetailScreen(tradition: tr)),
+        );
+      }
+    }
   }
 
   void _openPopularState(PopularState state) {
@@ -139,48 +163,56 @@ class _HomeScreenState extends State<HomeScreen> {
     return SafeArea(
       child: CustomScrollView(
         slivers: [
-          // Top Brand Header
+          // Top Brand Header (compact responsive constraints for 360px phones)
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 14, 4),
+            padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
             sliver: SliverToBoxAdapter(
               child: Row(
                 children: [
                   Container(
-                    width: 42,
-                    height: 42,
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
                       gradient: AppColors.royalHeroGradient,
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.goldBright, width: 1.5),
+                      border: Border.all(color: AppColors.goldBright, width: 1.4),
                     ),
-                    child: const Icon(Icons.music_note_rounded, color: AppColors.goldBright, size: 22),
+                    child: const Icon(Icons.music_note_rounded, color: AppColors.goldBright, size: 19),
                   ),
-                  const SizedBox(width: 11),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           AppConstants.appName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: 'serif',
-                            fontSize: 22,
+                            fontSize: 19,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 2.2,
+                            letterSpacing: 1.8,
                             color: isDark ? AppColors.goldBright : AppColors.purpleDeep,
                           ),
                         ),
                         Text(
-                          AppConstants.subtitle,
-                          style: Theme.of(context).textTheme.bodySmall,
+                          controller.strings.tagline,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 10.5),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
                     onPressed: _openFullSearch,
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
                     icon: Icon(
                       Icons.search_rounded,
+                      size: 21,
                       color: isDark ? AppColors.cream : AppColors.purpleDeep,
                     ),
                     tooltip: 'Search MELORA',
@@ -189,8 +221,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => const FavoritesCollectionScreen()),
                     ),
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
                     icon: Icon(
                       Icons.favorite_outline_rounded,
+                      size: 20,
                       color: isDark ? AppColors.cream : AppColors.purpleDeep,
                     ),
                     tooltip: 'My Favorites collection',
@@ -199,26 +235,31 @@ class _HomeScreenState extends State<HomeScreen> {
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => const LibraryScreen()),
                     ),
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
                     icon: Icon(
                       Icons.library_music_outlined,
+                      size: 20,
                       color: isDark ? AppColors.cream : AppColors.purpleDeep,
                     ),
                     tooltip: 'My library & playlists',
                   ),
                   InkWell(
                     onTap: controller.toggleLanguage,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                      margin: const EdgeInsets.symmetric(horizontal: 2),
                       decoration: BoxDecoration(
                         color: AppColors.gold.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.gold.withValues(alpha: 0.55)),
                       ),
                       child: Text(
                         controller.strings.shortToggleLabel,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 10.5,
                           fontWeight: FontWeight.w800,
                           color: isDark ? AppColors.goldBright : AppColors.purpleDeep,
                         ),
@@ -227,8 +268,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   IconButton(
                     onPressed: controller.toggleLightDark,
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
                     icon: Icon(
                       isDark ? Icons.wb_sunny_outlined : Icons.dark_mode_outlined,
+                      size: 20,
                       color: isDark ? AppColors.goldBright : AppColors.purpleRoyal,
                     ),
                     tooltip: isDark ? 'Switch to Cream theme' : 'Switch to Royal Night theme',
@@ -1227,7 +1272,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       'tradition' => Icons.auto_awesome_outlined,
                       _ => Icons.history_rounded,
                     };
-                    return Container(
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => _openRecentlyViewed(item),
+                      child: Container(
                       width: 190,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
@@ -1264,6 +1312,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),

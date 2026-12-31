@@ -5,7 +5,11 @@ import '../screens/favorites_collection_screen.dart';
 import '../screens/festival_detail_screen.dart';
 import '../screens/instrument_detail_screen.dart';
 import '../screens/playlist_detail_screen.dart';
+import '../screens/state_culture_screen.dart';
 import '../screens/tradition_detail_screen.dart';
+import '../services/favorites_lookup.dart';
+import '../services/folk_catalog.dart';
+import '../services/melora_strings.dart';
 import '../theme/app_colors.dart';
 import '../widgets/folk_cards.dart';
 import '../widgets/now_playing_sheet.dart';
@@ -137,6 +141,8 @@ class LibraryScreen extends StatelessWidget {
                     subtitle: item.subtitle.isNotEmpty
                         ? Text(item.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis)
                         : null,
+                    trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.gold),
+                    onTap: () => _openRecent(context, item),
                   ),
                 ),
               ),
@@ -374,6 +380,31 @@ class LibraryScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void _openRecent(BuildContext context, RecentlyViewedEntry item) {
+    if (item.kind == 'state') {
+      final st = FolkCatalog.popularStates.where((s) => s.name == item.id).firstOrNull;
+      if (st != null) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => StateCultureScreen(state: st)),
+        );
+      }
+    } else if (item.kind == 'instrument') {
+      final inst = FavoritesLookup.allInstruments.where((i) => i.id == item.id).firstOrNull;
+      if (inst != null) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => InstrumentDetailScreen(instrument: inst)),
+        );
+      }
+    } else if (item.kind == 'tradition') {
+      final tr = FolkCatalog.traditions.where((t) => t.id == item.id).firstOrNull;
+      if (tr != null) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => TraditionDetailScreen(tradition: tr)),
+        );
+      }
+    }
   }
 
   Widget _statItem(String value, String label) {

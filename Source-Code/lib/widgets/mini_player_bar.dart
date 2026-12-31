@@ -102,12 +102,14 @@ class MiniPlayerBar extends StatelessWidget {
                         color: controller.isFavorite(track.id)
                             ? const Color(0xFFFF6B86)
                             : AppColors.cream.withValues(alpha: 0.82),
-                        size: 22,
+                        size: 20,
                       ),
                       tooltip: controller.isFavorite(track.id)
                           ? 'Remove from favorites'
                           : 'Save to favorites',
                       visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                     ),
                     IconButton(
                       onPressed: controller.togglePlayPause,
@@ -116,10 +118,12 @@ class MiniPlayerBar extends StatelessWidget {
                             ? Icons.pause_circle_filled
                             : Icons.play_circle_filled,
                         color: AppColors.goldBright,
-                        size: 34,
+                        size: 32,
                       ),
                       tooltip: playTooltip,
                       visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
                     ),
                     IconButton(
                       onPressed: controller.isStopped ? null : controller.stopPlayback,
@@ -128,16 +132,20 @@ class MiniPlayerBar extends StatelessWidget {
                         color: controller.isStopped
                             ? AppColors.cream.withValues(alpha: 0.35)
                             : AppColors.cream,
-                        size: 26,
+                        size: 23,
                       ),
                       tooltip: 'Stop',
                       visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                     ),
                     IconButton(
                       onPressed: controller.nextTrack,
-                      icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 24),
+                      icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 22),
                       tooltip: 'Next track',
                       visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(minWidth: 30, minHeight: 32),
                     ),
                   ],
                 ),

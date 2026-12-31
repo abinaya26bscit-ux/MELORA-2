@@ -1,4 +1,5 @@
 import '../models/folk_models.dart';
+import 'favorites_lookup.dart';
 import 'folk_catalog.dart';
 
 /// Aggregated multi-category search results for MELORA.
@@ -74,7 +75,7 @@ abstract final class MeloraSearchService {
       return haystack.contains(query);
     }).toList();
 
-    final instruments = FolkCatalog.instruments.where((i) {
+    final instruments = FavoritesLookup.allInstruments.where((i) {
       final haystack =
           '${i.name} ${i.family} ${i.region} ${i.states} ${i.materials} ${i.description}'
               .toLowerCase();

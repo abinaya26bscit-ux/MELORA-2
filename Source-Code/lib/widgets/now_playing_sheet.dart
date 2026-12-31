@@ -271,19 +271,24 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                 ),
               ],
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
                     onPressed: controller.toggleShuffle,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                     icon: Icon(
                       Icons.shuffle,
+                      size: 22,
                       color: controller.shuffle ? AppColors.goldBright : AppColors.cream.withValues(alpha: 0.65),
                     ),
                     tooltip: 'Shuffle',
                   ),
                   IconButton(
                     onPressed: controller.previousTrack,
-                    icon: const Icon(Icons.skip_previous_rounded, color: AppColors.cream, size: 32),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+                    icon: const Icon(Icons.skip_previous_rounded, color: AppColors.cream, size: 30),
                     tooltip: 'Previous track',
                   ),
                   GestureDetector(
@@ -296,8 +301,8 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                               ? 'Resume'
                               : 'Play',
                       child: Container(
-                        width: 64,
-                        height: 64,
+                        width: 60,
+                        height: 60,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: AppColors.goldAccentGradient,
@@ -312,31 +317,38 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                         child: Icon(
                           controller.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                           color: AppColors.purpleDeep,
-                          size: 36,
+                          size: 34,
                         ),
                       ),
                     ),
                   ),
                   IconButton(
                     onPressed: controller.isStopped ? null : controller.stopPlayback,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
                     icon: Icon(
                       Icons.stop_circle_outlined,
                       color: controller.isStopped
                           ? AppColors.cream.withValues(alpha: 0.35)
                           : AppColors.cream,
-                      size: 32,
+                      size: 28,
                     ),
                     tooltip: 'Stop',
                   ),
                   IconButton(
                     onPressed: controller.nextTrack,
-                    icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 32),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+                    icon: const Icon(Icons.skip_next_rounded, color: AppColors.cream, size: 30),
                     tooltip: 'Next track',
                   ),
                   IconButton(
                     onPressed: controller.cycleRepeatMode,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                     icon: Icon(
                       controller.repeatMode == RepeatMode.one ? Icons.repeat_one : Icons.repeat,
+                      size: 22,
                       color: controller.repeatMode == RepeatMode.off
                           ? AppColors.cream.withValues(alpha: 0.65)
                           : AppColors.goldBright,
