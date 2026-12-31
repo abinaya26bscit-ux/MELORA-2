@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f613b9c] - 2026-12-31 13:36:50 IST
+
+- **Progression**: `8dbe3e1` --> `f4f7e24` --> `f613b9c`
+- **Old Commit Hash**: `8dbe3e1`
+- **New Commit Hash**: `f613b9c`
+- **Timestamp (IST)**: `2026-12-31 13:36:50 IST`
+- **Commit Message**: `feat(favorites): add persistent heart buttons on songs and instruments with dedicated FavoritesCollectionScreen`
+
+### Progression Summary
+Added `FavoritesLookup.allInstruments` unifying all core and state-specific instruments across all 13 states, and updated `MeloraController.favoriteInstruments` so every `inst_<id>` saved via `SharedPreferences` persists across app restarts.
+Created `FavoritesCollectionScreen` with 3 tabs (`All`, `Songs`, `Instruments`), live counts, `Play All` button, tap-to-play/details, instant removal, and empty states.
+Added and upgraded working heart buttons (`Icons.favorite_rounded` / `Icons.favorite_border_rounded`) across `InstrumentListCard`, `InstrumentDetailScreen`, `MiniPlayerBar`, `RegionalFolkScreen`, `RegionalInstrumentsScreen`, `StateCultureScreen`, `TamilNaduInstrumentsScreen`, `PunjabInstrumentsScreen`, and `RajasthanInstrumentsScreen`, plus direct shortcuts from `HomeScreen` and `LibraryScreen`.
+Added `SharedPreferences` restart-persistence unit test and `FavoritesCollectionScreen` widget test in `widget_test.dart`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`f613b9c`).
+
+---
+
 ## [8dbe3e1] - 2026-12-31 13:32:50 IST
 
 - **Progression**: `a2f03e9` --> `25ff127` --> `8dbe3e1`
