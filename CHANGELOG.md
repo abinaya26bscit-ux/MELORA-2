@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f5d42a4] - 2026-12-31 11:47:10 IST
+
+- **Progression**: `28072ba` --> `8d91c88` --> `f5d42a4`
+- **Old Commit Hash**: `28072ba`
+- **New Commit Hash**: `f5d42a4`
+- **Timestamp (IST)**: `2026-12-31 11:47:10 IST`
+- **Commit Message**: `feat(tn-instruments): add dedicated page for Parai, Thavil, Nadaswaram, Urumi, and Thappu with live WAV audio`
+
+### Progression Summary
+Added the dedicated `TamilNaduInstrumentsScreen` showcasing Parai, Thavil, Nadaswaram, Urumi, and Thappu with Tamil script titles, inline waveform players, seek scrubbers, craft/technique notes, and acoustic profile bars.
+Synthesized 5 dedicated solo 22.05 kHz 16-bit PCM WAV instrument recordings (`tn_inst_*.wav`) and bundled 5 close-up 800x600 instrument photos (`tn_inst_*.jpg`).
+Upgraded `FolkAudioEngine` with monotonic request tokens for race-safe switching between live audio tracks, and linked the page from both `InstrumentsScreen` and `TamilNaduScreen`.
+Extended `folk_models.dart`, `folk_catalog.dart`, `widget_test.dart`, and `README.md` to cover all 5 instruments.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`f5d42a4`).
+
+---
+
 ## [28072ba] - 2026-12-31 11:36:55 IST
 
 - **Progression**: `49501b9` --> `cdec7ad` --> `28072ba`
