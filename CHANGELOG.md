@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8dbe3e1] - 2026-12-31 13:32:50 IST
+
+- **Progression**: `a2f03e9` --> `25ff127` --> `8dbe3e1`
+- **Old Commit Hash**: `a2f03e9`
+- **New Commit Hash**: `8dbe3e1`
+- **Timestamp (IST)**: `2026-12-31 13:32:50 IST`
+- **Commit Message**: `feat(quiz): add dedicated QuizResultScreen with total score, correct/wrong breakdown, filterable answer review, and Play Again`
+
+### Progression Summary
+Created dedicated `QuizResultScreen` with `QuizReviewEntry` showing hero score (`totalScore / maxScore`), accuracy percentage, badge title, stat tiles (`Total Score`, `Correct`, `Wrong`, `Timed Out`, `Skipped`), and per-topic accuracy pills.
+Added filterable full Answer Review (`All`, `Correct`, `Wrong`) displaying each question, state & topic tags, user answer, correct answer, points earned, and cultural explanation.
+Wired `QuizScreen` completion directly to `QuizResultScreen` with working `Play Again` and `All States` reset actions, and removed unused legacy `_buildResult` / `_resultStat` methods.
+Added a widget test in `widget_test.dart` verifying score display, correct/wrong counts, answer review rendering, and `Play Again` callback execution.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`8dbe3e1`).
+
+---
+
 ## [a2f03e9] - 2026-12-31 13:30:41 IST
 
 - **Progression**: `c5d3102` --> `e70ffc6` --> `a2f03e9`
