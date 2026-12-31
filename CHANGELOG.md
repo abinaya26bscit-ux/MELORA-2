@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [49501b9] - 2026-12-31 11:24:35 IST
+
+- **Progression**: `9209feb` --> `ea3b390` --> `49501b9`
+- **Old Commit Hash**: `9209feb`
+- **New Commit Hash**: `49501b9`
+- **Timestamp (IST)**: `2026-12-31 11:24:35 IST`
+- **Commit Message**: `feat(search): add live search across songs, states, instruments, dances, and artists`
+
+### Progression Summary
+Added `MeloraSearchService` for fast multi-field offline search across folk songs, states, traditional instruments, dances, music traditions, and featured artists.
+Created `SearchResultsPanel` with live result counts, category filter chips, interactive result cards, and a shared `showFeaturedArtistSheet` modal.
+Wired a live working search bar directly on `HomeScreen` plus a dedicated `GlobalSearchScreen` with autofocus and popular search suggestions.
+Added unit and widget tests for multi-category search and live filtering/clearing in `widget_test.dart`, and updated `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`49501b9`).
+
+---
+
 ## [9209feb] - 2026-12-31 11:20:00 IST
 
 - **Progression**: `58d81cb` --> `9505c48` --> `9209feb`
