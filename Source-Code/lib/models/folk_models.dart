@@ -511,3 +511,43 @@ class PunjabFolkForm {
   final Color accentColor;
   final IconData icon;
 }
+
+class PunjabInstrumentShowcase {
+  const PunjabInstrumentShowcase({
+    required this.id,
+    required this.name,
+    required this.punjabiName,
+    required this.family,
+    required this.origin,
+    required this.history,
+    required this.usage,
+    required this.materials,
+    required this.playingTechnique,
+    required this.imagePath,
+    required this.trackId,
+    required this.pitchProfile,
+    required this.resonanceProfile,
+    required this.tempoRole,
+    required this.portability,
+    required this.accentColor,
+    required this.icon,
+  });
+
+  final String id;
+  final String name;
+  final String punjabiName;
+  final String family;
+  final String origin;
+  final String history;
+  final String usage;
+  final String materials;
+  final String playingTechnique;
+  final String imagePath;
+  final String trackId;
+  final double pitchProfile;
+  final double resonanceProfile;
+  final double tempoRole;
+  final double portability;
+  final Color accentColor;
+  final IconData icon;
+}

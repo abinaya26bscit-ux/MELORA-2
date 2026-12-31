@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
+import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
 import 'package:melora/screens/tamil_nadu_instruments_screen.dart';
 import 'package:melora/screens/tamil_nadu_screen.dart';
@@ -23,7 +24,8 @@ void main() {
       expect(FolkCatalog.tamilNaduInstruments.length, 5);
       expect(FolkCatalog.tamilNaduLiveTracks.length, greaterThanOrEqualTo(11));
       expect(FolkCatalog.punjabForms.length, 4);
-      expect(FolkCatalog.punjabLiveTracks.length, greaterThanOrEqualTo(4));
+      expect(FolkCatalog.punjabInstruments.length, 5);
+      expect(FolkCatalog.punjabLiveTracks.length, greaterThanOrEqualTo(9));
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -164,6 +166,28 @@ void main() {
     expect(find.text('Giddha'), findsWidgets);
     expect(find.text('Boliyan'), findsWidgets);
     expect(find.text('Punjabi Folk Songs'), findsWidgets);
+  });
+
+  testWidgets('Punjab Instruments page shows Dhol, Tumbi, Algoza, Chimta, and Dhad', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: PunjabInstrumentsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Punjab Instruments'), findsOneWidget);
+    expect(find.text('Dhol'), findsWidgets);
+    expect(find.text('Tumbi'), findsWidgets);
+    expect(find.text('Algoza'), findsWidgets);
+    expect(find.text('Chimta (Chinta)'), findsWidgets);
+    expect(find.text('Dhad'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

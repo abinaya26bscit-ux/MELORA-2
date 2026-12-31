@@ -9,6 +9,7 @@ import '../widgets/folk_photo.dart';
 import '../widgets/gold_divider.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/section_header.dart';
+import 'punjab_instruments_screen.dart';
 
 /// Dedicated Punjab Folk Music & Culture section featuring Bhangra, Giddha,
 /// Boliyan & Punjabi Folk Songs with cultural context, photos & real live audio.
@@ -172,6 +173,25 @@ class _PunjabScreenState extends State<PunjabScreen> {
                       onSelected: (_) => setState(() => _selectedCategory = cat),
                     );
                   },
+                ),
+              ),
+            ),
+          ),
+
+          // Link to dedicated Punjab Instruments page
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
+            sliver: SliverToBoxAdapter(
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PunjabInstrumentsScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.volume_up_rounded, size: 19),
+                label: const Text('Explore 5 Punjab Instruments (Live Audio)'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 48),
                 ),
               ),
             ),
