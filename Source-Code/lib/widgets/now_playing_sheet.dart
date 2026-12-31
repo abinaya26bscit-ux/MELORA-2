@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide RepeatMode;
 
 import '../models/folk_models.dart';
 import '../providers/melora_controller.dart';
