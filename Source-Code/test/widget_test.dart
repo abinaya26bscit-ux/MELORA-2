@@ -537,6 +537,54 @@ void main() {
     expect(find.textContaining('Correct!'), findsOneWidget);
   });
 
+  test('StateQuizData defines Easy, Medium, and Hard levels with timer & points', () {
+    expect(StateQuizData.difficulties, ['All Levels', 'Easy', 'Medium', 'Hard']);
+    expect(StateQuizData.secondsForDifficulty('Easy'), 30);
+    expect(StateQuizData.secondsForDifficulty('Medium'), 20);
+    expect(StateQuizData.secondsForDifficulty('Hard'), 12);
+    expect(StateQuizData.pointsForDifficulty('Easy'), 10);
+    expect(StateQuizData.pointsForDifficulty('Medium'), 20);
+    expect(StateQuizData.pointsForDifficulty('Hard'), 30);
+    expect(StateQuizData.stateQuestions.where((q) => q.difficulty == 'Easy').length, 13);
+    expect(StateQuizData.stateQuestions.where((q) => q.difficulty == 'Medium').length, 13);
+    expect(StateQuizData.stateQuestions.where((q) => q.difficulty == 'Hard').length, 13);
+  });
+
+  testWidgets('QuizScreen navigates Previous/Next and calculates exact score without double counting', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: QuizScreen(isTab: true),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Select Tamil Nadu (3 questions: 1 Easy 10pt, 1 Medium 20pt, 1 Hard 30pt = 60pt max)
+    await tester.tap(find.text('Tamil Nadu'));
+    await tester.pump();
+    expect(find.text('QUESTION 1 OF 3'), findsOneWidget);
+    expect(find.text('0/60 pts'), findsOneWidget);
+
+    await tester.tap(find.text('Villupattu'));
+    await tester.pump();
+    expect(find.text('10/60 pts'), findsOneWidget);
+
+    // Move Next then back Previous — score must stay exact (never double-counted!)
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+    expect(find.text('QUESTION 2 OF 3'), findsOneWidget);
+
+    await tester.tap(find.text('Previous'));
+    await tester.pump();
+    expect(find.text('QUESTION 1 OF 3'), findsOneWidget);
+    expect(find.text('10/60 pts'), findsOneWidget);
+  });
+
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
     await tester.pumpWidget(const MeloraApp());
     await tester.pumpAndSettle();

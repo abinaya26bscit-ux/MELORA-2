@@ -253,6 +253,7 @@ class QuizQuestion {
     required this.regionTag,
     this.state = 'All India',
     this.topic = 'Songs',
+    this.difficulty = 'Easy',
   });
 
   final String id;
@@ -263,6 +264,7 @@ class QuizQuestion {
   final String regionTag;
   final String state;
   final String topic; // Songs | Dances | Instruments
+  final String difficulty; // Easy | Medium | Hard
 }
 
 class UserPlaylist {
