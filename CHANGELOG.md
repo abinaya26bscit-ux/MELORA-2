@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [aaeae95] - 2026-12-31 13:56:26 IST
+
+- **Progression**: `25fb0ea` --> `caef830` --> `aaeae95`
+- **Old Commit Hash**: `25fb0ea`
+- **New Commit Hash**: `aaeae95`
+- **Timestamp (IST)**: `2026-12-31 13:56:26 IST`
+- **Commit Message**: `fix(qa): enable all-state instrument search, wire recently viewed links, and tighten responsive mobile layouts`
+
+### Progression Summary
+Completed a full static QA sweep across 56 Dart files, 144 asset references, 70 WAV headers, 276 unique IDs, 138 public classes, 57 track links, and 49 quiz questions (0 static issues).
+Fixed `MeloraSearchService` to search `FavoritesLookup.allInstruments` instead of only the 10 core instruments so all 54 instruments across 13 states appear in search results.
+Wired `onTap` navigation on `Recently Viewed` cards in `HomeScreen` and `LibraryScreen` to reopen States, Instruments, and Traditions, and added the missing `instrument_detail_screen.dart` import to `home_screen.dart`.
+Tightened responsive mobile spacing/constraints in `HomeScreen` top bar, `MiniPlayerBar`, `NowPlayingSheet`, and Tamil `quizTitle` (`வினாடி வினா`), and added a master QA test in `widget_test.dart`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`aaeae95`).
+
+---
+
 ## [25fb0ea] - 2026-12-31 13:51:41 IST
 
 - **Progression**: `f613b9c` --> `45eb260` --> `25fb0ea`
