@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d496aab] - 2026-12-31 12:43:20 IST
+
+- **Progression**: `ee6e5f6` --> `f2b70f2` --> `d496aab`
+- **Old Commit Hash**: `ee6e5f6`
+- **New Commit Hash**: `d496aab`
+- **Timestamp (IST)**: `2026-12-31 12:43:20 IST`
+- **Commit Message**: `feat(gujarat): add Gujarat section with Garba, Dandiya, Dhol, Pava, Manjira, and live WAV audio`
+
+### Progression Summary
+Added the dedicated `GujaratScreen` featuring Garba, Dandiya Raas, Gujarati Dhol, Pava (Jodia Pava), and Manjira with Gujarati script titles, inline waveform players, seek scrubbers, heritage timeline, and acoustic profile bars.
+Synthesized 5 live-instrument 22.05 kHz 16-bit PCM WAV recordings (`gj_garba.wav`, `gj_dandiya.wav`, `gj_dhol.wav`, `gj_pava.wav`, `gj_manjira.wav`) and bundled 5 human performance photos (`gj_*.jpg`).
+Connected `GujaratScreen` from `HomeScreen`, Popular States, search results, and `InstrumentsScreen`, and attached `gj_garba.wav` to `Rangilo Navratri Garbo`.
+Added `GujaratShowcaseItem` in `folk_models.dart`, expanded `folk_catalog.dart`, added a `GujaratScreen` test in `widget_test.dart`, and updated `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`d496aab`).
+
+---
+
 ## [ee6e5f6] - 2026-12-31 12:33:45 IST
 
 - **Progression**: `c0996db` --> `32e3489` --> `ee6e5f6`
