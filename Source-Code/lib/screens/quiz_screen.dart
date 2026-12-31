@@ -7,6 +7,7 @@ import '../providers/melora_controller.dart';
 import '../services/folk_catalog.dart';
 import '../services/state_quiz_data.dart';
 import '../theme/app_colors.dart';
+import 'quiz_result_screen.dart';
 
 /// Working Folk Culture Quiz with:
 /// - State-wise questions (all 13 states + All States)
@@ -266,7 +267,37 @@ class _QuizScreenState extends State<QuizScreen> {
         ],
       ),
       body: _finished
-          ? _buildResult(context, controller, metrics, total)
+          ? QuizResultScreen(
+              totalScore: metrics.points,
+              maxScore: metrics.maxPoints,
+              correctCount: metrics.correct,
+              wrongCount: metrics.wrong,
+              timedOutCount: metrics.timedOut,
+              skippedCount: metrics.unanswered,
+              accuracyPercent: metrics.accuracyPercent,
+              bestScore: controller.bestQuizScore,
+              filterSummary: '$_selectedState • $_selectedTopic • $_selectedDifficulty',
+              topicCorrect: metrics.topicCorrect,
+              topicTotal: metrics.topicTotal,
+              reviewEntries: List<QuizReviewEntry>.generate(questions.length, (i) {
+                final ans = _answers[i];
+                final isTimedOut = ans == _timedOutSentinel;
+                return QuizReviewEntry(
+                  questionNumber: i + 1,
+                  question: questions[i],
+                  selectedOptionIndex: isTimedOut ? null : ans,
+                  timedOut: isTimedOut,
+                  pointsAvailable: _pointsFor(questions[i]),
+                );
+              }),
+              onPlayAgain: _restart,
+              onResetAll: () => _applyFilter(
+                state: 'All States',
+                topic: 'All Topics',
+                difficulty: 'All Levels',
+              ),
+              isTab: widget.isTab,
+            )
           : _buildQuestion(context, controller, questions, metrics, total),
     );
   }
@@ -697,159 +728,6 @@ class _QuizScreenState extends State<QuizScreen> {
     );
   }
 
-  Widget _buildResult(
-    BuildContext context,
-    MeloraController controller,
-    _QuizMetrics metrics,
-    int total,
-  ) {
-    final badgeTitle = metrics.accuracyPercent >= 85
-        ? 'Heritage Maestro'
-        : metrics.accuracyPercent >= 55
-            ? 'Cultural Explorer'
-            : 'Curious Listener';
-
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Container(
-          padding: const EdgeInsets.all(26),
-          decoration: BoxDecoration(
-            gradient: AppColors.royalHeroGradient,
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(color: AppColors.goldBright, width: 1.4),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 78,
-                height: 78,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: AppColors.goldAccentGradient,
-                ),
-                child: const Icon(Icons.workspace_premium_rounded, color: AppColors.purpleDeep, size: 42),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                badgeTitle,
-                style: const TextStyle(
-                  fontFamily: 'serif',
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.cream,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '$_selectedState • $_selectedTopic • $_selectedDifficulty',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.goldSoft.withValues(alpha: 0.9), fontSize: 12.5),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                '${metrics.points} / ${metrics.maxPoints} points (${metrics.accuracyPercent}%)',
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: AppColors.goldBright,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                alignment: WrapAlignment.center,
-                children: [
-                  _resultStat('Correct', '${metrics.correct}/$total', const Color(0xFF4ADE80)),
-                  _resultStat('Wrong', '${metrics.wrong}', const Color(0xFFF87171)),
-                  _resultStat('Timed Out', '${metrics.timedOut}', const Color(0xFFFBBF24)),
-                  _resultStat('Skipped', '${metrics.unanswered}', AppColors.cream),
-                ],
-              ),
-              if (metrics.topicTotal.isNotEmpty) ...[
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.center,
-                  children: metrics.topicTotal.entries.map((e) {
-                    final right = metrics.topicCorrect[e.key] ?? 0;
-                    return Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.4)),
-                      ),
-                      child: Text(
-                        '${e.key}: $right/${e.value}',
-                        style: const TextStyle(color: AppColors.cream, fontSize: 12, fontWeight: FontWeight.w600),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ],
-              const SizedBox(height: 22),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => _applyFilter(
-                        state: 'All States',
-                        topic: 'All Topics',
-                        difficulty: 'All Levels',
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.cream,
-                        side: BorderSide(color: AppColors.cream.withValues(alpha: 0.6)),
-                      ),
-                      child: const Text('Reset Quiz'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: _restart,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.goldBright,
-                        foregroundColor: AppColors.purpleDeep,
-                      ),
-                      child: const Text('Play Again'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _resultStat(String label, String value, Color accent) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: accent.withValues(alpha: 0.5)),
-      ),
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: TextStyle(color: accent, fontSize: 14, fontWeight: FontWeight.w800),
-          ),
-          Text(
-            label,
-            style: TextStyle(color: AppColors.cream.withValues(alpha: 0.78), fontSize: 10.5),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _QuizMetrics {

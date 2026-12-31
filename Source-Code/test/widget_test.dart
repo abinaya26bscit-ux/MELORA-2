@@ -7,6 +7,7 @@ import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
 import 'package:melora/screens/instrument_detail_screen.dart';
 import 'package:melora/screens/maharashtra_screen.dart';
+import 'package:melora/screens/quiz_result_screen.dart';
 import 'package:melora/screens/quiz_screen.dart';
 import 'package:melora/screens/state_culture_screen.dart';
 import 'package:melora/screens/state_sections.dart';
@@ -583,6 +584,65 @@ void main() {
     await tester.pump();
     expect(find.text('QUESTION 1 OF 3'), findsOneWidget);
     expect(find.text('10/60 pts'), findsOneWidget);
+  });
+
+  testWidgets('QuizResultScreen shows total score, correct, wrong, answer review, and Play Again', (tester) async {
+    var replayed = false;
+    final qs = StateQuizData.stateQuestions.where((q) => q.state == 'Tamil Nadu').toList();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: QuizResultScreen(
+            totalScore: 30,
+            maxScore: 60,
+            correctCount: 2,
+            wrongCount: 1,
+            timedOutCount: 0,
+            skippedCount: 0,
+            accuracyPercent: 67,
+            bestScore: 2,
+            filterSummary: 'Tamil Nadu • All Topics • All Levels',
+            topicCorrect: const {'Songs': 1, 'Dances': 1, 'Instruments': 0},
+            topicTotal: const {'Songs': 1, 'Dances': 1, 'Instruments': 1},
+            reviewEntries: [
+              QuizReviewEntry(
+                questionNumber: 1,
+                question: qs[0],
+                selectedOptionIndex: qs[0].correctIndex,
+                timedOut: false,
+                pointsAvailable: 10,
+              ),
+              QuizReviewEntry(
+                questionNumber: 2,
+                question: qs[1],
+                selectedOptionIndex: qs[1].correctIndex,
+                timedOut: false,
+                pointsAvailable: 20,
+              ),
+              QuizReviewEntry(
+                questionNumber: 3,
+                question: qs[2],
+                selectedOptionIndex: (qs[2].correctIndex + 1) % 4,
+                timedOut: false,
+                pointsAvailable: 30,
+              ),
+            ],
+            onPlayAgain: () => replayed = true,
+            onResetAll: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('30 / 60 pts'), findsOneWidget);
+    expect(find.text('Correct'), findsWidgets);
+    expect(find.text('Wrong'), findsWidgets);
+    expect(find.text('Answer Review'), findsOneWidget);
+
+    await tester.tap(find.text('Play Again').first);
+    expect(replayed, isTrue);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
