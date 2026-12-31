@@ -89,6 +89,31 @@ class TrackTileCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 8),
+                        if (track.hasLiveAudio) ...[
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              gradient: AppColors.goldAccentGradient,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.volume_up_rounded, size: 10, color: AppColors.purpleDeep),
+                                SizedBox(width: 2),
+                                Text(
+                                  'LIVE',
+                                  style: TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.purpleDeep,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
                         Text(
                           track.formattedDuration,
                           style: Theme.of(context).textTheme.bodySmall,

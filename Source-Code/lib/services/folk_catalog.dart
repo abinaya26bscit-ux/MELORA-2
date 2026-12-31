@@ -208,6 +208,148 @@ abstract final class FolkCatalog {
       instrumentIds: ['nagara', 'chenda'],
       accentColor: Color(0xFF9C6615),
       icon: Icons.local_florist,
+      audioAsset: 'audio/tn_oyilattam.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_parai',
+      title: 'Madurai Parai Isai',
+      artist: 'Vaigai Thappu Ensemble',
+      traditionId: 'karagattam',
+      traditionName: 'Parai Isai',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Celebration',
+      language: 'Instrumental / Tamil Chant',
+      durationSeconds: 20,
+      bpm: 136,
+      ragaOrScale: 'Parai Kuthu Rhythm',
+      lyricsOriginal:
+          'Dhum tak-tak dhum, oor koodi aadudhu...\nParai oli ketkudhey, manasu thoongadhey!',
+      lyricsTranslation:
+          'The great frame drum calls the village together...\nWhen the Parai thunders, no heart can stay still!',
+      storyNote:
+          'Real synthesized frame-drum (parai/thappu) ensemble featuring pitch-dropping leather thumps, sharp bamboo stick snaps, and brass jalra accents accelerating like a live Madurai festival.',
+      accentColor: Color(0xFF6B2A7B),
+      icon: Icons.graphic_eq_rounded,
+      isTrending: true,
+      audioAsset: 'audio/tn_parai_isai.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_villupattu',
+      title: 'Nellai Villupattu Ballad',
+      artist: 'Tamirabarani Storytellers',
+      traditionId: 'karagattam',
+      traditionName: 'Villupattu',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Storytelling',
+      language: 'Tamil',
+      durationSeconds: 21,
+      bpm: 107,
+      ragaOrScale: 'Folk Narrative Drone',
+      lyricsOriginal:
+          'Villu katti paadugiren, oorey kelungal...\nKudam oliyadhey, kathai muzhuvadhum kelungal.',
+      lyricsTranslation:
+          'Drawing the musical bow, listen close, O village...\nAs the earthen pot rings out, hear the ancient tale unfold.',
+      storyNote:
+          'Live-modeled musical bow (villu) plucked with harmonic decay, terracotta kudam water-pot bass, wooden sticks, brass bells, and gentle kuzhal flute phrasing.',
+      accentColor: Color(0xFF7B3E1E),
+      icon: Icons.record_voice_over,
+      isTrending: true,
+      audioAsset: 'audio/tn_villupattu.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_gaana',
+      title: 'Madras Street Gaana',
+      artist: 'Vada Chennai Gaana Crew',
+      traditionId: 'karagattam',
+      traditionName: 'Gaana',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Celebration',
+      language: 'Tamil (Chennai Colloquial)',
+      durationSeconds: 20,
+      bpm: 125,
+      ragaOrScale: 'Mayamalavagowla Folk',
+      lyricsOriginal:
+          'Kavalai ellam marandhudu, kootam serndhu paadu...\nChennai theruvil inniku, gaana saththam kelunga!',
+      lyricsTranslation:
+          'Leave every worry behind and sing with the crowd...\nTonight on Chennai’s lanes, hear the joyful Gaana rise!',
+      storyNote:
+          'Bouncy street dholak groove layered with crisp group claps, off-beat jalra chimes, and a spirited reed hook celebrating everyday resilience and humor.',
+      accentColor: Color(0xFF9C3D54),
+      icon: Icons.music_note_rounded,
+      isTrending: true,
+      audioAsset: 'audio/tn_gaana.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_oyilattam',
+      title: 'Oyilattam Silk Rhythm',
+      artist: 'Thanjavur Temple Folk Guild',
+      traditionId: 'karagattam',
+      traditionName: 'Oyilattam & Karagattam',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Celebration',
+      language: 'Tamil',
+      durationSeconds: 20,
+      bpm: 130,
+      ragaOrScale: 'Mohanam Pentatonic',
+      lyricsOriginal:
+          'Vanna thuni veesi, oyilaaga aadu...\nNadaswaram isaiyudan, thaalam pottu paadu.',
+      lyricsTranslation:
+          'Wave the colored silk and dance with effortless grace...\nKeep beat with the temple reed and joyous drum.',
+      storyNote:
+          'Bright nadaswaram-inspired folk reed soaring over a brisk thavil pulse in the beloved South Indian Mohanam scale.',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.local_florist,
+      audioAsset: 'audio/tn_oyilattam.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_themmangu',
+      title: 'Vaigai Breeze Themmangu',
+      artist: 'Kongu Village Flutists',
+      traditionId: 'karagattam',
+      traditionName: 'Themmangu',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Love & Ballads',
+      language: 'Tamil',
+      durationSeconds: 22,
+      bpm: 84,
+      ragaOrScale: 'Mohanam / Pastoral Folk',
+      lyricsOriginal:
+          'Kaathu veesum vayal veliyil, kuzhal isai kekkudhey...\nUdukkai saththam thookkamaaga, manasu aadudhey.',
+      lyricsTranslation:
+          'Across the breezy paddy fields, a bamboo flute drifts softly...\nWith the gentle hourglass drum, the heart hums along.',
+      storyNote:
+          'Expressive pastoral bamboo kuzhal flute with natural vibrato and breath over a calm tanpura drone and soft clay-drum heartbeat.',
+      accentColor: Color(0xFF236E73),
+      icon: Icons.air,
+      audioAsset: 'audio/tn_themmangu.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_kummi',
+      title: 'Pongal Kummi & Kolattam',
+      artist: 'Erode Harvest Circle',
+      traditionId: 'karagattam',
+      traditionName: 'Kummi & Kolattam',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Harvest',
+      language: 'Tamil',
+      durationSeconds: 20,
+      bpm: 130,
+      ragaOrScale: 'Shankarabharanam Folk',
+      lyricsOriginal:
+          'Kai thatti kummi adi, kanakku pottu paadu...\nPongal paanai pongudhey, oor ellam sandhosham!',
+      lyricsTranslation:
+          'Clap in circles and sing the harvest song...\nThe Pongal pot overflows and every home rejoices!',
+      storyNote:
+          'Crisp synchronized hand claps, wooden kolattam stick knocks, plucked folk string bounce, and airy flute refrains in a classic 6-beat harvest lilt.',
+      accentColor: Color(0xFFD97D2E),
+      icon: Icons.celebration,
+      audioAsset: 'audio/tn_kummi.wav',
     ),
     FolkTradition(
       id: 'chhau',
@@ -453,6 +595,148 @@ abstract final class FolkCatalog {
           'High-spirited festival march balancing soaring reeds with joyous communal percussion.',
       accentColor: Color(0xFF9C6615),
       icon: Icons.local_florist,
+      audioAsset: 'audio/tn_oyilattam.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_parai',
+      title: 'Madurai Parai Isai',
+      artist: 'Vaigai Thappu Ensemble',
+      traditionId: 'karagattam',
+      traditionName: 'Parai Isai',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Celebration',
+      language: 'Instrumental / Tamil Chant',
+      durationSeconds: 20,
+      bpm: 136,
+      ragaOrScale: 'Parai Kuthu Rhythm',
+      lyricsOriginal:
+          'Dhum tak-tak dhum, oor koodi aadudhu...\nParai oli ketkudhey, manasu thoongadhey!',
+      lyricsTranslation:
+          'The great frame drum calls the village together...\nWhen the Parai thunders, no heart can stay still!',
+      storyNote:
+          'Real synthesized frame-drum (parai/thappu) ensemble featuring pitch-dropping leather thumps, sharp bamboo stick snaps, and brass jalra accents accelerating like a live Madurai festival.',
+      accentColor: Color(0xFF6B2A7B),
+      icon: Icons.graphic_eq_rounded,
+      isTrending: true,
+      audioAsset: 'audio/tn_parai_isai.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_villupattu',
+      title: 'Nellai Villupattu Ballad',
+      artist: 'Tamirabarani Storytellers',
+      traditionId: 'karagattam',
+      traditionName: 'Villupattu',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Storytelling',
+      language: 'Tamil',
+      durationSeconds: 21,
+      bpm: 107,
+      ragaOrScale: 'Folk Narrative Drone',
+      lyricsOriginal:
+          'Villu katti paadugiren, oorey kelungal...\nKudam oliyadhey, kathai muzhuvadhum kelungal.',
+      lyricsTranslation:
+          'Drawing the musical bow, listen close, O village...\nAs the earthen pot rings out, hear the ancient tale unfold.',
+      storyNote:
+          'Live-modeled musical bow (villu) plucked with harmonic decay, terracotta kudam water-pot bass, wooden sticks, brass bells, and gentle kuzhal flute phrasing.',
+      accentColor: Color(0xFF7B3E1E),
+      icon: Icons.record_voice_over,
+      isTrending: true,
+      audioAsset: 'audio/tn_villupattu.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_gaana',
+      title: 'Madras Street Gaana',
+      artist: 'Vada Chennai Gaana Crew',
+      traditionId: 'karagattam',
+      traditionName: 'Gaana',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Celebration',
+      language: 'Tamil (Chennai Colloquial)',
+      durationSeconds: 20,
+      bpm: 125,
+      ragaOrScale: 'Mayamalavagowla Folk',
+      lyricsOriginal:
+          'Kavalai ellam marandhudu, kootam serndhu paadu...\nChennai theruvil inniku, gaana saththam kelunga!',
+      lyricsTranslation:
+          'Leave every worry behind and sing with the crowd...\nTonight on Chennai’s lanes, hear the joyful Gaana rise!',
+      storyNote:
+          'Bouncy street dholak groove layered with crisp group claps, off-beat jalra chimes, and a spirited reed hook celebrating everyday resilience and humor.',
+      accentColor: Color(0xFF9C3D54),
+      icon: Icons.music_note_rounded,
+      isTrending: true,
+      audioAsset: 'audio/tn_gaana.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_oyilattam',
+      title: 'Oyilattam Silk Rhythm',
+      artist: 'Thanjavur Temple Folk Guild',
+      traditionId: 'karagattam',
+      traditionName: 'Oyilattam & Karagattam',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Celebration',
+      language: 'Tamil',
+      durationSeconds: 20,
+      bpm: 130,
+      ragaOrScale: 'Mohanam Pentatonic',
+      lyricsOriginal:
+          'Vanna thuni veesi, oyilaaga aadu...\nNadaswaram isaiyudan, thaalam pottu paadu.',
+      lyricsTranslation:
+          'Wave the colored silk and dance with effortless grace...\nKeep beat with the temple reed and joyous drum.',
+      storyNote:
+          'Bright nadaswaram-inspired folk reed soaring over a brisk thavil pulse in the beloved South Indian Mohanam scale.',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.local_florist,
+      audioAsset: 'audio/tn_oyilattam.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_themmangu',
+      title: 'Vaigai Breeze Themmangu',
+      artist: 'Kongu Village Flutists',
+      traditionId: 'karagattam',
+      traditionName: 'Themmangu',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Love & Ballads',
+      language: 'Tamil',
+      durationSeconds: 22,
+      bpm: 84,
+      ragaOrScale: 'Mohanam / Pastoral Folk',
+      lyricsOriginal:
+          'Kaathu veesum vayal veliyil, kuzhal isai kekkudhey...\nUdukkai saththam thookkamaaga, manasu aadudhey.',
+      lyricsTranslation:
+          'Across the breezy paddy fields, a bamboo flute drifts softly...\nWith the gentle hourglass drum, the heart hums along.',
+      storyNote:
+          'Expressive pastoral bamboo kuzhal flute with natural vibrato and breath over a calm tanpura drone and soft clay-drum heartbeat.',
+      accentColor: Color(0xFF236E73),
+      icon: Icons.air,
+      audioAsset: 'audio/tn_themmangu.wav',
+    ),
+    FolkTrack(
+      id: 'tr_tn_kummi',
+      title: 'Pongal Kummi & Kolattam',
+      artist: 'Erode Harvest Circle',
+      traditionId: 'karagattam',
+      traditionName: 'Kummi & Kolattam',
+      state: 'Tamil Nadu',
+      region: 'South',
+      mood: 'Harvest',
+      language: 'Tamil',
+      durationSeconds: 20,
+      bpm: 130,
+      ragaOrScale: 'Shankarabharanam Folk',
+      lyricsOriginal:
+          'Kai thatti kummi adi, kanakku pottu paadu...\nPongal paanai pongudhey, oor ellam sandhosham!',
+      lyricsTranslation:
+          'Clap in circles and sing the harvest song...\nThe Pongal pot overflows and every home rejoices!',
+      storyNote:
+          'Crisp synchronized hand claps, wooden kolattam stick knocks, plucked folk string bounce, and airy flute refrains in a classic 6-beat harvest lilt.',
+      accentColor: Color(0xFFD97D2E),
+      icon: Icons.celebration,
+      audioAsset: 'audio/tn_kummi.wav',
     ),
     FolkTrack(
       id: 'tr_chhau_thunder',
@@ -1157,6 +1441,14 @@ abstract final class FolkCatalog {
 
   static const List<PopularState> popularStates = [
     PopularState(
+      name: 'Tamil Nadu',
+      region: 'South',
+      tagline: 'Parai, Villupattu & Gaana',
+      signatureForms: 'Parai Isai • Villupattu • Gaana',
+      imagePath: 'assets/images/parai_isai.jpg',
+      accentColor: Color(0xFF6B2A7B),
+    ),
+    PopularState(
       name: 'Rajasthan',
       region: 'West',
       tagline: 'Desert twilight ballads',
@@ -1349,6 +1641,84 @@ abstract final class FolkCatalog {
       accentColor: Color(0xFF236E73),
     ),
   ];
+
+  static const List<TamilNaduFolkForm> tamilNaduForms = [
+    TamilNaduFolkForm(
+      id: 'tn_parai',
+      name: 'Parai Isai (Thappu)',
+      tamilTitle: 'பறை இசை',
+      category: 'Parai Isai',
+      era: 'Sangam Era (2,000+ years)',
+      originRegions: 'Madurai, Tirunelveli, Thanjavur & across Tamil Nadu',
+      description:
+          'One of the oldest percussion traditions in the world, Parai Isai uses a circular wooden frame drum wrapped in stretched skin and played with two slender bamboo sticks — one thick for resonant bass thumps and one thin for rapid sparkling beats.',
+      history:
+          'Mentioned in ancient Sangam literature such as the Purananuru and Tholkappiyam, the Parai originally served as Tamil Nadu’s public voice — announcing royal decrees, rainfall warnings, temple festivals, harvests, and celebrations. Today, vibrant Parai ensembles lead global cultural stages and youth empowerment collectives with unmistakable energy.',
+      instruments: ['Parai (Thappu Frame Drum)', 'Chittu Kuchi (Thin Stick)', 'Adi Kuchi (Bass Stick)', 'Jalra Cymbals'],
+      occasion: 'Temple festivals, Pongal, social gatherings, weddings & stage showcases',
+      imagePath: 'assets/images/parai_isai.jpg',
+      trackIds: ['tr_tn_parai'],
+      accentColor: Color(0xFF6B2A7B),
+      icon: Icons.graphic_eq_rounded,
+    ),
+    TamilNaduFolkForm(
+      id: 'tn_villupattu',
+      name: 'Villupattu (Bow Song)',
+      tamilTitle: 'வில்லுப்பாட்டு',
+      category: 'Villupattu',
+      era: '15th Century CE onwards',
+      originRegions: 'Tirunelveli, Thoothukudi, Kanyakumari & Tenkasi',
+      description:
+          'Literally translating to "bow song," Villupattu is an animated musical storytelling art where a giant arched bow adorned with shimmering brass bells rests atop an earthen terracotta water pot (kudam). The lead singer weaves witty tales, myths, and social messages with chorus call-and-response.',
+      history:
+          'Flourishing across southern Tamil Nadu’s temple courtyards under night lanterns, Villupattu evolved as a beloved oral university — teaching folklore, village heroes, epic legends, and contemporary public awareness through unforgettable humor, melody, and rhythmic interplay.',
+      instruments: ['Villu (Bell-Adorned Bow)', 'Kudam (Earthen Pot)', 'Veesukol (Bow Sticks)', 'Katta (Wooden Clappers)', 'Jalra'],
+      occasion: 'Sudalai Madan & Amman temple nights, Pongal fairs, community awareness events',
+      imagePath: 'assets/images/villupattu.jpg',
+      trackIds: ['tr_tn_villupattu'],
+      accentColor: Color(0xFF7B3E1E),
+      icon: Icons.record_voice_over,
+    ),
+    TamilNaduFolkForm(
+      id: 'tn_gaana',
+      name: 'Chennai Gaana',
+      tamilTitle: 'கானா பாடல்',
+      category: 'Gaana',
+      era: '19th Century – Present',
+      originRegions: 'North & Central Chennai (Royapuram, Vyasarpadi, Mylapore)',
+      description:
+          'Born in the lively lanes and coastal neighborhoods of Madras, Gaana is spontaneous, humorous, deeply soulful urban folk music. Blending sharp poetic wordplay with bouncing dholak, parai, and clapping rhythms, it turns everyday joys, friendships, and struggles into unforgettable sing-alongs.',
+      history:
+          'Rooted in working-class communities of old Madras, Gaana absorbed classical ragas, coastal boat songs, and street slang into an unmistakable rhythmic pulse. Over the decades it has crossed into Tamil cinema, independent albums, and international festivals while keeping its fearless grassroots heart.',
+      instruments: ['Dholak', 'Thappu / Parai', 'Hand Claps', 'Jalra', 'Harmonium / Folk Reed'],
+      occasion: 'Street gatherings, celebrations, community nights, festivals & concerts',
+      imagePath: 'assets/images/gaana_chennai.jpg',
+      trackIds: ['tr_tn_gaana'],
+      accentColor: Color(0xFF9C3D54),
+      icon: Icons.music_note_rounded,
+    ),
+    TamilNaduFolkForm(
+      id: 'tn_traditional',
+      name: 'Traditional Village Songs',
+      tamilTitle: 'கிராமியப் பாடல்கள்',
+      category: 'Traditional Songs',
+      era: 'Ancient Agrarian Heritage',
+      originRegions: 'Kongu, Cauvery Delta, Madurai & Ramanathapuram',
+      description:
+          'From the graceful silk-scarf lines of Oyilattam and jasmine-crowned brass pots of Karagattam to soothing Themmangu field songs and circular Kummi harvest dances, Tamil Nadu’s rural repertoire honors rain, earth, devotion, and community togetherness.',
+      history:
+          'Sung across generations during sowing, harvest, weddings, and temple processions, these melodies preserve regional dialects, agricultural wisdom, and timeless Carnatic folk modes like Mohanam and Shankarabharanam purely through joyful communal memory.',
+      instruments: ['Thavil', 'Nadaswaram', 'Bamboo Kuzhal', 'Udukkai', 'Kolattam Sticks', 'Ankle Bells'],
+      occasion: 'Pongal, Mariamman festivals, village weddings, monsoon & harvest gatherings',
+      imagePath: 'assets/images/tn_folk_festival.jpg',
+      trackIds: ['tr_tn_oyilattam', 'tr_tn_themmangu', 'tr_tn_kummi', 'tr_karaga_bloom'],
+      accentColor: Color(0xFF9C6615),
+      icon: Icons.local_florist,
+    ),
+  ];
+
+  static List<FolkTrack> get tamilNaduLiveTracks =>
+      tracks.where((t) => t.state == 'Tamil Nadu' && t.hasLiveAudio).toList();
 
   // Lookup helpers
   static FolkTradition? traditionById(String id) {

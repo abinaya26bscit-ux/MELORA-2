@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../models/folk_models.dart';
+import '../services/folk_audio_engine.dart';
 import '../services/folk_catalog.dart';
 import '../services/storage_service.dart';
 
@@ -211,25 +212,54 @@ class MeloraController extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Interactive Offline Preview Player
+  // Real Offline Audio + Fallback Preview Timer
+  late final FolkAudioEngine _audioEngine = FolkAudioEngine(
+    onPositionChanged: (position) {
+      if (!_isUsingLiveAudio) return;
+      final secs = position.inSeconds.clamp(0, _activeDurationSeconds);
+      if (secs != _elapsedSeconds) {
+        _elapsedSeconds = secs;
+        notifyListeners();
+      }
+    },
+    onDurationChanged: (duration) {
+      if (duration.inSeconds > 0 && duration.inSeconds != _activeDurationSeconds) {
+        _activeDurationSeconds = duration.inSeconds;
+        notifyListeners();
+      }
+    },
+    onCompleted: () {
+      if (!_isUsingLiveAudio) return;
+      if (_repeatMode == RepeatMode.one) {
+        _audioEngine.seek(Duration.zero);
+        _audioEngine.resume();
+      } else {
+        nextTrack();
+      }
+    },
+  );
+
   FolkTrack? _currentTrack;
   List<FolkTrack> _queue = List<FolkTrack>.from(FolkCatalog.tracks);
   bool _isPlaying = false;
+  bool _isUsingLiveAudio = false;
   int _elapsedSeconds = 0;
+  int _activeDurationSeconds = 1;
   bool _shuffle = false;
   RepeatMode _repeatMode = RepeatMode.all;
   Timer? _ticker;
 
   FolkTrack? get currentTrack => _currentTrack;
   bool get isPlaying => _isPlaying;
+  bool get isUsingLiveAudio => _isUsingLiveAudio;
   int get elapsedSeconds => _elapsedSeconds;
+  int get activeDurationSeconds => _currentTrack == null ? 0 : _activeDurationSeconds;
   bool get shuffle => _shuffle;
   RepeatMode get repeatMode => _repeatMode;
 
   double get playbackProgress {
-    final track = _currentTrack;
-    if (track == null || track.durationSeconds <= 0) return 0;
-    return (_elapsedSeconds / track.durationSeconds).clamp(0.0, 1.0);
+    if (_currentTrack == null || _activeDurationSeconds <= 0) return 0;
+    return (_elapsedSeconds / _activeDurationSeconds).clamp(0.0, 1.0);
   }
 
   String get formattedElapsed {
@@ -238,13 +268,23 @@ class MeloraController extends ChangeNotifier {
     return '$mins:${secs.toString().padLeft(2, '0')}';
   }
 
+  String get formattedTotalDuration {
+    if (_currentTrack == null) return '0:00';
+    final mins = _activeDurationSeconds ~/ 60;
+    final secs = _activeDurationSeconds % 60;
+    return '$mins:${secs.toString().padLeft(2, '0')}';
+  }
+
   void playTrack(FolkTrack track, {List<FolkTrack>? queue}) {
     if (queue != null && queue.isNotEmpty) {
       _queue = List<FolkTrack>.from(queue);
     }
+    _ticker?.cancel();
     _currentTrack = track;
     _elapsedSeconds = 0;
+    _activeDurationSeconds = track.durationSeconds > 0 ? track.durationSeconds : 20;
     _isPlaying = true;
+    _isUsingLiveAudio = false;
     _totalPlays += 1;
     _storage?.saveTotalPlays(_totalPlays);
 
@@ -255,8 +295,31 @@ class MeloraController extends ChangeNotifier {
     }
     _storage?.saveRecentlyPlayed(_recentlyPlayed);
 
-    _startTicker();
+    if (track.hasLiveAudio) {
+      unawaited(_startLiveAudio(track));
+    } else {
+      unawaited(_audioEngine.stop());
+      _startTicker();
+    }
     notifyListeners();
+  }
+
+  Future<void> _startLiveAudio(FolkTrack track) async {
+    final started = await _audioEngine.playAsset(
+      track.audioAsset!,
+      loop: _repeatMode == RepeatMode.one,
+    );
+    // Ignore stale callbacks if user already switched tracks
+    if (_currentTrack?.id != track.id) return;
+    if (started) {
+      _isUsingLiveAudio = true;
+      notifyListeners();
+    } else {
+      _isUsingLiveAudio = false;
+      if (_isPlaying) {
+        _startTicker();
+      }
+    }
   }
 
   void togglePlayPause() {
@@ -265,10 +328,18 @@ class MeloraController extends ChangeNotifier {
       return;
     }
     _isPlaying = !_isPlaying;
-    if (_isPlaying) {
-      _startTicker();
+    if (_isUsingLiveAudio) {
+      if (_isPlaying) {
+        unawaited(_audioEngine.resume());
+      } else {
+        unawaited(_audioEngine.pause());
+      }
     } else {
-      _ticker?.cancel();
+      if (_isPlaying) {
+        _startTicker();
+      } else {
+        _ticker?.cancel();
+      }
     }
     notifyListeners();
   }
@@ -276,7 +347,11 @@ class MeloraController extends ChangeNotifier {
   void seekToFraction(double fraction) {
     final track = _currentTrack;
     if (track == null) return;
-    _elapsedSeconds = (fraction.clamp(0.0, 1.0) * track.durationSeconds).round();
+    final targetSecs = (fraction.clamp(0.0, 1.0) * _activeDurationSeconds).round();
+    _elapsedSeconds = targetSecs;
+    if (_isUsingLiveAudio) {
+      unawaited(_audioEngine.seek(Duration(seconds: targetSecs)));
+    }
     notifyListeners();
   }
 
@@ -291,6 +366,9 @@ class MeloraController extends ChangeNotifier {
       RepeatMode.all => RepeatMode.one,
       RepeatMode.one => RepeatMode.off,
     };
+    if (_isUsingLiveAudio) {
+      unawaited(_audioEngine.setLoop(_repeatMode == RepeatMode.one));
+    }
     notifyListeners();
   }
 
@@ -314,14 +392,18 @@ class MeloraController extends ChangeNotifier {
       _isPlaying = false;
       _elapsedSeconds = 0;
       _ticker?.cancel();
+      unawaited(_audioEngine.stop());
       notifyListeners();
     }
   }
 
   void previousTrack() {
     if (_queue.isEmpty) return;
-    if (_elapsedSeconds > 5) {
+    if (_elapsedSeconds > 3) {
       _elapsedSeconds = 0;
+      if (_isUsingLiveAudio) {
+        unawaited(_audioEngine.seek(Duration.zero));
+      }
       notifyListeners();
       return;
     }
@@ -332,6 +414,8 @@ class MeloraController extends ChangeNotifier {
 
   void dismissPlayer() {
     _ticker?.cancel();
+    unawaited(_audioEngine.stop());
+    _isUsingLiveAudio = false;
     _isPlaying = false;
     _currentTrack = null;
     _elapsedSeconds = 0;
@@ -342,8 +426,8 @@ class MeloraController extends ChangeNotifier {
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       final track = _currentTrack;
-      if (!_isPlaying || track == null) return;
-      if (_elapsedSeconds + 1 < track.durationSeconds) {
+      if (!_isPlaying || track == null || _isUsingLiveAudio) return;
+      if (_elapsedSeconds + 1 < _activeDurationSeconds) {
         _elapsedSeconds += 1;
         notifyListeners();
       } else if (_repeatMode == RepeatMode.one) {
@@ -358,6 +442,7 @@ class MeloraController extends ChangeNotifier {
   @override
   void dispose() {
     _ticker?.cancel();
+    _audioEngine.dispose();
     super.dispose();
   }
 }

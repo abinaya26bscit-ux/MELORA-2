@@ -8,6 +8,7 @@ import '../screens/global_search_screen.dart';
 import '../screens/heritage_screen.dart';
 import '../screens/library_screen.dart';
 import '../screens/rhythm_lab_screen.dart';
+import '../screens/tamil_nadu_screen.dart';
 import '../screens/tradition_detail_screen.dart';
 import '../services/folk_catalog.dart';
 import '../services/melora_search_service.dart';
@@ -56,10 +57,18 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GlobalSearchScreen(
-          onSelectState: (state) => widget.onNavigateToExplore(
-            region: state.region,
-            segmentIndex: 0,
-          ),
+          onSelectState: (state) {
+            if (state.name == 'Tamil Nadu') {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
+              );
+            } else {
+              widget.onNavigateToExplore(
+                region: state.region,
+                segmentIndex: 0,
+              );
+            }
+          },
         ),
       ),
     );
@@ -254,10 +263,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: SearchResultsPanel(
                   results: searchResults,
                   shrinkWrap: true,
-                  onSelectState: (state) => widget.onNavigateToExplore(
-                    region: state.region,
-                    segmentIndex: 0,
-                  ),
+                  onSelectState: (state) {
+                    if (state.name == 'Tamil Nadu') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
+                      );
+                    } else {
+                      widget.onNavigateToExplore(
+                        region: state.region,
+                        segmentIndex: 0,
+                      );
+                    }
+                  },
                   onClearSearch: _clearSearch,
                 ),
               ),
@@ -306,6 +323,121 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+
+          // Dedicated Tamil Nadu Folk Music Spotlight
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+            sliver: SliverToBoxAdapter(
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
+                ),
+                child: Container(
+                  height: 126,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppColors.goldBright, width: 1.3),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.purpleRoyal.withValues(alpha: 0.25),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      const FolkPhoto(
+                        assetPath: 'assets/images/parai_isai.jpg',
+                        fallbackColor: AppColors.purpleRoyal,
+                      ),
+                      Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              Color(0xF0240C38),
+                              Color(0xCC3B165A),
+                              Color(0x55240C38),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.goldBright,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Text(
+                                      'தமிழ்நாடு • LIVE AUDIO',
+                                      style: TextStyle(
+                                        color: AppColors.purpleDeep,
+                                        fontSize: 9.2,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1.0,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  const Text(
+                                    'Tamil Nadu Folk Music',
+                                    style: TextStyle(
+                                      fontFamily: 'serif',
+                                      fontSize: 19,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.cream,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    'Parai Isai • Villupattu • Gaana • Village Songs',
+                                    style: TextStyle(
+                                      color: AppColors.goldSoft.withValues(alpha: 0.92),
+                                      fontSize: 11.2,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: AppColors.goldBright.withValues(alpha: 0.22),
+                                shape: BoxShape.circle,
+                                border: Border.all(color: AppColors.goldBright),
+                              ),
+                              child: const Icon(
+                                Icons.arrow_forward_rounded,
+                                color: AppColors.goldBright,
+                                size: 20,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -374,10 +506,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   final item = FolkCatalog.popularStates[index];
                   return _PopularStateCard(
                     state: item,
-                    onTap: () => widget.onNavigateToExplore(
-                      region: item.region,
-                      segmentIndex: 0,
-                    ),
+                    onTap: () {
+                      if (item.name == 'Tamil Nadu') {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
+                        );
+                      } else {
+                        widget.onNavigateToExplore(
+                          region: item.region,
+                          segmentIndex: 0,
+                        );
+                      }
+                    },
                   );
                 },
               ),

@@ -100,9 +100,11 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                   Expanded(
                     child: Column(
                       children: [
-                        const Text(
-                          'NOW PLAYING • PREVIEW',
-                          style: TextStyle(
+                        Text(
+                          controller.isUsingLiveAudio || track.hasLiveAudio
+                              ? 'LIVE INSTRUMENT AUDIO'
+                              : 'NOW PLAYING • PREVIEW',
+                          style: const TextStyle(
                             color: AppColors.goldBright,
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
@@ -232,7 +234,7 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
                       style: TextStyle(color: AppColors.goldBright.withValues(alpha: 0.88), fontSize: 11.5),
                     ),
                     Text(
-                      track.formattedDuration,
+                      controller.formattedTotalDuration,
                       style: TextStyle(color: AppColors.cream.withValues(alpha: 0.8), fontSize: 12),
                     ),
                   ],
@@ -298,9 +300,13 @@ class _NowPlayingSheetState extends State<_NowPlayingSheet> with SingleTickerPro
               ),
               const SizedBox(height: 12),
               Text(
-                'Offline interactive preview timer • Ready for bundled folk audio files',
+                controller.isUsingLiveAudio
+                    ? 'Playing real synthesized live-instrument offline audio'
+                    : track.hasLiveAudio
+                        ? 'Bundled live-instrument audio • Tap play to listen'
+                        : 'Offline interactive preview timer • Ready for bundled folk audio',
                 style: TextStyle(
-                  color: AppColors.cream.withValues(alpha: 0.55),
+                  color: AppColors.cream.withValues(alpha: 0.62),
                   fontSize: 11,
                 ),
                 textAlign: TextAlign.center,
