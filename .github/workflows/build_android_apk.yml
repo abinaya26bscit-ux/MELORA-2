@@ -38,13 +38,43 @@ jobs:
         run: flutter pub get
 
       - name: Static analysis
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt 2>&1
+          STATUS=$?
+          cat analyze.txt
+          grep -E "^\s*(error|warning)" analyze.txt | head -n 40 | while IFS= read -r line; do
+            echo "::error title=FlutterAnalyze::$line"
+          done
+          if [ $STATUS -ne 0 ]; then
+            exit $STATUS
+          fi
 
       - name: Run unit & widget tests
-        run: flutter test
+        run: |
+          set +e
+          flutter test --reporter=expanded > test.txt 2>&1
+          STATUS=$?
+          cat test.txt
+          if [ $STATUS -ne 0 ]; then
+            grep -E "EXCEPTION|Error|FAILED|failed|Some tests failed" test.txt | head -n 30 | while IFS= read -r line; do
+              echo "::error title=FlutterTest::$line"
+            done
+            exit $STATUS
+          fi
 
       - name: Build installable Android release APK
-        run: flutter build apk --release
+        run: |
+          set +e
+          flutter build apk --release > build.txt 2>&1
+          STATUS=$?
+          tail -n 120 build.txt
+          if [ $STATUS -ne 0 ]; then
+            grep -E "ERROR|FAILURE|Exception|error:" build.txt | head -n 30 | while IFS= read -r line; do
+              echo "::error title=GradleBuild::$line"
+            done
+            exit $STATUS
+          fi
 
       - name: Rename APK for easy download
         run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/MELORA-release.apk
