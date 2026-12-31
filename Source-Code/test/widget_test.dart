@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
+import 'package:melora/screens/kerala_screen.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
 import 'package:melora/screens/rajasthan_instruments_screen.dart';
@@ -31,6 +32,8 @@ void main() {
       expect(FolkCatalog.rajasthanForms.length, 3);
       expect(FolkCatalog.rajasthanInstruments.length, 4);
       expect(FolkCatalog.rajasthanLiveTracks.length, greaterThanOrEqualTo(9));
+      expect(FolkCatalog.keralaItems.length, 5);
+      expect(FolkCatalog.keralaLiveTracks.length, greaterThanOrEqualTo(6));
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -234,6 +237,28 @@ void main() {
     expect(find.text('Kamaicha'), findsWidgets);
     expect(find.text('Ravanhatta'), findsWidgets);
     expect(find.text('Morchang'), findsWidgets);
+  });
+
+  testWidgets('Kerala section shows Mappila Pattu, Traditional Folk, Chenda, Maddalam, and Idakka', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: KeralaScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kerala Music & Drums'), findsOneWidget);
+    expect(find.text('Mappila Pattu'), findsWidgets);
+    expect(find.text('Traditional Folk'), findsWidgets);
+    expect(find.text('Chenda'), findsWidgets);
+    expect(find.text('Maddalam'), findsWidgets);
+    expect(find.text('Idakka'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

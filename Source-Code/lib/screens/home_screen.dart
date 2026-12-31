@@ -6,6 +6,7 @@ import '../providers/melora_controller.dart';
 import '../screens/festival_detail_screen.dart';
 import '../screens/global_search_screen.dart';
 import '../screens/heritage_screen.dart';
+import '../screens/kerala_screen.dart';
 import '../screens/library_screen.dart';
 import '../screens/punjab_screen.dart';
 import '../screens/rajasthan_screen.dart';
@@ -71,6 +72,10 @@ class _HomeScreenState extends State<HomeScreen> {
             } else if (state.name == 'Rajasthan') {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const RajasthanScreen()),
+              );
+            } else if (state.name == 'Kerala') {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
               );
             } else {
               widget.onNavigateToExplore(
@@ -285,6 +290,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     } else if (state.name == 'Rajasthan') {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(builder: (_) => const RajasthanScreen()),
+                      );
+                    } else if (state.name == 'Kerala') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
                       );
                     } else {
                       widget.onNavigateToExplore(
@@ -676,6 +685,114 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
+          // Dedicated Kerala Folk Music & Instruments Spotlight
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            sliver: SliverToBoxAdapter(
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
+                ),
+                child: Container(
+                  height: 118,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.85), width: 1.2),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      const FolkPhoto(
+                        assetPath: 'assets/images/sopana_kerala.jpg',
+                        fallbackColor: AppColors.purpleRoyal,
+                      ),
+                      Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              Color(0xF0240C38),
+                              Color(0xC82E2252),
+                              Color(0x44240C38),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.goldBright,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Text(
+                                      'കേരളം • LIVE AUDIO',
+                                      style: TextStyle(
+                                        color: AppColors.purpleDeep,
+                                        fontSize: 9.2,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1.0,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 7),
+                                  const Text(
+                                    'Kerala Music & Drums',
+                                    style: TextStyle(
+                                      fontFamily: 'serif',
+                                      fontSize: 19,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.cream,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    'Mappila Pattu • Chenda • Maddalam • Idakka',
+                                    style: TextStyle(
+                                      color: AppColors.goldSoft.withValues(alpha: 0.92),
+                                      fontSize: 11.0,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: AppColors.goldBright.withValues(alpha: 0.22),
+                                shape: BoxShape.circle,
+                                border: Border.all(color: AppColors.goldBright),
+                              ),
+                              child: const Icon(
+                                Icons.arrow_forward_rounded,
+                                color: AppColors.goldBright,
+                                size: 20,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
           // Indian Folk Music Categories (2-column visual grid)
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
@@ -752,6 +869,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       } else if (item.name == 'Rajasthan') {
                         Navigator.of(context).push(
                           MaterialPageRoute<void>(builder: (_) => const RajasthanScreen()),
+                        );
+                      } else if (item.name == 'Kerala') {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const KeralaScreen()),
                         );
                       } else {
                         widget.onNavigateToExplore(
