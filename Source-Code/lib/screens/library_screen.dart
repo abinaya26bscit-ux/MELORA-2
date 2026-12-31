@@ -29,7 +29,7 @@ class LibraryScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Library'),
+        title: Text(controller.strings.myLibrary),
         actions: [
           IconButton(
             onPressed: () => _showSettingsSheet(context, controller),
@@ -63,6 +63,85 @@ class LibraryScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 18),
+
+          // Language Selector Card (English / தமிழ் — persisted across restarts)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.translate_rounded, color: AppColors.gold, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        controller.strings.languageTitle,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    controller.strings.languageSubtitle,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 10,
+                    children: [
+                      ChoiceChip(
+                        label: Text(controller.strings.englishLabel),
+                        selected: !controller.isTamil,
+                        onSelected: (_) => controller.setLanguage('en'),
+                      ),
+                      ChoiceChip(
+                        label: Text(controller.strings.tamilLabel),
+                        selected: controller.isTamil,
+                        onSelected: (_) => controller.setLanguage('ta'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          if (controller.recentlyViewedItems.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            SectionHeader(
+              title: controller.strings.recentlyViewed,
+              subtitle: controller.strings.recentlyViewedSubtitle,
+              actionLabel: controller.strings.clear,
+              onAction: controller.clearRecentlyViewed,
+            ),
+            const SizedBox(height: 10),
+            ...controller.recentlyViewedItems.take(6).map(
+              (item) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Card(
+                  child: ListTile(
+                    leading: Icon(
+                      switch (item.kind) {
+                        'state' => Icons.map_outlined,
+                        'instrument' => Icons.music_note_rounded,
+                        'tradition' => Icons.auto_awesome_outlined,
+                        _ => Icons.history_rounded,
+                      },
+                      color: AppColors.gold,
+                    ),
+                    title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    subtitle: item.subtitle.isNotEmpty
+                        ? Text(item.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis)
+                        : null,
+                  ),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
 
           // Custom Playlists

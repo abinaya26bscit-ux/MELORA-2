@@ -241,7 +241,7 @@ class _QuizScreenState extends State<QuizScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: !widget.isTab,
-        title: const Text('Folk Heritage Quiz'),
+        title: Text(controller.strings.quizTitle),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),

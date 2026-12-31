@@ -7,6 +7,7 @@ import '../models/folk_models.dart';
 import '../services/favorites_lookup.dart';
 import '../services/folk_audio_engine.dart';
 import '../services/folk_catalog.dart';
+import '../services/melora_strings.dart';
 import '../services/storage_service.dart';
 
 enum RepeatMode { off, all, one }
@@ -18,8 +19,10 @@ class MeloraController extends ChangeNotifier {
   MeloraController({StorageService? storage}) : _storage = storage {
     if (_storage != null) {
       _themeMode = _storage.loadThemeMode();
+      _language = _storage.loadLanguage();
       _favorites = _storage.loadFavorites();
       _recentlyPlayed = List<String>.from(_storage.loadRecentlyPlayed());
+      _recentlyViewed = List<String>.from(_storage.loadRecentlyViewed());
       _playlists = List<UserPlaylist>.from(_storage.loadPlaylists());
       _notes = List<HeritageNote>.from(_storage.loadNotes());
       _bestQuizScore = _storage.loadBestQuizScore();
@@ -70,9 +73,28 @@ class MeloraController extends ChangeNotifier {
     setThemeMode(_themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
   }
 
+  // Language (English 'en' | Tamil 'ta')
+  String _language = 'en';
+  String get languageCode => _language;
+  bool get isTamil => _language == 'ta';
+  MeloraStrings get strings => MeloraStrings.of(_language);
+
+  void setLanguage(String code) {
+    final normalized = code == 'ta' ? 'ta' : 'en';
+    if (_language == normalized) return;
+    _language = normalized;
+    _storage?.saveLanguage(normalized);
+    notifyListeners();
+  }
+
+  void toggleLanguage() {
+    setLanguage(_language == 'ta' ? 'en' : 'ta');
+  }
+
   // Library & Persistence
   Set<String> _favorites = {};
   List<String> _recentlyPlayed = [];
+  List<String> _recentlyViewed = [];
   List<UserPlaylist> _playlists = [];
   List<HeritageNote> _notes = [];
   int _bestQuizScore = 0;
@@ -123,6 +145,42 @@ class MeloraController extends ChangeNotifier {
   void clearRecentlyPlayed() {
     _recentlyPlayed.clear();
     _storage?.saveRecentlyPlayed(_recentlyPlayed);
+    notifyListeners();
+  }
+
+  List<RecentlyViewedEntry> get recentlyViewedItems => _recentlyViewed
+      .map(RecentlyViewedEntry.tryDecode)
+      .whereType<RecentlyViewedEntry>()
+      .toList();
+
+  void recordViewed({
+    required String kind,
+    required String id,
+    required String title,
+    String subtitle = '',
+  }) {
+    final entry = RecentlyViewedEntry(
+      kind: kind,
+      id: id,
+      title: title,
+      subtitle: subtitle,
+    ).encode();
+    if (_recentlyViewed.isNotEmpty && _recentlyViewed.first == entry) return;
+    _recentlyViewed.removeWhere((raw) {
+      final parsed = RecentlyViewedEntry.tryDecode(raw);
+      return parsed != null && parsed.kind == kind && parsed.id == id;
+    });
+    _recentlyViewed.insert(0, entry);
+    if (_recentlyViewed.length > AppConstants.maxRecentItems) {
+      _recentlyViewed = _recentlyViewed.sublist(0, AppConstants.maxRecentItems);
+    }
+    _storage?.saveRecentlyViewed(_recentlyViewed);
+    notifyListeners();
+  }
+
+  void clearRecentlyViewed() {
+    _recentlyViewed.clear();
+    _storage?.saveRecentlyViewed(_recentlyViewed);
     notifyListeners();
   }
 

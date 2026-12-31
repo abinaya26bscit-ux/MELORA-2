@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../models/folk_models.dart';
+import '../providers/melora_controller.dart';
 import '../screens/festival_detail_screen.dart';
 import '../screens/instrument_detail_screen.dart';
 import '../screens/state_culture_screen.dart';
@@ -95,7 +96,7 @@ class ExploreScreenState extends State<ExploreScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Cultural Atlas',
+                  MeloraScope.of(context).strings.exploreTitle,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 3),
@@ -374,22 +375,38 @@ class ExploreScreenState extends State<ExploreScreen> {
           final tradition = traditions[index];
           return TraditionListCard(
             tradition: tradition,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => TraditionDetailScreen(tradition: tradition),
-              ),
-            ),
+            onTap: () {
+              MeloraScope.of(context).recordViewed(
+                kind: 'tradition',
+                id: tradition.id,
+                title: tradition.name,
+                subtitle: tradition.state,
+              );
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => TraditionDetailScreen(tradition: tradition),
+                ),
+              );
+            },
           );
         }
         if (_selectedSegment == 1) {
           final instrument = instruments[index];
           return InstrumentListCard(
             instrument: instrument,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => InstrumentDetailScreen(instrument: instrument),
-              ),
-            ),
+            onTap: () {
+              MeloraScope.of(context).recordViewed(
+                kind: 'instrument',
+                id: instrument.id,
+                title: instrument.name,
+                subtitle: instrument.states,
+              );
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => InstrumentDetailScreen(instrument: instrument),
+                ),
+              );
+            },
           );
         }
         if (_selectedSegment == 2) {
@@ -406,11 +423,19 @@ class ExploreScreenState extends State<ExploreScreen> {
         final st = states[index];
         return _ExploreStateCard(
           state: st,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => StateCultureScreen(state: st),
-            ),
-          ),
+          onTap: () {
+            MeloraScope.of(context).recordViewed(
+              kind: 'state',
+              id: st.name,
+              title: st.name,
+              subtitle: st.region,
+            );
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => StateCultureScreen(state: st),
+              ),
+            );
+          },
         );
       },
     );

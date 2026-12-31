@@ -63,6 +63,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _openPopularState(PopularState state) {
+    MeloraScope.of(context).recordViewed(
+      kind: 'state',
+      id: state.name,
+      title: state.name,
+      subtitle: '${state.region} • ${state.signatureForms}',
+    );
     if (state.name == 'Tamil Nadu') {
       Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => const TamilNaduScreen()),
@@ -199,6 +205,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     tooltip: 'My library & playlists',
                   ),
+                  InkWell(
+                    onTap: controller.toggleLanguage,
+                    borderRadius: BorderRadius.circular(14),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: AppColors.gold.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AppColors.gold.withValues(alpha: 0.55)),
+                      ),
+                      child: Text(
+                        controller.strings.shortToggleLabel,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? AppColors.goldBright : AppColors.purpleDeep,
+                        ),
+                      ),
+                    ),
+                  ),
                   IconButton(
                     onPressed: controller.toggleLightDark,
                     icon: Icon(
@@ -244,7 +270,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'NAMASTE • ${_timeGreeting().toUpperCase()}',
+                            controller.isTamil
+                                ? 'வணக்கம் • ${DateTime.now().hour < 12 ? controller.strings.goodMorning : DateTime.now().hour < 17 ? controller.strings.goodAfternoon : controller.strings.goodEvening}'
+                                : 'NAMASTE • ${_timeGreeting().toUpperCase()}',
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -254,7 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Welcome to MELORA',
+                            controller.strings.welcomeTitle,
                             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                   fontFamily: 'serif',
                                   fontWeight: FontWeight.w700,
@@ -1170,12 +1198,85 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
+          // Recently Viewed strip (persisted across restarts)
+          if (controller.recentlyViewedItems.isNotEmpty) ...[
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 8),
+              sliver: SliverToBoxAdapter(
+                child: SectionHeader(
+                  title: controller.strings.recentlyViewed,
+                  subtitle: controller.strings.recentlyViewedSubtitle,
+                  actionLabel: controller.strings.clear,
+                  onAction: controller.clearRecentlyViewed,
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 76,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  itemCount: controller.recentlyViewedItems.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 10),
+                  itemBuilder: (context, idx) {
+                    final item = controller.recentlyViewedItems[idx];
+                    final icon = switch (item.kind) {
+                      'state' => Icons.map_outlined,
+                      'instrument' => Icons.music_note_rounded,
+                      'tradition' => Icons.auto_awesome_outlined,
+                      _ => Icons.history_rounded,
+                    };
+                    return Container(
+                      width: 190,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppColors.gold.withValues(alpha: 0.35)),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(icon, color: AppColors.gold, size: 22),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                ),
+                                if (item.subtitle.isNotEmpty)
+                                  Text(
+                                    item.subtitle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+
           // Indian Folk Music Categories (2-column visual grid)
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
             sliver: SliverToBoxAdapter(
               child: SectionHeader(
-                title: 'Folk Categories',
+                title: controller.strings.folkCategories,
                 subtitle: 'Tap a style to filter songs below',
                 actionLabel: _selectedMood == 'All' ? 'All' : 'Reset',
                 onAction: () => setState(() => _selectedMood = 'All'),

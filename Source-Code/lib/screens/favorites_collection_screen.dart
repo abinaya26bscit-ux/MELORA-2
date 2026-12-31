@@ -22,7 +22,7 @@ class FavoritesCollectionScreen extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('My Favorites'),
+          title: Text(controller.strings.myFavorites),
           actions: [
             if (favTracks.isNotEmpty)
               TextButton.icon(

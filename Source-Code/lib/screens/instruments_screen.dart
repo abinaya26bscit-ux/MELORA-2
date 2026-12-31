@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../models/folk_models.dart';
+import '../providers/melora_controller.dart';
 import '../screens/gujarat_screen.dart';
 import '../screens/instrument_detail_screen.dart';
 import '../screens/kerala_screen.dart';
@@ -78,7 +79,10 @@ class _InstrumentsScreenState extends State<InstrumentsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Folk Instruments', style: Theme.of(context).textTheme.headlineMedium),
+                  Text(
+                    MeloraScope.of(context).strings.instrumentsTitle,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
                   const SizedBox(height: 3),
                   Text(
                     'Discover ${FolkCatalog.instruments.length} traditional string, wind & percussion icons',
@@ -982,11 +986,19 @@ class _InstrumentsScreenState extends State<InstrumentsScreen> {
                   final instrument = filtered[index];
                   return InstrumentListCard(
                     instrument: instrument,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => InstrumentDetailScreen(instrument: instrument),
-                      ),
-                    ),
+                    onTap: () {
+                      MeloraScope.of(context).recordViewed(
+                        kind: 'instrument',
+                        id: instrument.id,
+                        title: instrument.name,
+                        subtitle: instrument.states,
+                      );
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => InstrumentDetailScreen(instrument: instrument),
+                        ),
+                      );
+                    },
                   );
                 },
               ),

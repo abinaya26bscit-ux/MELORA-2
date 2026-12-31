@@ -35,6 +35,23 @@ class StorageService {
     await _prefs.setString(AppConstants.prefThemeMode, value);
   }
 
+  String loadLanguage() {
+    final raw = _prefs.getString(AppConstants.prefLanguage);
+    return raw == 'ta' ? 'ta' : 'en';
+  }
+
+  Future<void> saveLanguage(String code) async {
+    await _prefs.setString(AppConstants.prefLanguage, code == 'ta' ? 'ta' : 'en');
+  }
+
+  List<String> loadRecentlyViewed() {
+    return _prefs.getStringList(AppConstants.prefRecentlyViewed) ?? const [];
+  }
+
+  Future<void> saveRecentlyViewed(List<String> items) async {
+    await _prefs.setStringList(AppConstants.prefRecentlyViewed, items);
+  }
+
   Set<String> loadFavorites() {
     final list = _prefs.getStringList(AppConstants.prefFavorites) ?? const [];
     return list.toSet();

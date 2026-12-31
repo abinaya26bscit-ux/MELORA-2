@@ -6,8 +6,10 @@ abstract final class AppConstants {
 
   // SharedPreferences keys
   static const String prefThemeMode = 'melora_theme_mode';
+  static const String prefLanguage = 'melora_language';
   static const String prefFavorites = 'melora_favorites';
   static const String prefRecentlyPlayed = 'melora_recently_played';
+  static const String prefRecentlyViewed = 'melora_recently_viewed';
   static const String prefPlaylists = 'melora_playlists';
   static const String prefNotes = 'melora_notes';
   static const String prefBestQuizScore = 'melora_best_quiz_score';

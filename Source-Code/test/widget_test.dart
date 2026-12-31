@@ -694,6 +694,53 @@ void main() {
     expect(find.text('Pepa'), findsOneWidget);
   });
 
+  test('Language choice, favorites, and recently viewed items persist across app restarts', () async {
+    SharedPreferences.setMockInitialValues({});
+    final storage1 = await StorageService.init();
+    final c1 = MeloraController(storage: storage1);
+
+    c1.setLanguage('ta');
+    c1.toggleFavorite('tr_mh_lavani');
+    c1.toggleFavorite('inst_as_pepa_inst');
+    c1.recordViewed(kind: 'state', id: 'Tamil Nadu', title: 'Tamil Nadu', subtitle: 'South');
+    c1.recordViewed(kind: 'instrument', id: 'ektara', title: 'Ektara', subtitle: 'West Bengal');
+    c1.dispose();
+
+    final storage2 = await StorageService.init();
+    final c2 = MeloraController(storage: storage2);
+    addTearDown(c2.dispose);
+
+    expect(c2.languageCode, 'ta');
+    expect(c2.isTamil, isTrue);
+    expect(c2.strings.navHome, 'முகப்பு');
+    expect(c2.strings.navExplore, 'ஆராய்');
+    expect(c2.strings.navInstruments, 'கருவிகள்');
+    expect(c2.strings.navQuiz, 'வினாடி');
+    expect(c2.favoriteTracks.any((t) => t.id == 'tr_mh_lavani'), isTrue);
+    expect(c2.favoriteInstruments.any((i) => i.id == 'as_pepa_inst'), isTrue);
+    expect(c2.recentlyViewedItems.length, 2);
+    expect(c2.recentlyViewedItems.first.title, 'Ektara');
+  });
+
+  testWidgets('Switching language to Tamil updates bottom navigation labels live', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await StorageService.init();
+    final controller = MeloraController(storage: storage);
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(MeloraApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home'), findsOneWidget);
+    controller.setLanguage('ta');
+    await tester.pumpAndSettle();
+
+    expect(find.text('முகப்பு'), findsOneWidget);
+    expect(find.text('ஆராய்'), findsOneWidget);
+    expect(find.text('கருவிகள்'), findsOneWidget);
+    expect(find.text('வினாடி'), findsOneWidget);
+  });
+
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
     await tester.pumpWidget(const MeloraApp());
     await tester.pumpAndSettle();

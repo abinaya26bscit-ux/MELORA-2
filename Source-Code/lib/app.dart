@@ -98,26 +98,26 @@ class _MeloraAppState extends State<MeloraApp> {
                     child: NavigationBar(
                       selectedIndex: _selectedIndex,
                       onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-                      destinations: const [
+                      destinations: [
                         NavigationDestination(
-                          icon: Icon(Icons.home_outlined),
-                          selectedIcon: Icon(Icons.home_rounded),
-                          label: 'Home',
+                          icon: const Icon(Icons.home_outlined),
+                          selectedIcon: const Icon(Icons.home_rounded),
+                          label: _controller.strings.navHome,
                         ),
                         NavigationDestination(
-                          icon: Icon(Icons.explore_outlined),
-                          selectedIcon: Icon(Icons.explore_rounded),
-                          label: 'Explore',
+                          icon: const Icon(Icons.explore_outlined),
+                          selectedIcon: const Icon(Icons.explore_rounded),
+                          label: _controller.strings.navExplore,
                         ),
                         NavigationDestination(
-                          icon: Icon(Icons.music_note_outlined),
-                          selectedIcon: Icon(Icons.music_note_rounded),
-                          label: 'Instruments',
+                          icon: const Icon(Icons.music_note_outlined),
+                          selectedIcon: const Icon(Icons.music_note_rounded),
+                          label: _controller.strings.navInstruments,
                         ),
                         NavigationDestination(
-                          icon: Icon(Icons.quiz_outlined),
-                          selectedIcon: Icon(Icons.quiz_rounded),
-                          label: 'Quiz',
+                          icon: const Icon(Icons.quiz_outlined),
+                          selectedIcon: const Icon(Icons.quiz_rounded),
+                          label: _controller.strings.navQuiz,
                         ),
                       ],
                     ),
