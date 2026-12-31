@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [245a73d] - 2026-12-31 13:07:48 IST
+
+- **Progression**: `0b56a8e` --> `d030497` --> `245a73d`
+- **Old Commit Hash**: `0b56a8e`
+- **New Commit Hash**: `245a73d`
+- **Timestamp (IST)**: `2026-12-31 13:07:48 IST`
+- **Commit Message**: `feat(instruments): upgrade instrument details page with large photo, state, history, materials, playing method, cultural importance, and live audio`
+
+### Progression Summary
+Redesigned `InstrumentDetailScreen` with a full-bleed 306px hero photo (tap-to-zoom `InteractiveViewer` dialog), native script title, name, state/region pills, inline live WAV player with waveform bars and seek scrubber, and dedicated cards for History & Origin, Materials & Craft, Playing Method, Cultural Importance, Acoustic Profile, and Heard In traditions.
+Extended `FolkInstrument` with optional `nativeName`, `imagePath`, `history`, `culturalImportance`, `origin`, `occasion`, and `trackId` fields, and populated all 10 core instruments in `folk_catalog.dart`.
+Upgraded `InstrumentListCard` in `folk_cards.dart` to show photo thumbnails and added `Details →` links across `RegionalInstrumentsScreen`, `TamilNaduInstrumentsScreen`, `PunjabInstrumentsScreen`, `RajasthanInstrumentsScreen`, `KeralaScreen`, `GujaratScreen`, and `MaharashtraScreen`.
+Added unit and widget tests for the upgraded `InstrumentDetailScreen` and core instrument metadata in `widget_test.dart`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`245a73d`).
+
+---
+
 ## [0b56a8e] - 2026-12-31 13:02:58 IST
 
 - **Progression**: `b258dec` --> `daae0b2` --> `0b56a8e`
