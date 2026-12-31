@@ -673,3 +673,49 @@ class KeralaShowcaseItem {
   final double? tempoRole;
   final double? portability;
 }
+
+class GujaratShowcaseItem {
+  const GujaratShowcaseItem({
+    required this.id,
+    required this.name,
+    required this.gujaratiTitle,
+    required this.category, // Garba | Dandiya | Dhol | Pava | Manjira
+    required this.isInstrument,
+    required this.era,
+    required this.origin,
+    required this.description,
+    required this.history,
+    required this.details,
+    required this.materialsOrInstruments,
+    required this.occasion,
+    required this.imagePath,
+    required this.trackId,
+    required this.accentColor,
+    required this.icon,
+    this.pitchProfile,
+    this.resonanceProfile,
+    this.tempoRole,
+    this.portability,
+  });
+
+  final String id;
+  final String name;
+  final String gujaratiTitle;
+  final String category;
+  final bool isInstrument;
+  final String era;
+  final String origin;
+  final String description;
+  final String history;
+  final String details;
+  final String materialsOrInstruments;
+  final String occasion;
+  final String imagePath;
+  final String trackId;
+  final Color accentColor;
+  final IconData icon;
+  final double? pitchProfile;
+  final double? resonanceProfile;
+  final double? tempoRole;
+  final double? portability;
+}

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
+import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
@@ -34,6 +35,8 @@ void main() {
       expect(FolkCatalog.rajasthanLiveTracks.length, greaterThanOrEqualTo(9));
       expect(FolkCatalog.keralaItems.length, 5);
       expect(FolkCatalog.keralaLiveTracks.length, greaterThanOrEqualTo(6));
+      expect(FolkCatalog.gujaratItems.length, 5);
+      expect(FolkCatalog.gujaratLiveTracks.length, greaterThanOrEqualTo(6));
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -259,6 +262,28 @@ void main() {
     expect(find.text('Chenda'), findsWidgets);
     expect(find.text('Maddalam'), findsWidgets);
     expect(find.text('Idakka'), findsWidgets);
+  });
+
+  testWidgets('Gujarat section shows Garba, Dandiya, Dhol, Pava, and Manjira', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: GujaratScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Gujarat Folk & Raas'), findsOneWidget);
+    expect(find.text('Garba'), findsWidgets);
+    expect(find.text('Dandiya'), findsWidgets);
+    expect(find.text('Dhol'), findsWidgets);
+    expect(find.text('Pava'), findsWidgets);
+    expect(find.text('Manjira'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
