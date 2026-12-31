@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b9e0a6b] - 2026-12-31 12:08:05 IST
+
+- **Progression**: `bb23a11` --> `2faf3e3` --> `b9e0a6b`
+- **Old Commit Hash**: `bb23a11`
+- **New Commit Hash**: `b9e0a6b`
+- **Timestamp (IST)**: `2026-12-31 12:08:05 IST`
+- **Commit Message**: `feat(pb-instruments): add dedicated page for Dhol, Tumbi, Algoza, Chimta, and Dhad with live WAV audio`
+
+### Progression Summary
+Added the dedicated `PunjabInstrumentsScreen` showcasing Dhol, Tumbi, Algoza, Chimta (Chinta), and Dhad with Gurmukhi titles, inline waveform players, seek scrubbers, origin, history, usage, craft details, and acoustic profile bars.
+Synthesized 5 solo 22.05 kHz 16-bit PCM WAV instrument recordings (`pb_inst_*.wav`) and bundled 5 close-up 800x600 instrument photos (`pb_inst_*.jpg`).
+Cleaned up accidental duplicate `FolkTrack` entries inside `FolkCatalog.traditions` in `folk_catalog.dart` (verified zero duplicate IDs and strict list type alignment across the file).
+Linked `PunjabInstrumentsScreen` from both `PunjabScreen` and `InstrumentsScreen`, added widget test coverage in `widget_test.dart`, and updated `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`b9e0a6b`).
+
+---
+
 ## [bb23a11] - 2026-12-31 11:53:40 IST
 
 - **Progression**: `f5d42a4` --> `fe95503` --> `bb23a11`
