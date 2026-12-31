@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ee6e5f6] - 2026-12-31 12:33:45 IST
+
+- **Progression**: `c0996db` --> `32e3489` --> `ee6e5f6`
+- **Old Commit Hash**: `c0996db`
+- **New Commit Hash**: `ee6e5f6`
+- **Timestamp (IST)**: `2026-12-31 12:33:45 IST`
+- **Commit Message**: `feat(kerala): add Kerala section with Mappila Pattu, folk music, Chenda, Maddalam, Idakka, and live WAV audio`
+
+### Progression Summary
+Added the dedicated `KeralaScreen` featuring Mappila Pattu, Traditional Folk Music (Nadan Pattu & Vanchipattu), Chenda, Maddalam, and Idakka with Malayalam script titles, inline waveform players, seek scrubbers, history timeline, and acoustic profile bars.
+Synthesized 5 live-instrument 22.05 kHz 16-bit PCM WAV recordings (`kl_mappila_pattu.wav`, `kl_traditional_folk.wav`, `kl_chenda.wav`, `kl_maddalam.wav`, `kl_idakka.wav`) and bundled 5 photos (`kl_*.jpg`).
+Connected `KeralaScreen` from `HomeScreen`, Popular States, search results, and `InstrumentsScreen`, and attached `kl_idakka.wav` to `Dawn at the Stone Steps`.
+Added `KeralaShowcaseItem` in `folk_models.dart`, expanded `folk_catalog.dart`, added a `KeralaScreen` test in `widget_test.dart`, and updated `README.md`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`ee6e5f6`).
+
+---
+
 ## [c0996db] - 2026-12-31 12:26:25 IST
 
 - **Progression**: `5cc7703` --> `ee0d877` --> `c0996db`
