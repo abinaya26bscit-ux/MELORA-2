@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c5d3102] - 2026-12-31 13:27:16 IST
+
+- **Progression**: `780c342` --> `ec90f8d` --> `c5d3102`
+- **Old Commit Hash**: `780c342`
+- **New Commit Hash**: `c5d3102`
+- **Timestamp (IST)**: `2026-12-31 13:27:16 IST`
+- **Commit Message**: `feat(quiz): add state-wise folk culture quiz for 13 states across songs, dances, and instruments with instant feedback`
+
+### Progression Summary
+Extended `QuizQuestion` with backward-compatible `state` and `topic` (`Songs`, `Dances`, `Instruments`) fields in `folk_models.dart`.
+Created `state_quiz_data.dart` containing 39 state-wise multiple-choice questions (3 per state across all 13 states, evenly distributed A–D answers: `0:10, 1:10, 2:9, 3:10`).
+Upgraded `QuizScreen` with horizontal State & Topic filter chips, state/topic/region badges, instant green/red feedback banners, streak counter, cultural explanations, and per-topic accuracy breakdown on the results card.
+Added unit and widget tests in `widget_test.dart` covering all 13 states, valid question structure, state filtering, and instant feedback banners.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`c5d3102`).
+
+---
+
 ## [780c342] - 2026-12-31 13:23:32 IST
 
 - **Progression**: `601007a` --> `acfcef8` --> `780c342`
