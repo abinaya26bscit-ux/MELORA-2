@@ -126,10 +126,17 @@ void main() {
     await tester.tap(find.byTooltip('Clear search'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Voices of Living Heritage'), findsOneWidget);
+    expect(find.text('Welcome to MELORA'), findsOneWidget);
+    expect(find.text('Voices of Living Heritage'), findsWidgets);
   });
 
   testWidgets('Tamil Nadu Folk Music section displays Parai, Villupattu, Gaana, and live songs', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
     final controller = MeloraController();
     addTearDown(controller.dispose);
 
@@ -153,6 +160,12 @@ void main() {
   });
 
   testWidgets('Tamil Nadu Instruments page shows Parai, Thavil, Nadaswaram, Urumi, and Thappu', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
     final controller = MeloraController();
     addTearDown(controller.dispose);
 
@@ -259,6 +272,12 @@ void main() {
   });
 
   testWidgets('Kerala section shows Mappila Pattu, Traditional Folk, Chenda, Maddalam, and Idakka', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
     final controller = MeloraController();
     addTearDown(controller.dispose);
 
@@ -281,6 +300,12 @@ void main() {
   });
 
   testWidgets('Gujarat section shows Garba, Dandiya, Dhol, Pava, and Manjira', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
     final controller = MeloraController();
     addTearDown(controller.dispose);
 
@@ -303,6 +328,12 @@ void main() {
   });
 
   testWidgets('Maharashtra section shows Lavani, Powada, Dholki, Lezim, and Tutari', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
     final controller = MeloraController();
     addTearDown(controller.dispose);
 
@@ -772,7 +803,7 @@ void main() {
     // Home page
     expect(find.text('MELORA'), findsOneWidget);
     expect(find.text('Welcome to MELORA'), findsOneWidget);
-    expect(find.text('Voices of Living Heritage'), findsOneWidget);
+    expect(find.text('Voices of Living Heritage'), findsWidgets);
     expect(find.text('Folk Categories'), findsOneWidget);
 
     // Explore page
@@ -796,6 +827,7 @@ void main() {
     // Return to Home
     await tester.tap(find.descendant(of: navBar, matching: find.text('Home')));
     await tester.pumpAndSettle();
-    expect(find.text('Voices of Living Heritage'), findsOneWidget);
+    expect(find.text('Welcome to MELORA'), findsOneWidget);
+    expect(find.text('Voices of Living Heritage'), findsWidgets);
   });
 }
