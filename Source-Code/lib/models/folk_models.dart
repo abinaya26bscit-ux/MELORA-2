@@ -312,3 +312,89 @@ class HeritageNote {
         createdAtIso: (json['createdAtIso'] as String?) ?? '',
       );
 }
+
+class FolkCategory {
+  const FolkCategory({
+    required this.id,
+    required this.label,
+    required this.subtitle,
+    required this.moodKey,
+    required this.accentColor,
+    required this.icon,
+    required this.imagePath,
+  });
+
+  final String id;
+  final String label;
+  final String subtitle;
+  final String moodKey;
+  final Color accentColor;
+  final IconData icon;
+  final String imagePath;
+}
+
+class PopularState {
+  const PopularState({
+    required this.name,
+    required this.region,
+    required this.tagline,
+    required this.signatureForms,
+    required this.imagePath,
+    required this.accentColor,
+  });
+
+  final String name;
+  final String region;
+  final String tagline;
+  final String signatureForms;
+  final String imagePath;
+  final Color accentColor;
+}
+
+class FeaturedArtist {
+  const FeaturedArtist({
+    required this.id,
+    required this.name,
+    required this.role,
+    required this.state,
+    required this.traditionName,
+    required this.bio,
+    required this.signatureInstrument,
+    required this.featuredTrackId,
+    required this.imagePath,
+    required this.accentColor,
+    required this.icon,
+  });
+
+  final String id;
+  final String name;
+  final String role;
+  final String state;
+  final String traditionName;
+  final String bio;
+  final String signatureInstrument;
+  final String featuredTrackId;
+  final String imagePath;
+  final Color accentColor;
+  final IconData icon;
+}
+
+class PerformanceMoment {
+  const PerformanceMoment({
+    required this.id,
+    required this.title,
+    required this.location,
+    required this.tag,
+    required this.caption,
+    required this.imagePath,
+    required this.accentColor,
+  });
+
+  final String id;
+  final String title;
+  final String location;
+  final String tag;
+  final String caption;
+  final String imagePath;
+  final Color accentColor;
+}

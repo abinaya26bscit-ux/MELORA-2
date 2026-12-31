@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
+import '../models/folk_models.dart';
 import '../providers/melora_controller.dart';
 import '../screens/festival_detail_screen.dart';
 import '../screens/heritage_screen.dart';
@@ -10,8 +11,8 @@ import '../screens/tradition_detail_screen.dart';
 import '../services/folk_catalog.dart';
 import '../theme/app_colors.dart';
 import '../widgets/folk_cards.dart';
+import '../widgets/folk_photo.dart';
 import '../widgets/gold_divider.dart';
-import '../widgets/mandala_painter.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/section_header.dart';
 
@@ -34,6 +35,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   String _selectedMood = 'All';
 
+  String _timeGreeting() {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'Good Morning';
+    if (hour < 17) return 'Good Afternoon';
+    return 'Good Evening';
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = MeloraScope.of(context);
@@ -46,21 +54,21 @@ class _HomeScreenState extends State<HomeScreen> {
     return SafeArea(
       child: CustomScrollView(
         slivers: [
-          // Top brand header
+          // Top Brand Header
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 16, 6),
+            padding: const EdgeInsets.fromLTRB(20, 14, 14, 4),
             sliver: SliverToBoxAdapter(
               child: Row(
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 42,
+                    height: 42,
                     decoration: BoxDecoration(
                       gradient: AppColors.royalHeroGradient,
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.goldBright, width: 1.4),
+                      border: Border.all(color: AppColors.goldBright, width: 1.5),
                     ),
-                    child: const Icon(Icons.music_note_rounded, color: AppColors.goldBright, size: 21),
+                    child: const Icon(Icons.music_note_rounded, color: AppColors.goldBright, size: 22),
                   ),
                   const SizedBox(width: 11),
                   Expanded(
@@ -107,11 +115,76 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Editorial Royal Hero Banner
+          // Personalized Welcome Message
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
+            sliver: SliverToBoxAdapter(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                decoration: BoxDecoration(
+                  gradient: isDark ? AppColors.darkCardGradient : AppColors.creamBannerGradient,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: isDark
+                        ? AppColors.goldBright.withValues(alpha: 0.35)
+                        : AppColors.gold.withValues(alpha: 0.45),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        gradient: AppColors.goldAccentGradient,
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: const Icon(Icons.auto_awesome, color: AppColors.purpleDeep, size: 21),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'NAMASTE • ${_timeGreeting().toUpperCase()}',
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.2,
+                              color: isDark ? AppColors.goldBright : AppColors.goldDeep,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Welcome to MELORA',
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontFamily: 'serif',
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 18,
+                                ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Explore India’s living folk music, regional heritage & live performances.',
+                            style: Theme.of(context).textTheme.bodySmall,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Cinematic Hero Performance Banner
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
             sliver: SliverToBoxAdapter(
-              child: _HeroSpotlightCard(
+              child: _HeroPhotoCard(
                 onListenNow: () {
                   controller.playTrack(FolkCatalog.tracks.first, queue: FolkCatalog.tracks);
                   showNowPlayingSheet(context);
@@ -123,7 +196,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // Quick Cultural Actions
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
             sliver: SliverToBoxAdapter(
               child: Row(
                 children: [
@@ -153,13 +226,53 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Regional Atlas Pills
+          // Indian Folk Music Categories (2-column visual grid)
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 10),
+            padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
             sliver: SliverToBoxAdapter(
               child: SectionHeader(
-                title: 'Explore by Region',
-                subtitle: 'Six cultural horizons of India',
+                title: 'Folk Categories',
+                subtitle: 'Tap a style to filter songs below',
+                actionLabel: _selectedMood == 'All' ? 'All' : 'Reset',
+                onAction: () => setState(() => _selectedMood = 'All'),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            sliver: SliverGrid(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.48,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final cat = FolkCatalog.categories[index];
+                  final selected = _selectedMood == cat.moodKey;
+                  return _CategoryPhotoCard(
+                    category: cat,
+                    selected: selected,
+                    onTap: () {
+                      setState(() {
+                        _selectedMood = selected ? 'All' : cat.moodKey;
+                      });
+                    },
+                  );
+                },
+                childCount: FolkCatalog.categories.length,
+              ),
+            ),
+          ),
+
+          // Popular Folk States Carousel
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
+            sliver: SliverToBoxAdapter(
+              child: SectionHeader(
+                title: 'Popular States',
+                subtitle: 'Musical heartlands across India',
                 actionLabel: 'Atlas',
                 onAction: () => widget.onNavigateToExplore(segmentIndex: 0),
               ),
@@ -167,31 +280,130 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           SliverToBoxAdapter(
             child: SizedBox(
-              height: 44,
+              height: 196,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                itemCount: AppConstants.regions.length - 1,
-                separatorBuilder: (_, __) => const SizedBox(width: 9),
+                itemCount: FolkCatalog.popularStates.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 14),
                 itemBuilder: (context, index) {
-                  final region = AppConstants.regions[index + 1];
-                  return ActionChip(
-                    avatar: const Icon(Icons.explore_outlined, size: 16, color: AppColors.gold),
-                    label: Text(region),
-                    onPressed: () => widget.onNavigateToExplore(region: region, segmentIndex: 0),
+                  final item = FolkCatalog.popularStates[index];
+                  return _PopularStateCard(
+                    state: item,
+                    onTap: () => widget.onNavigateToExplore(
+                      region: item.region,
+                      segmentIndex: 0,
+                    ),
                   );
                 },
               ),
             ),
           ),
 
-          // Featured Traditions Carousel
+          // Featured Folk Artists Carousel
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
+            sliver: SliverToBoxAdapter(
+              child: SectionHeader(
+                title: 'Featured Artists',
+                subtitle: 'Masters & ensembles keeping heritage alive',
+                actionLabel: 'Instruments',
+                onAction: widget.onNavigateToInstruments,
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 162,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: FolkCatalog.featuredArtists.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 14),
+                itemBuilder: (context, index) {
+                  final artist = FolkCatalog.featuredArtists[index];
+                  return _FeaturedArtistCard(
+                    artist: artist,
+                    onTap: () => _showArtistSheet(context, controller, artist),
+                  );
+                },
+              ),
+            ),
+          ),
+
+          const SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            sliver: SliverToBoxAdapter(child: GoldDivider(padding: EdgeInsets.symmetric(vertical: 20))),
+          ),
+
+          // Live Performance Photos Gallery
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+            sliver: SliverToBoxAdapter(
+              child: SectionHeader(
+                title: 'Live Performances',
+                subtitle: 'Tap any photo for cultural story & stage notes',
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 222,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: FolkCatalog.performanceMoments.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 14),
+                itemBuilder: (context, index) {
+                  final moment = FolkCatalog.performanceMoments[index];
+                  return _PerformanceMomentCard(
+                    moment: moment,
+                    onTap: () => _showPhotoDialog(context, moment),
+                  );
+                },
+              ),
+            ),
+          ),
+
+          // Filtered Track Listening List
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 10),
+            sliver: SliverToBoxAdapter(
+              child: SectionHeader(
+                title: _selectedMood == 'All' ? 'Trending Folk Songs' : '$_selectedMood Songs',
+                subtitle: 'Tap any piece to launch the preview player',
+                actionLabel: _selectedMood == 'All' ? null : 'Show all',
+                onAction: _selectedMood == 'All'
+                    ? null
+                    : () => setState(() => _selectedMood = 'All'),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+            sliver: SliverList.separated(
+              itemCount: filteredTracks.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final track = filteredTracks[index];
+                return TrackTileCard(
+                  track: track,
+                  onTap: () {
+                    controller.playTrack(track, queue: filteredTracks);
+                    showNowPlayingSheet(context);
+                  },
+                );
+              },
+            ),
+          ),
+
+          // Living Traditions Carousel
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
             sliver: SliverToBoxAdapter(
               child: SectionHeader(
                 title: 'Living Traditions',
-                subtitle: 'Curated songs, dances & oral epics',
+                subtitle: 'Oral histories, rituals & signature rhythms',
                 actionLabel: 'See all',
                 onAction: () => widget.onNavigateToExplore(segmentIndex: 0),
               ),
@@ -220,69 +432,15 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          const SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            sliver: SliverToBoxAdapter(child: GoldDivider(padding: EdgeInsets.symmetric(vertical: 20))),
-          ),
-
-          // Mood-filtered Listening
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-            sliver: SliverToBoxAdapter(
-              child: SectionHeader(
-                title: 'Listen by Mood',
-                subtitle: 'Tap any piece to launch the preview player',
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 42,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                itemCount: AppConstants.moods.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (context, index) {
-                  final mood = AppConstants.moods[index];
-                  final selected = _selectedMood == mood;
-                  return ChoiceChip(
-                    label: Text(mood),
-                    selected: selected,
-                    showCheckmark: false,
-                    onSelected: (_) => setState(() => _selectedMood = mood),
-                  );
-                },
-              ),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            sliver: SliverList.separated(
-              itemCount: filteredTracks.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 10),
-              itemBuilder: (context, index) {
-                final track = filteredTracks[index];
-                return TrackTileCard(
-                  track: track,
-                  onTap: () {
-                    controller.playTrack(track, queue: filteredTracks);
-                    showNowPlayingSheet(context);
-                  },
-                );
-              },
-            ),
-          ),
-
-          // Festival Calendar Strip
+          // Cultural Calendar Strip
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
             sliver: SliverToBoxAdapter(
               child: SectionHeader(
                 title: 'Cultural Calendar',
                 subtitle: 'Seasonal music & folk celebrations',
-                actionLabel: 'Instruments',
-                onAction: widget.onNavigateToInstruments,
+                actionLabel: 'All dates',
+                onAction: () => widget.onNavigateToExplore(segmentIndex: 2),
               ),
             ),
           ),
@@ -310,7 +468,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Editorial Stories Teaser
+          // Folk Chronicles Teaser
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
             sliver: SliverToBoxAdapter(
@@ -374,16 +532,199 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Bottom breathing room for mini-player
           const SliverToBoxAdapter(child: SizedBox(height: 86)),
         ],
       ),
     );
   }
+
+  Future<void> _showArtistSheet(
+    BuildContext context,
+    MeloraController controller,
+    FeaturedArtist artist,
+  ) async {
+    final track = FolkCatalog.trackById(artist.featuredTrackId);
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: SizedBox(
+                height: 190,
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    FolkPhoto(
+                      assetPath: artist.imagePath,
+                      fallbackColor: artist.accentColor,
+                      fallbackIcon: artist.icon,
+                    ),
+                    Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Colors.transparent, Color(0xCC200B33)],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 16,
+                      bottom: 14,
+                      right: 16,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            artist.traditionName.toUpperCase(),
+                            style: const TextStyle(
+                              color: AppColors.goldBright,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                          Text(
+                            artist.name,
+                            style: const TextStyle(
+                              fontFamily: 'serif',
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.cream,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                Chip(
+                  avatar: const Icon(Icons.location_on_outlined, size: 15, color: AppColors.gold),
+                  label: Text(artist.state),
+                ),
+                Chip(
+                  avatar: const Icon(Icons.music_note_outlined, size: 15, color: AppColors.gold),
+                  label: Text(artist.signatureInstrument),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(artist.bio, style: Theme.of(context).textTheme.bodyLarge),
+            const SizedBox(height: 18),
+            if (track != null)
+              FilledButton.icon(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  controller.playTrack(track, queue: FolkCatalog.tracks);
+                  showNowPlayingSheet(context);
+                },
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text('Play "${track.title}"'),
+                style: FilledButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showPhotoDialog(BuildContext context, PerformanceMoment moment) async {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: AppColors.purpleDeep,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(26),
+          side: const BorderSide(color: AppColors.goldBright, width: 1.2),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AspectRatio(
+              aspectRatio: 4 / 3,
+              child: FolkPhoto(
+                assetPath: moment.imagePath,
+                fallbackColor: moment.accentColor,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    moment.tag,
+                    style: const TextStyle(
+                      color: AppColors.goldBright,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.3,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    moment.title,
+                    style: const TextStyle(
+                      fontFamily: 'serif',
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.cream,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    moment.location,
+                    style: TextStyle(color: AppColors.goldSoft.withValues(alpha: 0.9), fontSize: 12.5),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    moment.caption,
+                    style: TextStyle(color: AppColors.cream.withValues(alpha: 0.88), fontSize: 13.5, height: 1.45),
+                  ),
+                  const SizedBox(height: 14),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () => Navigator.pop(ctx),
+                      child: const Text(
+                        'Close',
+                        style: TextStyle(color: AppColors.goldBright, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _HeroSpotlightCard extends StatelessWidget {
-  const _HeroSpotlightCard({
+class _HeroPhotoCard extends StatelessWidget {
+  const _HeroPhotoCard({
     required this.onListenNow,
     required this.onExploreAtlas,
   });
@@ -394,111 +735,509 @@ class _HeroSpotlightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(22),
+      height: 238,
       decoration: BoxDecoration(
-        gradient: AppColors.royalHeroGradient,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.55), width: 1.2),
+        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.65), width: 1.3),
         boxShadow: [
           BoxShadow(
             color: AppColors.purpleRoyal.withValues(alpha: 0.30),
-            blurRadius: 22,
+            blurRadius: 20,
             offset: const Offset(0, 10),
           ),
         ],
       ),
+      clipBehavior: Clip.antiAlias,
       child: Stack(
+        fit: StackFit.expand,
         children: [
-          Positioned(
-            right: -46,
-            top: -38,
-            child: SizedBox(
-              width: 190,
-              height: 190,
-              child: CustomPaint(
-                painter: MandalaPainter(
-                  color: AppColors.goldBright,
-                  secondaryColor: AppColors.cream,
-                  petals: 14,
-                  opacity: 0.25,
-                ),
+          const FolkPhoto(
+            assetPath: 'assets/images/rajasthani_folk.jpg',
+            fallbackColor: AppColors.purpleRoyal,
+          ),
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x38240C38),
+                  Color(0x88240C38),
+                  Color(0xEE1F0931),
+                ],
+                stops: [0.0, 0.45, 1.0],
               ),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                decoration: BoxDecoration(
-                  color: AppColors.goldBright.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.6)),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.purpleMidnight.withValues(alpha: 0.65),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.75)),
+                  ),
+                  child: const Text(
+                    'FEATURED PERFORMANCE • RAJASTHAN',
+                    style: TextStyle(
+                      color: AppColors.goldBright,
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
                 ),
-                child: const Text(
-                  'FEATURED SPOTLIGHT',
+                const SizedBox(height: 10),
+                const Text(
+                  'Voices of Living Heritage',
                   style: TextStyle(
-                    color: AppColors.goldBright,
-                    fontSize: 10,
+                    fontFamily: 'serif',
+                    fontSize: 25,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.3,
+                    color: AppColors.cream,
+                    height: 1.15,
                   ),
                 ),
-              ),
-              const SizedBox(height: 14),
-              const Text(
-                'Voices of Living Heritage',
-                style: TextStyle(
-                  fontFamily: 'serif',
-                  fontSize: 27,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.cream,
-                  height: 1.15,
+                const SizedBox(height: 5),
+                Text(
+                  'Lantern-lit desert ballads, harvest dhols & dawn temple songs.',
+                  style: TextStyle(color: AppColors.cream.withValues(alpha: 0.88), fontSize: 12.8),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: onListenNow,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.goldBright,
+                        foregroundColor: AppColors.purpleDeep,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                      ),
+                      icon: const Icon(Icons.play_arrow_rounded, size: 19),
+                      label: const Text('Play Spotlight'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: onExploreAtlas,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.cream,
+                        side: BorderSide(color: AppColors.cream.withValues(alpha: 0.65)),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      ),
+                      icon: const Icon(Icons.explore_outlined, size: 17),
+                      label: const Text('Explore'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CategoryPhotoCard extends StatelessWidget {
+  const _CategoryPhotoCard({
+    required this.category,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final FolkCategory category;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: selected ? AppColors.goldBright : AppColors.gold.withValues(alpha: 0.35),
+            width: selected ? 2.4 : 1.0,
+          ),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: AppColors.gold.withValues(alpha: 0.38),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : null,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            FolkPhoto(
+              assetPath: category.imagePath,
+              fallbackColor: category.accentColor,
+              fallbackIcon: category.icon,
+            ),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    category.accentColor.withValues(alpha: 0.25),
+                    AppColors.purpleMidnight.withValues(alpha: selected ? 0.78 : 0.85),
+                  ],
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                'Journey from the desert songs of Rajasthan to the mystic rivers of Bengal — discover India’s folk music, instruments, rhythms, and stories.',
-                style: TextStyle(
-                  color: AppColors.cream.withValues(alpha: 0.84),
-                  fontSize: 13.5,
-                  height: 1.45,
-                ),
-              ),
-              const SizedBox(height: 18),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  ElevatedButton.icon(
-                    onPressed: onListenNow,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.goldBright,
-                      foregroundColor: AppColors.purpleDeep,
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                      textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
-                    ),
-                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
-                    label: const Text('Play Spotlight'),
+                  Row(
+                    children: [
+                      Icon(category.icon, color: AppColors.goldBright, size: 17),
+                      const Spacer(),
+                      if (selected)
+                        const Icon(Icons.check_circle, color: AppColors.goldBright, size: 17),
+                    ],
                   ),
-                  OutlinedButton.icon(
-                    onPressed: onExploreAtlas,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.cream,
-                      side: BorderSide(color: AppColors.cream.withValues(alpha: 0.55)),
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  const Spacer(),
+                  Text(
+                    category.label,
+                    style: const TextStyle(
+                      fontFamily: 'serif',
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.cream,
                     ),
-                    icon: const Icon(Icons.explore_outlined, size: 18),
-                    label: const Text('Explore Atlas'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    category.subtitle,
+                    style: TextStyle(
+                      fontSize: 10.8,
+                      color: AppColors.goldSoft.withValues(alpha: 0.9),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PopularStateCard extends StatelessWidget {
+  const _PopularStateCard({
+    required this.state,
+    required this.onTap,
+  });
+
+  final PopularState state;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 162,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: AppColors.gold.withValues(alpha: 0.5)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            FolkPhoto(
+              assetPath: state.imagePath,
+              fallbackColor: state.accentColor,
+            ),
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x18000000),
+                    Color(0x661E0A2E),
+                    Color(0xEA1B082A),
+                  ],
+                  stops: [0.0, 0.5, 1.0],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(13),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: AppColors.purpleMidnight.withValues(alpha: 0.62),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.5)),
+                    ),
+                    child: Text(
+                      state.region.toUpperCase(),
+                      style: const TextStyle(
+                        color: AppColors.goldBright,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.0,
+                      ),
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        state.name,
+                        style: const TextStyle(
+                          fontFamily: 'serif',
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.cream,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        state.tagline,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.goldSoft.withValues(alpha: 0.92),
+                          fontWeight: FontWeight.w600,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        state.signatureForms,
+                        style: TextStyle(
+                          fontSize: 9.8,
+                          color: AppColors.cream.withValues(alpha: 0.78),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FeaturedArtistCard extends StatelessWidget {
+  const _FeaturedArtistCard({
+    required this.artist,
+    required this.onTap,
+  });
+
+  final FeaturedArtist artist;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: SizedBox(
+        width: 116,
+        child: Column(
+          children: [
+            Container(
+              width: 92,
+              height: 92,
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: AppColors.goldAccentGradient,
+              ),
+              child: ClipOval(
+                child: FolkPhoto(
+                  assetPath: artist.imagePath,
+                  fallbackColor: artist.accentColor,
+                  fallbackIcon: artist.icon,
+                ),
+              ),
+            ),
+            const SizedBox(height: 9),
+            Text(
+              artist.name,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 12),
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              artist.state,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontSize: 10.5,
+                    color: AppColors.gold,
+                    fontWeight: FontWeight.w600,
+                  ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PerformanceMomentCard extends StatelessWidget {
+  const _PerformanceMomentCard({
+    required this.moment,
+    required this.onTap,
+  });
+
+  final PerformanceMoment moment;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 264,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppColors.gold.withValues(alpha: 0.48)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            FolkPhoto(
+              assetPath: moment.imagePath,
+              fallbackColor: moment.accentColor,
+            ),
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x18000000),
+                    Color(0x441B082B),
+                    Color(0xEA180626),
+                  ],
+                  stops: [0.0, 0.48, 1.0],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.purpleMidnight.withValues(alpha: 0.65),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.6)),
+                        ),
+                        child: Text(
+                          moment.tag,
+                          style: const TextStyle(
+                            color: AppColors.goldBright,
+                            fontSize: 9.2,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.0,
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          color: AppColors.purpleMidnight.withValues(alpha: 0.55),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(Icons.fullscreen_rounded, color: AppColors.cream, size: 17),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        moment.title,
+                        style: const TextStyle(
+                          fontFamily: 'serif',
+                          fontSize: 17.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.cream,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 3),
+                      Row(
+                        children: [
+                          const Icon(Icons.location_on_outlined, color: AppColors.goldBright, size: 13),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              moment.location,
+                              style: TextStyle(
+                                color: AppColors.goldSoft.withValues(alpha: 0.92),
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

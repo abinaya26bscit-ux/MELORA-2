@@ -11,6 +11,10 @@ void main() {
       expect(FolkCatalog.tracks.length, greaterThanOrEqualTo(12));
       expect(FolkCatalog.instruments.length, greaterThanOrEqualTo(10));
       expect(FolkCatalog.festivals.length, greaterThanOrEqualTo(8));
+      expect(FolkCatalog.categories.length, 6);
+      expect(FolkCatalog.popularStates.length, 6);
+      expect(FolkCatalog.featuredArtists.length, 6);
+      expect(FolkCatalog.performanceMoments.length, 6);
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -73,7 +77,9 @@ void main() {
 
     // Home page
     expect(find.text('MELORA'), findsOneWidget);
+    expect(find.text('Welcome to MELORA'), findsOneWidget);
     expect(find.text('Voices of Living Heritage'), findsOneWidget);
+    expect(find.text('Folk Categories'), findsOneWidget);
 
     // Explore page
     await tester.tap(find.descendant(of: navBar, matching: find.text('Explore')));
