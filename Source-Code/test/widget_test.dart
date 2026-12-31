@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
+import 'package:melora/screens/tamil_nadu_instruments_screen.dart';
 import 'package:melora/screens/tamil_nadu_screen.dart';
 import 'package:melora/services/folk_catalog.dart';
 import 'package:melora/services/melora_search_service.dart';
@@ -18,7 +19,8 @@ void main() {
       expect(FolkCatalog.featuredArtists.length, 6);
       expect(FolkCatalog.performanceMoments.length, 6);
       expect(FolkCatalog.tamilNaduForms.length, 4);
-      expect(FolkCatalog.tamilNaduLiveTracks.length, greaterThanOrEqualTo(6));
+      expect(FolkCatalog.tamilNaduInstruments.length, 5);
+      expect(FolkCatalog.tamilNaduLiveTracks.length, greaterThanOrEqualTo(11));
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -116,6 +118,28 @@ void main() {
     expect(find.text('Parai Isai'), findsWidgets);
     expect(find.text('Villupattu'), findsWidgets);
     expect(find.text('Gaana'), findsWidgets);
+  });
+
+  testWidgets('Tamil Nadu Instruments page shows Parai, Thavil, Nadaswaram, Urumi, and Thappu', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: TamilNaduInstrumentsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tamil Nadu Instruments'), findsOneWidget);
+    expect(find.text('Parai'), findsWidgets);
+    expect(find.text('Thavil'), findsWidgets);
+    expect(find.text('Nadaswaram'), findsWidgets);
+    expect(find.text('Urumi'), findsWidgets);
+    expect(find.text('Thappu'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 
 /// Wraps [AudioPlayer] to play bundled live-instrument WAV/MP3 folk audio files
-/// offline on Android, iOS, and Web, with safe error handling in headless tests.
+/// offline on Android, iOS, and Web, with race-safety and safe test fallback.
 class FolkAudioEngine {
   FolkAudioEngine({
     required this.onPositionChanged,
@@ -20,6 +20,7 @@ class FolkAudioEngine {
   StreamSubscription<Duration>? _durSub;
   StreamSubscription<void>? _doneSub;
   bool _hasActiveSource = false;
+  int _requestId = 0;
 
   bool get hasActiveSource => _hasActiveSource;
 
@@ -27,25 +28,39 @@ class FolkAudioEngine {
     if (_player != null) return;
     final player = AudioPlayer();
     _player = player;
-    _posSub = player.onPositionChanged.listen(onPositionChanged);
-    _durSub = player.onDurationChanged.listen(onDurationChanged);
-    _doneSub = player.onPlayerComplete.listen((_) => onCompleted());
+    _posSub = player.onPositionChanged.listen((pos) {
+      if (_hasActiveSource) onPositionChanged(pos);
+    });
+    _durSub = player.onDurationChanged.listen((dur) {
+      if (_hasActiveSource && dur.inMilliseconds > 0) onDurationChanged(dur);
+    });
+    _doneSub = player.onPlayerComplete.listen((_) {
+      if (_hasActiveSource) onCompleted();
+    });
   }
 
-  /// Plays a bundled asset relative to `assets/` (e.g., `audio/tn_parai_isai.wav`).
-  /// Returns true if native audio started successfully; false if unavailable.
+  /// Plays a bundled asset relative to `assets/` (e.g., `audio/tn_inst_thavil.wav`).
+  /// Uses a request token so rapid track switching never lets stale callbacks win.
   Future<bool> playAsset(String assetPath, {bool loop = false}) async {
+    final currentRequest = ++_requestId;
     try {
       _ensurePlayer();
       final player = _player!;
       await player.stop();
+      if (currentRequest != _requestId) return false;
       await player.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.stop);
       await player.setVolume(1.0);
       await player.play(AssetSource(assetPath));
+      if (currentRequest != _requestId) {
+        await player.stop();
+        return false;
+      }
       _hasActiveSource = true;
       return true;
     } catch (_) {
-      _hasActiveSource = false;
+      if (currentRequest == _requestId) {
+        _hasActiveSource = false;
+      }
       return false;
     }
   }
@@ -79,6 +94,7 @@ class FolkAudioEngine {
   }
 
   Future<void> stop() async {
+    _requestId++;
     _hasActiveSource = false;
     if (_player == null) return;
     try {
@@ -87,6 +103,7 @@ class FolkAudioEngine {
   }
 
   void dispose() {
+    _requestId++;
     _posSub?.cancel();
     _durSub?.cancel();
     _doneSub?.cancel();

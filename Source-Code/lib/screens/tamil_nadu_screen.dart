@@ -9,6 +9,7 @@ import '../widgets/folk_photo.dart';
 import '../widgets/gold_divider.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/section_header.dart';
+import 'tamil_nadu_instruments_screen.dart';
 
 /// Dedicated Tamil Nadu Folk Music & Culture section featuring Parai Isai,
 /// Villupattu, Chennai Gaana, and Traditional Village Songs with real live-instrument audio.
@@ -178,6 +179,24 @@ class _TamilNaduScreenState extends State<TamilNaduScreen> {
           ),
 
           // Playable Live Audio Tracks Banner
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
+            sliver: SliverToBoxAdapter(
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const TamilNaduInstrumentsScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.volume_up_rounded, size: 19),
+                label: const Text('Explore 5 Tamil Nadu Instruments (Live Audio)'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 48),
+                ),
+              ),
+            ),
+          ),
+
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
             sliver: SliverToBoxAdapter(

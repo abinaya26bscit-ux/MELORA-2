@@ -437,3 +437,43 @@ class TamilNaduFolkForm {
   final Color accentColor;
   final IconData icon;
 }
+
+class TamilNaduInstrumentShowcase {
+  const TamilNaduInstrumentShowcase({
+    required this.id,
+    required this.name,
+    required this.tamilName,
+    required this.family,
+    required this.regions,
+    required this.materials,
+    required this.description,
+    required this.playingTechnique,
+    required this.occasions,
+    required this.imagePath,
+    required this.trackId,
+    required this.pitchProfile,
+    required this.resonanceProfile,
+    required this.tempoRole,
+    required this.portability,
+    required this.accentColor,
+    required this.icon,
+  });
+
+  final String id;
+  final String name;
+  final String tamilName;
+  final String family;
+  final String regions;
+  final String materials;
+  final String description;
+  final String playingTechnique;
+  final String occasions;
+  final String imagePath;
+  final String trackId;
+  final double pitchProfile;
+  final double resonanceProfile;
+  final double tempoRole;
+  final double portability;
+  final Color accentColor;
+  final IconData icon;
+}
