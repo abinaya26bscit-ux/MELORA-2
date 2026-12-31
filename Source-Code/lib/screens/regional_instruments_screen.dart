@@ -419,7 +419,7 @@ class _RegionalInstrumentCard extends StatelessWidget {
                       child: _ProfileBar(
                         label: 'Portability',
                         value: item.portability ?? 0.7,
-                        color: AppColors.sageTeal,
+                        color: AppColors.peacockTeal,
                       ),
                     ),
                   ],

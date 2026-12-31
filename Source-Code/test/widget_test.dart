@@ -26,7 +26,6 @@ import 'package:melora/screens/tamil_nadu_screen.dart';
 import 'package:melora/services/favorites_lookup.dart';
 import 'package:melora/services/folk_catalog.dart';
 import 'package:melora/services/melora_search_service.dart';
-import 'package:melora/services/melora_search_service.dart';
 
 void main() {
   group('FolkCatalog integrity', () {
