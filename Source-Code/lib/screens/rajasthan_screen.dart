@@ -9,6 +9,7 @@ import '../widgets/folk_photo.dart';
 import '../widgets/gold_divider.dart';
 import '../widgets/now_playing_sheet.dart';
 import '../widgets/section_header.dart';
+import 'rajasthan_instruments_screen.dart';
 
 /// Dedicated Rajasthan Folk Music & Culture section featuring Ghoomar, Kalbelia,
 /// and Manganiyar music with traditional details, attire, history & live audio.
@@ -165,6 +166,25 @@ class _RajasthanScreenState extends State<RajasthanScreen> {
                       onSelected: (_) => setState(() => _selectedCategory = cat),
                     );
                   },
+                ),
+              ),
+            ),
+          ),
+
+          // Link to dedicated Rajasthan Instruments page
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
+            sliver: SliverToBoxAdapter(
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const RajasthanInstrumentsScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.volume_up_rounded, size: 19),
+                label: const Text('Explore 4 Rajasthan Instruments (Live Audio)'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 48),
                 ),
               ),
             ),

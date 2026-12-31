@@ -4,6 +4,7 @@ import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
+import 'package:melora/screens/rajasthan_instruments_screen.dart';
 import 'package:melora/screens/rajasthan_screen.dart';
 import 'package:melora/screens/tamil_nadu_instruments_screen.dart';
 import 'package:melora/screens/tamil_nadu_screen.dart';
@@ -28,7 +29,8 @@ void main() {
       expect(FolkCatalog.punjabInstruments.length, 5);
       expect(FolkCatalog.punjabLiveTracks.length, greaterThanOrEqualTo(9));
       expect(FolkCatalog.rajasthanForms.length, 3);
-      expect(FolkCatalog.rajasthanLiveTracks.length, greaterThanOrEqualTo(5));
+      expect(FolkCatalog.rajasthanInstruments.length, 4);
+      expect(FolkCatalog.rajasthanLiveTracks.length, greaterThanOrEqualTo(9));
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -211,6 +213,27 @@ void main() {
     expect(find.text('Ghoomar'), findsWidgets);
     expect(find.text('Kalbelia'), findsWidgets);
     expect(find.text('Manganiyar'), findsWidgets);
+  });
+
+  testWidgets('Rajasthan Instruments page shows Khartal, Kamaicha, Ravanhatta, and Morchang', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: RajasthanInstrumentsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rajasthan Instruments'), findsOneWidget);
+    expect(find.text('Khartal'), findsWidgets);
+    expect(find.text('Kamaicha'), findsWidgets);
+    expect(find.text('Ravanhatta'), findsWidgets);
+    expect(find.text('Morchang'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
