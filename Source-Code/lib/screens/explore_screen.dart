@@ -4,10 +4,12 @@ import '../core/app_constants.dart';
 import '../models/folk_models.dart';
 import '../screens/festival_detail_screen.dart';
 import '../screens/instrument_detail_screen.dart';
+import '../screens/state_culture_screen.dart';
 import '../screens/tradition_detail_screen.dart';
 import '../services/folk_catalog.dart';
 import '../theme/app_colors.dart';
 import '../widgets/folk_cards.dart';
+import '../widgets/folk_photo.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({
@@ -59,6 +61,12 @@ class ExploreScreenState extends State<ExploreScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final states = FolkCatalog.popularStates.where((s) {
+      final regionMatch = _selectedRegion == 'All' || s.region == _selectedRegion;
+      final qMatch = _matchesQuery('${s.name} ${s.region} ${s.tagline} ${s.signatureForms}');
+      return regionMatch && qMatch;
+    }).toList();
+
     final traditions = FolkCatalog.traditions.where((t) {
       final regionMatch = _selectedRegion == 'All' || t.region == _selectedRegion;
       final qMatch = _matchesQuery('${t.name} ${t.state} ${t.category} ${t.mood} ${t.subtitle}');
@@ -92,7 +100,7 @@ class ExploreScreenState extends State<ExploreScreen> {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  'Browse ${FolkCatalog.traditions.length} traditions, ${FolkCatalog.instruments.length} instruments & ${FolkCatalog.festivals.length} festivals',
+                  'Browse ${FolkCatalog.popularStates.length} states, ${FolkCatalog.traditions.length} traditions, ${FolkCatalog.instruments.length} instruments & ${FolkCatalog.festivals.length} festivals',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 14),
@@ -128,6 +136,7 @@ class ExploreScreenState extends State<ExploreScreen> {
                       _segmentButton(0, 'Traditions', Icons.music_note, isDark),
                       _segmentButton(1, 'Instruments', Icons.graphic_eq, isDark),
                       _segmentButton(2, 'Festivals', Icons.celebration, isDark),
+                      _segmentButton(3, 'States', Icons.map_outlined, isDark),
                     ],
                   ),
                 ),
@@ -156,10 +165,95 @@ class ExploreScreenState extends State<ExploreScreen> {
             ),
           ),
           const SizedBox(height: 10),
+          // Separate State Cards Strip (always visible on Explore except when already inside States tab)
+          if (_selectedSegment != 3 && states.isNotEmpty) ...[
+            SizedBox(
+              height: 118,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: states.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  final st = states[index];
+                  return GestureDetector(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => StateCultureScreen(state: st),
+                      ),
+                    ),
+                    child: Container(
+                      width: 156,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.goldBright.withValues(alpha: 0.7)),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          FolkPhoto(assetPath: st.imagePath, fallbackColor: st.accentColor),
+                          Container(
+                            decoration: const BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [Color(0x18000000), Color(0xD81B082B)],
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(
+                                  st.region.toUpperCase(),
+                                  style: const TextStyle(
+                                    color: AppColors.goldBright,
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 0.8,
+                                  ),
+                                ),
+                                Text(
+                                  st.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: AppColors.cream,
+                                    fontFamily: 'serif',
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  st.signatureForms,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: AppColors.cream.withValues(alpha: 0.82),
+                                    fontSize: 9.8,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
           // Results list
           Expanded(
             child: _buildListContent(
               context,
+              states: states,
               traditions: traditions,
               instruments: instruments,
               festivals: festivals,
@@ -218,6 +312,7 @@ class ExploreScreenState extends State<ExploreScreen> {
 
   Widget _buildListContent(
     BuildContext context, {
+    required List<PopularState> states,
     required List<FolkTradition> traditions,
     required List<FolkInstrument> instruments,
     required List<FolkFestival> festivals,
@@ -226,7 +321,9 @@ class ExploreScreenState extends State<ExploreScreen> {
         ? traditions.length
         : _selectedSegment == 1
             ? instruments.length
-            : festivals.length;
+            : _selectedSegment == 2
+                ? festivals.length
+                : states.length;
 
     if (count == 0) {
       return Center(
@@ -295,16 +392,123 @@ class ExploreScreenState extends State<ExploreScreen> {
             ),
           );
         }
-        final festival = festivals[index];
-        return FestivalCard(
-          festival: festival,
+        if (_selectedSegment == 2) {
+          final festival = festivals[index];
+          return FestivalCard(
+            festival: festival,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => FestivalDetailScreen(festival: festival),
+              ),
+            ),
+          );
+        }
+        final st = states[index];
+        return _ExploreStateCard(
+          state: st,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => FestivalDetailScreen(festival: festival),
+              builder: (_) => StateCultureScreen(state: st),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _ExploreStateCard extends StatelessWidget {
+  const _ExploreStateCard({required this.state, required this.onTap});
+
+  final PopularState state;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: AppColors.goldBright.withValues(alpha: 0.45)),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: SizedBox(
+          height: 158,
+          width: double.infinity,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              FolkPhoto(assetPath: state.imagePath, fallbackColor: state.accentColor),
+              Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [Color(0xE61B082B), Color(0x881B082B), Color(0x281B082B)],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: AppColors.goldBright,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        '${state.region.toUpperCase()} INDIA',
+                        style: const TextStyle(
+                          color: AppColors.purpleDeep,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      state.name,
+                      style: const TextStyle(
+                        color: AppColors.cream,
+                        fontFamily: 'serif',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      state.signatureForms,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppColors.goldSoft.withValues(alpha: 0.94),
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Folk Music • Dances • Instruments • Photos • Culture →',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppColors.cream.withValues(alpha: 0.86),
+                        fontSize: 10.8,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

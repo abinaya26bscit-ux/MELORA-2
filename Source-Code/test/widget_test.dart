@@ -7,6 +7,7 @@ import 'package:melora/screens/gujarat_screen.dart';
 import 'package:melora/screens/kerala_screen.dart';
 import 'package:melora/screens/instrument_detail_screen.dart';
 import 'package:melora/screens/maharashtra_screen.dart';
+import 'package:melora/screens/state_culture_screen.dart';
 import 'package:melora/screens/state_sections.dart';
 import 'package:melora/services/regional_heritage_data.dart';
 import 'package:melora/widgets/mini_player_bar.dart';
@@ -471,6 +472,29 @@ void main() {
     await tester.pump();
     expect(controller.isStopped, isTrue);
     expect(find.byTooltip('Play'), findsOneWidget);
+  });
+
+  testWidgets('StateCultureScreen opens Folk Music, Dances, Instruments, Photos, and Culture tabs', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+    final state = FolkCatalog.popularStates.first;
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: MaterialApp(
+          home: StateCultureScreen(state: state),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(state.name), findsWidgets);
+    expect(find.text('Folk Music'), findsOneWidget);
+    expect(find.text('Dances'), findsOneWidget);
+    expect(find.text('Instruments'), findsOneWidget);
+    expect(find.text('Photos'), findsOneWidget);
+    expect(find.text('Culture'), findsOneWidget);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {
