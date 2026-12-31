@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [780c342] - 2026-12-31 13:23:32 IST
+
+- **Progression**: `601007a` --> `acfcef8` --> `780c342`
+- **Old Commit Hash**: `601007a`
+- **New Commit Hash**: `780c342`
+- **Timestamp (IST)**: `2026-12-31 13:23:32 IST`
+- **Commit Message**: `feat(explore): add separate state cards and 5-tab StateCultureScreen for folk music, dances, instruments, photos, and culture`
+
+### Progression Summary
+Created `StateCultureScreen`, a 5-tab cultural hub (`Folk Music`, `Dances`, `Instruments`, `Photos`, `Culture`) for every state featuring live audio tracks with Play/Pause/Resume/Stop controls, dance cards, tappable instrument cards opening `InstrumentDetailScreen`, fullscreen zoomable photo gallery, heritage timeline, traditions, and festivals.
+Upgraded `ExploreScreen` with a dedicated `States` segment displaying separate full-width cards for all 13 states (filterable by region & search) plus a persistent horizontal state-card strip above the other Explore segments.
+Connected `StateCultureScreen` to each state's dedicated Folk Music & Instruments pages and fixed 3 `FolkCatalog` list references (`tamilNaduForms`, `punjabForms`, `rajasthanForms`).
+Added a widget test in `widget_test.dart` verifying all 5 tabs render cleanly inside `StateCultureScreen`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`780c342`).
+
+---
+
 ## [601007a] - 2026-12-31 13:19:46 IST
 
 - **Progression**: `245a73d` --> `3123c97` --> `601007a`
