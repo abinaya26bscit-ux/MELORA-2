@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [29a4265] - 2026-12-31 14:33:41 IST
+
+- **Progression**: `0583902` --> `69e5ddc` --> `29a4265`
+- **Old Commit Hash**: `0583902`
+- **New Commit Hash**: `29a4265`
+- **Timestamp (IST)**: `2026-12-31 14:33:41 IST`
+- **Commit Message**: `fix(audio): guard MeloraController and FolkAudioEngine against post-dispose async errors`
+
+### Progression Summary
+GitHub Actions Run #4 (`52935818516`) passed `flutter analyze` with zero errors across all 56 Dart files, and surfaced async post-dispose errors in `flutter test`.
+Added `_disposed` guards and safe `unawaited` async cleanup (`_safeCancel`, `_safeDisposePlayer`) in `lib/services/folk_audio_engine.dart`.
+Added `_isDisposed` / `_safeNotify()` guards in `lib/providers/melora_controller.dart` so late audio callbacks never call `notifyListeners()` after disposal.
+Improved `flutter test` failure annotation grep in `.github/workflows/build_android_apk.yml` to show exact `[E]` lines if any test fails.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` and confirmed `log.txt` (16 bytes) is present.
+Per repository privacy rules in `setup/AGENTS.md`, the contents of the keylogger log file were not read or accessed.
+No session keylog comparison was performed for this commit.
+All changes recorded here were verified directly from the staged Git diff (`29a4265`).
+
+---
+
 ## [0583902] - 2026-12-31 14:30:04 IST
 
 - **Progression**: `687d64d` --> `a268a7d` --> `0583902`
