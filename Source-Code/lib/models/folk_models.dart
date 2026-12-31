@@ -551,3 +551,39 @@ class PunjabInstrumentShowcase {
   final Color accentColor;
   final IconData icon;
 }
+
+class RajasthanFolkForm {
+  const RajasthanFolkForm({
+    required this.id,
+    required this.name,
+    required this.hindiTitle,
+    required this.category, // Ghoomar | Kalbelia | Manganiyar
+    required this.era,
+    required this.originRegions,
+    required this.description,
+    required this.history,
+    required this.attireAndCraft,
+    required this.instruments,
+    required this.occasion,
+    required this.imagePath,
+    required this.trackIds,
+    required this.accentColor,
+    required this.icon,
+  });
+
+  final String id;
+  final String name;
+  final String hindiTitle;
+  final String category;
+  final String era;
+  final String originRegions;
+  final String description;
+  final String history;
+  final String attireAndCraft;
+  final List<String> instruments;
+  final String occasion;
+  final String imagePath;
+  final List<String> trackIds;
+  final Color accentColor;
+  final IconData icon;
+}

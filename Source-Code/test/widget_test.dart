@@ -4,6 +4,7 @@ import 'package:melora/app.dart';
 import 'package:melora/providers/melora_controller.dart';
 import 'package:melora/screens/punjab_instruments_screen.dart';
 import 'package:melora/screens/punjab_screen.dart';
+import 'package:melora/screens/rajasthan_screen.dart';
 import 'package:melora/screens/tamil_nadu_instruments_screen.dart';
 import 'package:melora/screens/tamil_nadu_screen.dart';
 import 'package:melora/services/folk_catalog.dart';
@@ -26,6 +27,8 @@ void main() {
       expect(FolkCatalog.punjabForms.length, 4);
       expect(FolkCatalog.punjabInstruments.length, 5);
       expect(FolkCatalog.punjabLiveTracks.length, greaterThanOrEqualTo(9));
+      expect(FolkCatalog.rajasthanForms.length, 3);
+      expect(FolkCatalog.rajasthanLiveTracks.length, greaterThanOrEqualTo(5));
       expect(FolkCatalog.talas.length, 4);
       expect(FolkCatalog.quizQuestions.length, 10);
     });
@@ -188,6 +191,26 @@ void main() {
     expect(find.text('Algoza'), findsWidgets);
     expect(find.text('Chimta (Chinta)'), findsWidgets);
     expect(find.text('Dhad'), findsWidgets);
+  });
+
+  testWidgets('Rajasthan Folk Music section shows Ghoomar, Kalbelia, and Manganiyar', (tester) async {
+    final controller = MeloraController();
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MeloraScope(
+        controller: controller,
+        child: const MaterialApp(
+          home: RajasthanScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rajasthan Folk Music'), findsOneWidget);
+    expect(find.text('Ghoomar'), findsWidgets);
+    expect(find.text('Kalbelia'), findsWidgets);
+    expect(find.text('Manganiyar'), findsWidgets);
   });
 
   testWidgets('All 4 bottom navigation buttons open their pages without errors', (tester) async {

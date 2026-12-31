@@ -262,7 +262,7 @@ abstract final class FolkCatalog {
       region: 'West',
       mood: 'Love & Ballads',
       language: 'Marwari / Rajasthani',
-      durationSeconds: 268,
+      durationSeconds: 21,
       bpm: 84,
       ragaOrScale: 'Maand Folk Mode',
       lyricsOriginal:
@@ -274,6 +274,7 @@ abstract final class FolkCatalog {
       accentColor: Color(0xFF9C3D54),
       icon: Icons.music_note,
       isTrending: true,
+      audioAsset: 'audio/rj_manganiyar.wav',
     ),
     FolkTrack(
       id: 'tr_moner',
@@ -943,7 +944,7 @@ abstract final class FolkCatalog {
       region: 'West',
       mood: 'Love & Ballads',
       language: 'Rajasthani',
-      durationSeconds: 274,
+      durationSeconds: 21,
       bpm: 80,
       ragaOrScale: 'Yaman-tinged Folk',
       lyricsOriginal:
@@ -954,6 +955,77 @@ abstract final class FolkCatalog {
           'Slow twilight instrumental opening blossoms into cascading vocal taans accompanied by desert clappers.',
       accentColor: Color(0xFF7D2E4F),
       icon: Icons.nightlight_round,
+      audioAsset: 'audio/rj_manganiyar.wav',
+    ),
+    FolkTrack(
+      id: 'tr_rj_ghoomar',
+      title: 'Royal Mewar Ghoomar',
+      artist: 'Udaipur Palace Singers',
+      traditionId: 'manganiyar',
+      traditionName: 'Ghoomar',
+      state: 'Rajasthan',
+      region: 'West',
+      mood: 'Celebration',
+      language: 'Marwari / Rajasthani',
+      durationSeconds: 20,
+      bpm: 120,
+      ragaOrScale: 'Maand 6-Beat Dadra',
+      lyricsOriginal:
+          'Mhari ghoomar che nakhrali e maa...\nGhoomar ramva mhe jaasyan!',
+      lyricsTranslation:
+          'Oh mother, our graceful spinning dance is full of charm...\nLet us join the royal courtyard swirl tonight!',
+      storyNote:
+          'Graceful 6-beat dholak waltz paired with shimmering manjira cymbals and sweeping kamaicha phrases.',
+      accentColor: Color(0xFF8E3B63),
+      icon: Icons.auto_awesome,
+      isTrending: true,
+      audioAsset: 'audio/rj_ghoomar.wav',
+    ),
+    FolkTrack(
+      id: 'tr_rj_kalbelia',
+      title: 'Thar Kalbelia Been',
+      artist: 'Pushkar Nomadic Circle',
+      traditionId: 'manganiyar',
+      traditionName: 'Kalbelia',
+      state: 'Rajasthan',
+      region: 'West',
+      mood: 'Celebration',
+      language: 'Rajasthani',
+      durationSeconds: 20,
+      bpm: 142,
+      ragaOrScale: 'Bhairavi / Serpentine Reed',
+      lyricsOriginal:
+          'Kalyo kood padyo mela mein...\nPungi baaje, ghagro ghoome re!',
+      lyricsTranslation:
+          'Join the joyful whirl at the desert fair...\nWhen the pungi calls, the black mirror-work skirt spins like flame!',
+      storyNote:
+          'UNESCO-inspired Kalbelia dance groove driven by hypnotic pungi/been reed bends, khartal snaps, and brisk dholak beats.',
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.waves,
+      audioAsset: 'audio/rj_kalbelia.wav',
+    ),
+    FolkTrack(
+      id: 'tr_rj_manganiyar',
+      title: 'Jaisalmer Manganiyar Maand',
+      artist: 'Sam Dunes Kamaicha Guild',
+      traditionId: 'manganiyar',
+      traditionName: 'Manganiyar',
+      state: 'Rajasthan',
+      region: 'West',
+      mood: 'Love & Ballads',
+      language: 'Marwari / Sindhi',
+      durationSeconds: 21,
+      bpm: 125,
+      ragaOrScale: 'Maand / Desert Drone',
+      lyricsOriginal:
+          'Nimbuda ni, reeth bhari aangan...\nKamaicha ra sur goonje chaaron disha!',
+      lyricsTranslation:
+          'Beneath the glowing lanterns of the desert courtyard...\nThe velvet kamaicha echoes across all four horizons.',
+      storyNote:
+          'Expressive bowed kamaicha soaring over a golden drone, khartal wooden clapper triplets, and warm dholak pulse.',
+      accentColor: Color(0xFF9C3D54),
+      icon: Icons.music_note_rounded,
+      audioAsset: 'audio/rj_manganiyar.wav',
     ),
   ];
 
@@ -1873,6 +1945,72 @@ abstract final class FolkCatalog {
 
   static List<FolkTrack> get punjabLiveTracks =>
       tracks.where((t) => t.state == 'Punjab' && t.hasLiveAudio).toList();
+
+  static List<FolkTrack> get rajasthanLiveTracks =>
+      tracks.where((t) => t.state == 'Rajasthan' && t.hasLiveAudio).toList();
+
+  static const List<RajasthanFolkForm> rajasthanForms = [
+    RajasthanFolkForm(
+      id: 'rj_ghoomar',
+      name: 'Ghoomar',
+      hindiTitle: 'घूमर',
+      category: 'Ghoomar',
+      era: '18th Century Royal Heritage',
+      originRegions: 'Mewar (Udaipur), Jaipur, Jodhpur & Shekhawati',
+      description:
+          'Rajasthan’s signature royal swirling dance where veiled performers glide effortlessly in concentric circles, blossoming like colorful lotus petals to a lilting 6-beat dholak rhythm.',
+      history:
+          'Originally nurtured by the Bhil community to honor Goddess Saraswati and later embraced inside the sandstone palaces of Mewar and Jaipur, Ghoomar became a cherished emblem of Rajasthani grace, unity, and womanhood.',
+      attireAndCraft:
+          'Wide flowing ghagra-choli skirts embroidered with gota-patti gold lace, mirror-work chunris, and silver borla forehead ornaments.',
+      instruments: ['Dholak', 'Manjira (Brass Cymbals)', 'Harmonium', 'Sarangi / Kamaicha'],
+      occasion: 'Gangaur, Teej, royal weddings, Diwali & family welcome ceremonies',
+      imagePath: 'assets/images/rj_ghoomar.jpg',
+      trackIds: ['tr_rj_ghoomar'],
+      accentColor: Color(0xFF8E3B63),
+      icon: Icons.auto_awesome,
+    ),
+    RajasthanFolkForm(
+      id: 'rj_kalbelia',
+      name: 'Kalbelia',
+      hindiTitle: 'कालबेलिया',
+      category: 'Kalbelia',
+      era: 'Nomadic Thar Heritage (UNESCO)',
+      originRegions: 'Pushkar, Ajmer, Jaisalmer & Pali desert belts',
+      description:
+          'Inscribed on UNESCO’s Intangible Cultural Heritage list, Kalbelia fuses rapid serpentine spins, dramatic back-bends, and hypnotic double-reed pungi curves into an unforgettable desert spectacle.',
+      history:
+          'Created by the nomadic Kalbelia community known historically as snake charmers and oral storytellers, every step mirrors fluid desert motion while improvised songs celebrate wit, freedom, and resilience under open skies.',
+      attireAndCraft:
+          'Jet-black swirling skirts edged with blazing silver/gold ribbons, colorful threads, glittering mirror discs, and resonant brass ankle bells.',
+      instruments: ['Pungi / Been (Double-Reed)', 'Daphli (Frame Drum)', 'Khartal', 'Dholak'],
+      occasion: 'Pushkar Camel Fair, Desert Festival, Holi & twilight campfires',
+      imagePath: 'assets/images/rj_kalbelia.jpg',
+      trackIds: ['tr_rj_kalbelia'],
+      accentColor: Color(0xFF4A1E6B),
+      icon: Icons.waves,
+    ),
+    RajasthanFolkForm(
+      id: 'rj_manganiyar',
+      name: 'Manganiyar Music',
+      hindiTitle: 'मांगणियार संगीत',
+      category: 'Manganiyar',
+      era: '14th Century Oral Lineage',
+      originRegions: 'Jaisalmer, Barmer & Jodhpur (Thar Desert)',
+      description:
+          'Celebrated worldwide for cascading vocal ornamentations and the velvet sigh of the mango-wood kamaicha, Manganiyar ensembles transform desert dunes into golden lantern-lit concert halls.',
+      history:
+          'Serving for centuries as hereditary musicians and oral genealogists across western Rajasthan, Manganiyar families preserve Sufi mysticism, monsoon invocations, heroic ballads, and classical Maand ragas entirely by ear from childhood.',
+      attireAndCraft:
+          'Crisp ivory-cream kurtas, hand-dyed bandhani or leheriya turbans, deep plum embroidered waistcoats, and handcrafted wooden khartal clappers.',
+      instruments: ['Kamaicha', 'Khartal', 'Dholak', 'Morchang (Jaw Harp)', 'Sarangi'],
+      occasion: 'Weddings, monsoon welcomes, Jaisalmer Desert Festival & Sufi mehfils',
+      imagePath: 'assets/images/rj_manganiyar.jpg',
+      trackIds: ['tr_rj_manganiyar', 'tr_kesariya', 'tr_thar_moon'],
+      accentColor: Color(0xFF9C3D54),
+      icon: Icons.music_note_rounded,
+    ),
+  ];
 
   static const List<PunjabInstrumentShowcase> punjabInstruments = [
     PunjabInstrumentShowcase(
